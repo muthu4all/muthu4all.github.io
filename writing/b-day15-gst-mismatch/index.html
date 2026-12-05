@@ -62,7 +62,7 @@
 <p>→ <strong>1. AI reads.</strong> It pulls the GSTIN, invoice number, taxable value and tax out of PDFs, scanned bills and email attachments, in whatever format the supplier felt like using.<br>
 → <strong>2. Code matches.</strong> Plain rules compare the books with GSTR-2B. Exact arithmetic, a ₹1 tolerance, the same answer every time.<br>
 → <strong>3. AI explains.</strong> For each row that fails, one line a human can act on: "Digits swapped. The PDF says ₹3,81,000, so the supplier must amend." "Filed under your Karnataka GSTIN, not Tamil Nadu." "Not in GSTR-2B yet. The supplier hasn't filed."<br>
-→ <strong>4. People decide.</strong> The accountant accepts, rejects or parks each invoice in IMS. The CA reviews. The business's authorised signatory signs the return.</p>
+→ <strong>4. People decide.</strong> The accountant accepts, rejects or parks each invoice in IMS. The CA reviews. The business's authorized signatory signs the return.</p>
 <figure><img src="B-day15-2-in-article-how-it-works.jpg" alt="Caption: The agent reads and explains. Plain code does every sum. People decide and sign." width="1600" height="900" loading="lazy" decoding="async"><figcaption>Caption: The agent reads and explains. Plain code does every sum. People decide and sign.</figcaption></figure>
 
 <p>That third step is where Divya's three days went. Finding a mismatch is easy for code. Working out <em>why</em>, by opening the PDF and noticing a swapped digit or a wrong state code, is the slow human part. That's exactly what AI is good at.</p>
@@ -71,15 +71,15 @@
 <em>Caption: One month, 640 invoices: rows come in, code matches them, the agent explains the three failures, and nothing is filed until a person signs. All figures illustrative.</em></p>
 <p><strong>Who builds this inside a CA firm</strong></p>
 <p>Not a vendor demo. This is work for a <strong>forward deployed engineer (FDE)</strong>: an engineer who sits inside the customer's team and ships on their real systems. Here that means two weeks in the firm, learning which clients send scanned bills, what tolerance the partners accept, and which suppliers always file late.</p>
-<p>After go-live, someone has to own the agent's behaviour: what it may draft, what it must never touch, when it escalates. Some firms are starting to call that person an <strong>AI Agent Manager</strong>. The title is still settling. In a 20-person firm, it's probably the senior manager who already reviews everyone's work.</p>
+<p>After go-live, someone has to own the agent's behavior: what it may draft, what it must never touch, when it escalates. Some firms are starting to call that person an <strong>AI Agent Manager</strong>. The title is still settling. In a 20-person firm, it's probably the senior manager who already reviews everyone's work.</p>
 <figure><img src="B-day15-3-in-article-who-does-what.jpg" alt="Caption: Who does what in an AI-assisted GST reconciliation. If the AI agent&#x27;s column ever says &quot;signs&quot;, stop the project." width="1600" height="910" loading="lazy" decoding="async"><figcaption>Caption: Who does what in an AI-assisted GST reconciliation. If the AI agent&#x27;s column ever says &quot;signs&quot;, stop the project.</figcaption></figure>
 
 <p><strong>The hard parts</strong></p>
-<p>→ <strong>Confident wrong numbers.</strong> If anyone lets the model compute totals "just this once", it will eventually be wrong in a way that looks right. Keep the maths in code, and log every number back to a row.<br>
+<p>→ <strong>Confident wrong numbers.</strong> If anyone lets the model compute totals "just this once", it will eventually be wrong in a way that looks right. Keep the math in code, and log every number back to a row.<br>
 → <strong>Client data leaving the building.</strong> Purchase registers carry suppliers, prices and margins. Use a company-approved AI workspace with a clear data agreement, never a free chat window.<br>
 → <strong>AI can't fix a supplier.</strong> It can explain that the supplier hasn't filed. It can't make them file. Your credit still waits.<br>
 → <strong>Explanations can be wrong too.</strong> "Digits swapped" is a guess until someone opens the PDF. Treat every explanation as a lead, not a finding.<br>
-→ <strong>Responsibility doesn't move.</strong> The return goes out under the business's authorised signatory, and the CA's review is their professional judgement. No tool changes that, and no client will accept "the agent said so" when a notice arrives.</p>
+→ <strong>Responsibility doesn't move.</strong> The return goes out under the business's authorized signatory, and the CA's review is their professional judgment. No tool changes that, and no client will accept "the agent said so" when a notice arrives.</p>
 <p><strong>The opportunity</strong></p>
 <p>→ <strong>For CA firms:</strong> the bottleneck was never matching. It was explaining. A firm that cuts three days to half a day per client can take more clients without hiring for the second half of every month.<br>
 → <strong>For SME owners:</strong> ask your accountant one question: "How much of last year's ITC did we lose because nobody chased the supplier in time?"<br>

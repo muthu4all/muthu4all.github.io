@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Wrong Code. The Claim Was Denied. The Patient Got the Bill.</title>
+<meta name="description" content="A Tuesday evening in Columbus, Ohio. A dad opens the envelope from his health insurer at the kitchen table while his kids argue about homework. It&#x27;s an &quot;Explanation of Benefits&quot;. Two lines. The…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/b-day29-claim-denials/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="One Wrong Code. The Claim Was Denied. The Patient Got the Bill.">
+<meta property="og:description" content="A Tuesday evening in Columbus, Ohio. A dad opens the envelope from his health insurer at the kitchen table while his kids argue about homework. It&#x27;s an &quot;Explanation of Benefits&quot;. Two lines. The…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/b-day29-claim-denials/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/b-day29-claim-denials/B-day29-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <div class="eyebrow">Problem and Solution · 5 Dec 2026</div>
+  <h1>One Wrong Code. The Claim Was Denied. The Patient Got the Bill.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="B-day29-1-cover-poster.jpg" alt="Cover: One Wrong Code. The Claim Was Denied. The Patient Got the Bill." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>A Tuesday evening in Columbus, Ohio. A dad opens the envelope from his health insurer at the kitchen table while his kids argue about homework.</p>
+<p>It's an "Explanation of Benefits". Two lines. The doctor's visit: paid. The MRI of his lower back, the one his doctor ordered after three weeks of numbness down his leg: denied.</p>
+<p>Reason: the diagnosis on the claim doesn't support the scan.</p>
+<p>At the bottom, in bold: Patient responsibility: $2,340.</p>
+<p>He reads it three times. His doctor's notes clearly describe the leg numbness. That's why the scan was ordered. But the claim that went to the insurer carried a plain "low back pain" code instead, and for that code, his plan doesn't pay for an MRI. One code. One field. Typed, or picked from a dropdown, by someone with 200 other claims to get through that day. (The family, the numbers and the plan rules here are <em>illustrative</em>. The pattern is not.)</p>
+<p>Nobody lied. Nobody was careless on purpose. The doctor did the right thing. The insurer followed its rules. And the bill landed on the one person who had no way of knowing what a diagnosis code is.</p>
+<p><strong>A claim isn't denied because of the patient. It's denied because of a form. Then the patient pays for the form.</strong></p>
+<p><strong>How big is this?</strong></p>
+<p>Bigger than most people think, and it's not only an American problem.</p>
+<p>→ In the US, insurers on HealthCare.gov denied 19% of in-network claims in 2024, about 85 million of 451 million, according to KFF's analysis of federal data. Fewer than 1% of denied claims were appealed.<br>
+→ In Experian Health's 2026 State of Claims survey of US provider staff, 40% said at least one in ten of their claims is denied. "Code inaccuracy errors" were among the top reasons they named, alongside services not covered, changing payer rules and prior authorization.<br>
+→ Change Healthcare's 2020 analysis of hospital claims estimated that 86% of denials were potentially avoidable.</p>
+<p>KFF also notes the data can't show which denials were later fixed and paid, and insurers have said some denials get resubmitted and approved. Fair. But "it got paid after three phone calls and two months" isn't the same as "it was fine".</p>
+<p>And this doesn't stop at the US border. UK private insurers work from a shared schedule of procedure codes. In Australia, every Medicare item number carries a category that decides what each tier of private cover pays. Insurers in Europe, the Gulf and Asia, including India's cashless hospital claims, all run on codes, forms and documents. Wherever a claim is a form, a wrong field becomes someone's bill.</p>
+<p><strong>It does get sorted. Sometimes.</strong></p>
+<p>In 2022, KFF Health News and NPR reported on a woman in New Hampshire whose screening colonoscopy came back with a $2,185 bill. After the reporters called, the hospital's billing contractor said diagnosis codes had been dropped from the claim in error. It was reprocessed, and the insurer said she wouldn't owe anything.</p>
+<p>It took a newsroom to fix one claim. Most families don't have one.</p>
+<p><strong>Why it keeps happening</strong></p>
+<p>Coding is hard, detailed work, and the ground keeps moving:</p>
+<p>→ Thousands of diagnosis and procedure codes, and the right one depends on the exact words in the doctor's note.<br>
+→ Code sets change. In the US, the old low-back-pain code M54.5 was deleted on 1 October 2021 and split into three new ones. A claim that still used it after that date bounced as invalid.<br>
+→ Every insurer has its own rules: which scans need prior approval, which diagnoses justify which tests, which documents must be attached.<br>
+→ Coders and billing teams are stretched, and the claim usually goes out days after the visit, when nobody remembers the patient.</p>
+<p>So the check that matters, "does this claim match the notes and this insurer's rules?", happens after the denial, not before the claim goes out.</p>
+<p><strong>The solution: an AI pre-check on every claim, before it's sent</strong></p>
+<p>Here's what I'd build for a hospital billing team or a busy clinic:</p>
+<ol>
+<li>The claim draft comes out of the billing system as usual: patient, codes, insurer, amounts.</li>
+<li>An AI agent reads the claim <em>and</em> the clinical note behind it. Language models are good at this part: "numbness radiating down the left leg for three weeks" next to a "low back pain, unspecified" code is exactly the mismatch they spot.</li>
+<li>Plain rules check what shouldn't be left to a model: is every code valid on the date of service, is coverage active, does this insurer need prior approval for this scan, are the required documents attached. (Same idea as this morning's Architecture of the Day: let AI read, let code count.)</li>
+<li>The agent flags likely denial reasons, each with its evidence: the line in the note, the rule it breaks, the code a coder might consider.</li>
+<li>A human coder reviews every flag and decides. The agent never changes a code on its own.</li>
+<li>Only then does the claim go out. Every denial that still happens becomes a new rule for next time.</li>
+</ol>
+<figure><img src="B-day29-2-in-article-pre-check-flow.jpg" alt="Caption: Every claim gets checked against the notes and the insurer&#x27;s rules before it leaves the building. The AI flags. A human coder decides. The family never sees the form." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: Every claim gets checked against the notes and the insurer&#x27;s rules before it leaves the building. The AI flags. A human coder decides. The family never sees the form.</figcaption></figure>
+
+<p>In the Columbus case, the flag would have read something like: "MRI ordered for leg numbness (note, line 2). Claim uses a general low-back-pain code. This plan typically needs a more specific diagnosis for lumbar MRI. Coder to review." Thirty seconds of a coder's time. $2,340 not in an envelope.</p>
+<p><strong>Where claims bounce</strong></p>
+<p>If you run a billing team, this is the list to screenshot. These are the top reasons US providers gave Experian Health this year, and what a pre-check can do about each.</p>
+<figure><img src="B-day29-3-in-article-why-claims-bounce.jpg" alt="Caption: The top reasons claims get denied, as US providers named them in Experian Health&#x27;s 2026 State of Claims survey, and which ones a pre-check can catch before the claim is sent." width="1600" height="940" loading="lazy" decoding="async"><figcaption>Caption: The top reasons claims get denied, as US providers named them in Experian Health&#x27;s 2026 State of Claims survey, and which ones a pre-check can catch before the claim is sent.</figcaption></figure>
+
+<p>Notice that the biggest one, "service not covered", isn't a typo. A pre-check can still help there: tell the patient <em>before</em> the scan, not after the bill.</p>
+<p><strong>Watch it work</strong></p>
+<figure><img src="B-day29-4-in-article-claim-check.gif" alt="Caption: A claim moves through the checks. The diagnosis doesn&#x27;t match the note, so it&#x27;s flagged. A coder fixes it, the claim goes out clean, and the &quot;denials avoided&quot; counter ticks up. Illustrative. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow." width="1000" height="633" loading="lazy" decoding="async"><figcaption>Caption: A claim moves through the checks. The diagnosis doesn&#x27;t match the note, so it&#x27;s flagged. A coder fixes it, the claim goes out clean, and the &quot;denials avoided&quot; counter ticks up. Illustrative. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow.</figcaption></figure>
+
+<p><strong>If you're the one holding the bill</strong></p>
+<p>This post is mostly for hospitals, clinics and billing teams. But if the envelope is on your kitchen table:</p>
+<p>→ Read the EOB line by line. Find the line that was denied and the reason given.<br>
+→ Call the provider's billing office first, not the insurer, and ask one question: "Was this denied because of how the claim was coded?"<br>
+→ Ask them to check the codes against your doctor's notes and resubmit if they're wrong.<br>
+→ If it's still denied, appeal. You usually have the right to, and almost nobody uses it: in the HealthCare.gov data, fewer than 1 in 100 denials were appealed.</p>
+<p><strong>The hard parts</strong></p>
+<p>Privacy comes first. These are medical records. In the US that means HIPAA and a signed business associate agreement with any AI vendor; in Europe, health data is a special category under GDPR. No free consumer chatbots, ever.</p>
+<p>AI that suggests codes can drift toward higher-paying codes. That's called upcoding, and in most countries it's fraud. The agent should flag mismatches in both directions and never be rewarded on revenue.</p>
+<p>Insurer rules aren't always written down. Some denial patterns only show up in years of rejected claims. Feed the agent your own denial history, and expect it to miss new rules until it has seen them.</p>
+<p>Insurers use AI too, to review claims. If both sides automate, the patient can get lost between two machines. Keep a human coder on your side and a human reviewer on theirs.</p>
+<p>Coders' jobs change. The best version of this makes a good coder faster and frees them for the hard cases, not one coder doing the work of five with a machine nobody questions.</p>
+<p>A forward deployed engineer (FDE), an engineer who works inside the customer's team on their real systems, is how this gets built well. Two weeks in the billing office, reading last year's denials with the coders, turning "this insurer always bounces that" into rules the agent checks. The title's still settling. The work is badly needed.</p>
+<p><strong>The opportunity</strong></p>
+<p>→ <strong>For hospitals and clinics:</strong> start with your own denials from last quarter. Run every one through a pre-check and count how many it would have caught. That number is your business case.<br>
+→ <strong>For billing companies and revenue-cycle teams:</strong> a pre-check that explains every flag in plain words turns a denial team into a prevention team.<br>
+→ <strong>For health-tech startups and IT services firms:</strong> pre-check tools for markets where coding systems differ: CCSD in the UK, MBS items in Australia, the codes insurers use across Europe, the Gulf and Asia. The pattern is the same. The rules are local.<br>
+→ <strong>For insurers:</strong> fewer bad claims in means fewer appeals, fewer complaints and fewer headlines.</p>
+<hr>
+<p>Tag the medical coder or billing lead who catches errors every week and never gets thanked for it.</p>
+<p><strong>Your turn</strong><br>
+<strong>Should every insurance claim be checked by AI before it's sent? Yes or no.</strong></p>
+</div>
+<div class="tags"><span>#HealthcareAI</span><span>#MedicalBilling</span><span>#RevenueCycle</span><span>#AgenticAI</span><span>#PatientExperience</span><span>#HealthInsurance</span><span>#AIinHealthcare</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../b-day28-delay-exceptions/"><span>&#8592; Previous</span>The Truck Broke Down on Wednesday. The Customer Found Out on Friday.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>

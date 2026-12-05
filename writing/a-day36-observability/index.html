@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your AI Agent Failed at 3 AM. The Logs Say Everything Was Fine.</title>
+<meta name="description" content="3:07 AM in Dublin. An on-call engineer&#x27;s phone lights up on the bedside table. It isn&#x27;t the pager. The pager has been quiet all night. It&#x27;s a message from a colleague in Singapore, where it&#x27;s already…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/a-day36-observability/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Your AI Agent Failed at 3 AM. The Logs Say Everything Was Fine.">
+<meta property="og:description" content="3:07 AM in Dublin. An on-call engineer&#x27;s phone lights up on the bedside table. It isn&#x27;t the pager. The pager has been quiet all night. It&#x27;s a message from a colleague in Singapore, where it&#x27;s already…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/a-day36-observability/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/a-day36-observability/A-day36-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <div class="eyebrow">Architecture of the Day · Day 36/50 · 1 Dec 2026</div>
+  <h1>Your AI Agent Failed at 3 AM. The Logs Say Everything Was Fine.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="A-day36-1-cover-poster.jpg" alt="Cover: Your AI Agent Failed at 3 AM. The Logs Say Everything Was Fine." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>3:07 AM in Dublin. An on-call engineer's phone lights up on the bedside table.</p>
+<p>It isn't the pager. The pager has been quiet all night. It's a message from a colleague in Singapore, where it's already the middle of the working day: "Customers are saying our assistant told them their orders don't exist. Can you look?"</p>
+<p>She opens the laptop. Every dashboard is green. Uptime 100%. Error rate 0.02%. Latency normal. The support agent has handled 1,840 conversations since midnight, and every single request returned HTTP 200.</p>
+<p>It took her forty minutes to find it. At 11:52 PM a routine database change renamed one table. The order-lookup tool the agent calls didn't crash. It just started returning an empty list. Politely. With a 200.</p>
+<p>And the agent did what agents do with nothing: it made the best of it. Some customers were told "I can't find an order with that number." A few were given a confident delivery date for an order the agent had never seen. (The retailer, the times and every number here are <em>illustrative</em>. You'll recognize the shape.)</p>
+<p>Nothing failed. Everything was wrong.</p>
+<p>Here's my claim for today: <strong>for an AI agent, the most dangerous failures return 200 OK.</strong> Your monitoring was built to catch things that break. Agents rarely break. They carry on, fluently, from bad inputs.</p>
+<p>On 23 October I wrote "Your AI Agent Has a Brain and Hands. It's Missing the Organs That Keep It Alive." One of those organs was the heart and pulse: watching the agent after go-live. I asked what you'd do if your agent did the wrong thing at 2 AM. Today is the architecture behind that answer.</p>
+<p><strong>The architecture today</strong></p>
+<p>Most teams already have monitoring, and it's good at what it was built for:</p>
+<p>→ Metrics: is the service up, how fast does it answer, how many 500 errors?<br>
+→ Logs: one line per request, mostly "received" and "responded".<br>
+→ Alerts: page someone when a number crosses a line.</p>
+<p>That's enough for software that either works or crashes. An agent has a third state: it runs perfectly and says the wrong thing. For that you need traces.</p>
+<p>A trace follows one conversation from start to finish. Every step inside it is a span: the prompt being built, the documents retrieved, each tool call, each model call, the reply. Each span carries what actually happened: which model and prompt version, how many tokens, what it cost, what the tool sent back, how many rows.</p>
+<figure><img src="A-day36-2-in-article-trace-waterfall.jpg" alt="Caption: One conversation as a trace. Gray is what you already run. Amber is the observability layer that sees inside each step, including the tool call that returned 200 OK and zero rows." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: One conversation as a trace. Gray is what you already run. Amber is the observability layer that sees inside each step, including the tool call that returned 200 OK and zero rows.</figcaption></figure>
+
+<p>The plumbing is getting a common language. OpenTelemetry, the open standard most monitoring tools already speak, has semantic conventions for generative AI: standard names for model calls, agent steps, tools and token counts. They're still marked "Development", so expect names to shift. But it means your traces aren't locked into one vendor.</p>
+<p><strong>Where AI plugs in now: watch, don't touch</strong></p>
+<p>The first step is the safest one in this whole series. Observability only reads. It never changes what a customer sees.</p>
+<p>→ Turn on tracing for one agent. Most agent frameworks and model SDKs can emit traces with a few lines of setup.<br>
+→ Add checks that look inside the spans, not just at status codes: a tool that returned zero rows, a retrieval that found nothing, an answer that cites nothing it was given.<br>
+→ Sample a slice of conversations every day and let an LLM judge ask one question: was this answer grounded in what the tools returned?<br>
+→ Alert on rates, not single events. One empty lookup is normal. Twelve percent in an hour is an incident.</p>
+<p>If I had to pick only six numbers to watch, these are the ones.</p>
+<figure><img src="A-day36-3-in-article-vital-signs.jpg" alt="Caption: Six vital signs for any AI agent, with what normal looks like and when to wake someone up. Screenshot it before your next go-live review." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: Six vital signs for any AI agent, with what normal looks like and when to wake someone up. Screenshot it before your next go-live review.</figcaption></figure>
+
+<p>The one most teams miss is the empty one. Empty retrievals and empty tool results are the agent equivalent of a patient who's gone quiet. Nothing is screaming. That's the problem.</p>
+<p><strong>Watch it work</strong></p>
+<p>Here's the 3 AM night again, through two windows: the dashboard that was green all along, and the trace that would have shown the problem at 11:52.</p>
+<figure><img src="A-day36-4-in-article-trace-fill.gif" alt="Caption: The old dashboard stays green the whole time. The trace fills in span by span, and the order lookup, 200 OK with zero rows, turns amber, then red. Illustrative. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow." width="1000" height="750" loading="lazy" decoding="async"><figcaption>Caption: The old dashboard stays green the whole time. The trace fills in span by span, and the order lookup, 200 OK with zero rows, turns amber, then red. Illustrative. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow.</figcaption></figure>
+
+<p><strong>Where it's heading with agents</strong></p>
+<p>In two or three years, I don't think a human will be the first one reading the traces at 3 AM. An agent will.</p>
+<p>→ An investigation agent watches the vital signs, notices empty lookups jumping from 1% to 12%, finds the first bad span and the change that came just before it, and drafts the incident note before anyone's awake.<br>
+→ It proposes the fix (roll back the change, switch the agent to "I'll get a person to check your order") and a human approves it.<br>
+→ Every bad trace becomes a test case for the eval gate from Day 35, so the same mistake can't ship twice.<br>
+→ Traces follow a request across many agents, not just one, the way service meshes trace calls between microservices today.<br>
+→ Auditors will ask for them. The EU AI Act's Article 12 says high-risk AI systems must allow automatic recording of events over their lifetime. A trace is a much better answer to that than a log that says "200".</p>
+<p>There's a new job here, and I think it's one of the most useful in this field. An AgentOps Engineer runs AI agents in production the way site reliability engineers run services: owns the traces, the vital signs, the alerts and the rollback. The title is still settling. Some teams call it LLMOps, some fold it into SRE. Whoever has the job, it's the person whose phone should ring at 3:07, and they should get the call from a check, not from a customer.</p>
+<p>If you can't see inside the conversation, you're not monitoring the agent. You're monitoring the server it lives on.</p>
+<p><strong>Pros</strong><br>
+→ You find silent failures in minutes, not from complaints the next morning<br>
+→ Every answer can be explained afterward: what it saw, what it called, what it cost<br>
+→ The same traces feed your evals, your cost reports and your audit trail</p>
+<p><strong>Cons</strong><br>
+→ Traces hold customer messages, so they're sensitive data with their own security and retention rules<br>
+→ Storing every span of every conversation gets expensive; you'll end up sampling<br>
+→ More signals mean more alerts, and a team that gets paged for noise stops answering</p>
+<p><strong>The hard parts</strong></p>
+<p>Privacy comes first. A trace of a support conversation contains names, addresses and order details. Mask what you can before it's stored, decide who can read raw traces, and set a retention period. "We log everything" is not a privacy policy.</p>
+<p>"Empty" isn't always wrong. Sometimes there really is no order with that number. The skill is in the rate and the context: a spike of empties right after a deployment means one thing, a steady 1% means another. Expect to tune this for weeks.</p>
+<p>LLM judges miss things too. A judge that grades groundedness can be fooled by a fluent answer. Keep a small human sample, and keep code checks for anything a rule can catch.</p>
+<p>The standards are moving. The OpenTelemetry GenAI conventions are still in development, and vendors map them differently. Pick tools that export open formats, so a change of vendor doesn't mean losing your history.</p>
+<p>And dashboards don't fix anything. Someone has to own them. In a recent LangChain survey of 1,340 practitioners, 89% said they had some observability for their agents, but only 62% had detailed tracing of individual steps and tool calls. It's a survey of people already building agents, so the real world is probably worse. Having a tool isn't the same as having someone look.</p>
+<p><strong>The opportunity</strong></p>
+<p>Who pays: anyone whose AI agent talks to customers, patients, students or suppliers without a human reading every reply. Retailers, banks, insurers, airlines, hospitals, universities, SaaS companies.</p>
+<p>What it creates:<br>
+→ AgentOps as a service: tracing, vital signs and on-call for teams that can't hire an AgentOps Engineer yet<br>
+→ Silent-failure audits: replay a week of traces and find the conversations that "succeeded" from nothing<br>
+→ Grounding checks as a product: did the answer actually come from what the tools returned?<br>
+→ Trace privacy: masking, retention and access control built for conversation data<br>
+→ Audit-ready trace reports for regulators and boards, starting with high-risk uses in the EU</p>
+<p>The money in this market won't be in drawing more charts. It'll be in knowing which empty result matters.</p>
+<p><strong>Tools to try</strong><br>
+Langfuse (open source and self-hostable; acquired by ClickHouse in January 2026) · Arize Phoenix (built on OpenTelemetry; you can self-host it) · LangSmith (works with any framework through OpenTelemetry, not only LangChain) · Datadog LLM Observability (traces agent steps and tool calls next to your existing monitoring) · Grafana Cloud's AI Observability with OpenLIT. Whichever you pick, emit OpenTelemetry so you can move later.</p>
+<hr>
+<p><strong>Your turn</strong><br>
+<strong>Your agent's dashboard is all green right now. Do you trust it? Yes or no.</strong></p>
+<p>Tag the person in your team whose phone rings at 3 AM.</p>
+<p><em>Day 36 of 50 · follow along. Tomorrow: Day 37 · Which of Your AI Agents Is Actually Worth What It Costs?</em></p>
+</div>
+<div class="tags"><span>#ArchitectureOfTheDay</span><span>#AgenticAI</span><span>#AIArchitecture</span><span>#Observability</span><span>#AgentOps</span><span>#LLMOps</span><span>#OpenTelemetry</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../a-day35-evals/"><span>&#8592; Previous</span>You Changed One Line in the Prompt. Would You Know If Your AI Agent Broke?</a><a class="next" href="../a-day37-cost/"><span>Next &#8594;</span>Which of Your AI Agents Is Actually Worth What It Costs?</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>

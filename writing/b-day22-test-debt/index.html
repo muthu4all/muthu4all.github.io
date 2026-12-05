@@ -52,17 +52,17 @@
 <p>Google's DORA research saw a hint of this in its 2024 report: it estimated that every 25% rise in AI adoption came with a 7.2% drop in delivery stability. That's a survey correlation, not proof. But it matches what I see in legacy codebases.</p>
 <p>In money code, three things make it worse:</p>
 <p>→ <strong>Coverage lies politely.</strong> 31% tells you which lines ran, not whether anyone checked the answer.<br>
-→ <strong>Rounding lives in the gaps.</strong> Paise, GST, part-prepayments, the last instalment. The old tests were written for the happy path of 2012.<br>
+→ <strong>Rounding lives in the gaps.</strong> Paise, GST, part-prepayments, the last installment. The old tests were written for the happy path of 2012.<br>
 → <strong>The reviewer can't see it.</strong> A diff that reads better than the original gets approved. Nobody reviews a rounding mode at midnight.</p>
-<figure><img src="B-day22-2-in-article-behaviour-tests-flow.jpg" alt="Caption: From production behaviour to a merge gate. AI records and drafts; a person decides what&#x27;s correct; the gate replays it on every change." width="1600" height="900" loading="lazy" decoding="async"><figcaption>Caption: From production behaviour to a merge gate. AI records and drafts; a person decides what&#x27;s correct; the gate replays it on every change.</figcaption></figure>
+<figure><img src="B-day22-2-in-article-behaviour-tests-flow.jpg" alt="Caption: From production behavior to a merge gate. AI records and drafts; a person decides what&#x27;s correct; the gate replays it on every change." width="1600" height="900" loading="lazy" decoding="async"><figcaption>Caption: From production behavior to a merge gate. AI records and drafts; a person decides what&#x27;s correct; the gate replays it on every change.</figcaption></figure>
 
 <p><strong>The solution: write the tests from what production actually does</strong></p>
 <p>You don't hand-write 2,000 tests for a 14-year-old module. You record them, and a person approves them.</p>
-<p>→ <strong>1. Characterisation tests, or a "golden master".</strong> Michael Feathers named the idea in <em>Working Effectively with Legacy Code</em>: before you change old code, write tests that pin down what it does today, not what the spec says. Run a few thousand real, masked transactions through the current code and save the outputs. Any change to an output becomes a question.<br>
+<p>→ <strong>1. Characterization tests, or a "golden master".</strong> Michael Feathers named the idea in <em>Working Effectively with Legacy Code</em>: before you change old code, write tests that pin down what it does today, not what the spec says. Run a few thousand real, masked transactions through the current code and save the outputs. Any change to an output becomes a question.<br>
 → <strong>2. Replay production traffic in a sandbox.</strong> Record real API calls along with their database and downstream responses, then replay them against the new build. Keploy, an open-source project started by Indian founders, works this way.<br>
 → <strong>3. Property tests for money rules.</strong> Instead of examples, state rules that must hold for any loan: principal plus interest equals the total paid; no paisa appears or disappears after a prepayment; GST is 18% of the processing fee, rounded once. Tools like jqwik or Hypothesis throw thousands of random loans at those rules.<br>
 → <strong>4. Mutation testing.</strong> Break the code on purpose (change a &gt;= to &gt;, round down instead of up) and see if any test notices. PIT does this for Java, Stryker for JavaScript, C# and Scala. If the broken code still passes, your tests are decoration.<br>
-→ <strong>5. AI drafts, a person approves.</strong> GitHub Copilot, Claude Code or Cursor can draft tests at scale, and Diffblue Cover generates Java unit tests that capture current behaviour. But recorded isn't the same as correct. Lakshmi goes through the cases in groups and marks each one: keep, old bug, or ask.<br>
+→ <strong>5. AI drafts, a person approves.</strong> GitHub Copilot, Claude Code or Cursor can draft tests at scale, and Diffblue Cover generates Java unit tests that capture current behavior. But recorded isn't the same as correct. Lakshmi goes through the cases in groups and marks each one: keep, old bug, or ask.<br>
 → <strong>6. One rule for the agents.</strong> No AI change merges to payment code without new tests on the paths it changed.</p>
 <p>In our story, the replay stage fails on case 1,284: expected ₹4,317, got ₹4,316.63. The merge stops. Lakshmi marks whole-rupee EMIs as "keep", because that's what the customers' schedules say. Arjun's refactor goes in the next day with the rounding put back, and with a test that will catch it for good.</p>
 <p><strong>Tests are memory that runs.</strong></p>
@@ -71,7 +71,7 @@
 <p>👉 <strong>[GIF: B-day22-4-in-article-pipeline-replay.gif]</strong><br>
 <em>Caption: One AI change, two pipelines. The old one is all green while money leaks; the new one replays production cases, one turns red, and the merge stops. All details illustrative.</em></p>
 <p><strong>Who does this work</strong></p>
-<p>Recording behaviour is easy. Knowing which behaviours matter isn't. That's work for a <strong>forward deployed engineer (FDE)</strong>: an engineer who works inside the customer's team and ships on their real systems. Here that means two weeks with payments ops, learning the edge cases nobody wrote down: a part-prepayment on the EMI date, a bounced NACH debit presented again, a waived processing fee that still needs its GST handled right.</p>
+<p>Recording behavior is easy. Knowing which behaviors matter isn't. That's work for a <strong>forward deployed engineer (FDE)</strong>: an engineer who works inside the customer's team and ships on their real systems. Here that means two weeks with payments ops, learning the edge cases nobody wrote down: a part-prepayment on the EMI date, a bounced NACH debit presented again, a waived processing fee that still needs its GST handled right.</p>
 <p>Then someone has to run it. Some teams call that person an <strong>AgentOps engineer</strong>: they own the rules the coding agents work under, watch the mutation score on payment code and look at every agent change the gate blocks. The titles are still settling. The job isn't new. It's the QA lead's job, with AI agents to supervise.</p>
 <p>On 25 Oct I wrote "Your Last COBOL Expert Retires Next Year. Who Remembers Why the Code Works?" This is part of the answer. When the people who remember leave, tests are what's left.</p>
 <p><strong>The hard parts</strong></p>
@@ -79,12 +79,12 @@
 → <strong>Production data is personal data.</strong> Mask names, account numbers and phone numbers before anything leaves production. The DPDP Act doesn't stop applying because it's a test environment.<br>
 → <strong>Replays drift.</strong> Dates, rate resets and holidays change outputs for reasons that aren't bugs. Budget time to make them stable.<br>
 → <strong>Mutation testing is slow.</strong> Run it on the payment paths, nightly, not on every commit.<br>
-→ <strong>Lakshmi has a day job.</strong> Nobody reads 2,300 cases one by one. Group them by behaviour, and she approves 40 groups, not 2,300 rows.</p>
+→ <strong>Lakshmi has a day job.</strong> Nobody reads 2,300 cases one by one. Group them by behavior, and she approves 40 groups, not 2,300 rows.</p>
 <p><strong>The opportunity</strong></p>
 <p>→ <strong>For QA leads:</strong> pick your riskiest money module and run a mutation tool on it this week. The number of broken versions your tests didn't notice is your real coverage number.<br>
 → <strong>For engineering managers and CTOs:</strong> make "new tests on changed paths" a merge rule for agent changes before you give agents more access, not after.<br>
 → <strong>For payments and ops teams:</strong> you're part of testing now. Your "that's not how we do it" is the most valuable test input there is.<br>
-→ <strong>For IT services firms and testing startups:</strong> test-debt paydown for banks, NBFCs and fintechs. Record, characterise, get domain sign-off, then let the agents in. Every lender modernising a 2010s loan system needs this before AI agents can touch it safely.</p>
+→ <strong>For IT services firms and testing startups:</strong> test-debt paydown for banks, NBFCs and fintechs. Record, characterize, get domain sign-off, then let the agents in. Every lender modernizing a 2010s loan system needs this before AI agents can touch it safely.</p>
 <hr>
 <p><strong>Your turn 👇</strong><br>
 <strong>Your payment code's tests: would you trust them with an AI agent's change tonight? Yes or no.</strong></p>

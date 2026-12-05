@@ -51,7 +51,7 @@
 <p>→ A workflow: code decides the order of steps. AI may do the work <em>inside</em> a step, like reading a scanned document, but it doesn't choose what happens next.<br>
 → An agent: the model decides the next step, which tool to call, and when it's done.</p>
 <p>Anthropic's December 2024 guide, Building Effective Agents, draws the line the same way: workflows run through "predefined code paths", while agents "dynamically direct their own processes and tool usage". LangGraph's docs make the same split. And the guide's advice is the part I skipped: find "the simplest solution possible", and add complexity only when you need it.</p>
-<figure><img src="A-day31-2-in-article-metro-vs-maze.jpg" alt="Caption: The same onboarding job, drawn two ways. Top: a metro line with fixed stations and one amber AI station. Bottom: an open maze, where the agent picks its own route and a new one next time. Grey is what the courier firm already runs. Illustrative." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: The same onboarding job, drawn two ways. Top: a metro line with fixed stations and one amber AI station. Bottom: an open maze, where the agent picks its own route and a new one next time. Grey is what the courier firm already runs. Illustrative.</figcaption></figure>
+<figure><img src="A-day31-2-in-article-metro-vs-maze.jpg" alt="Caption: The same onboarding job, drawn two ways. Top: a metro line with fixed stations and one amber AI station. Bottom: an open maze, where the agent picks its own route and a new one next time. Gray is what the courier firm already runs. Illustrative." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: The same onboarding job, drawn two ways. Top: a metro line with fixed stations and one amber AI station. Bottom: an open maze, where the agent picks its own route and a new one next time. Gray is what the courier firm already runs. Illustrative.</figcaption></figure>
 
 <p>It isn't a switch. It's a dial, with stops in between:</p>
 <ol>
@@ -63,7 +63,7 @@
 </ol>
 <p>I used to start at 5 and work backwards. Now I start at 1 and turn the dial only as far as the job needs.</p>
 <p><strong>Where AI plugs in now: one messy step</strong></p>
-<p>Take the checklist you already have, written or in someone's head, and find the one step where a person has to <em>read</em> something. At the courier firm, that's step 3. GST certificates come in as phone photos, address proofs in three formats, company names spelt two ways.</p>
+<p>Take the checklist you already have, written or in someone's head, and find the one step where a person has to <em>read</em> something. At the courier firm, that's step 3. GST certificates come in as phone photos, address proofs in three formats, company names spelled two ways.</p>
 <p>That's where AI earns its place. It reads the documents, pulls out the fields, matches them against the GSTIN record, and flags anything that doesn't match. Everything else stays plain code: the rate card is a rule, the account is an API call, the pickup is a booking.</p>
 <p>You get most of the time saved, from a couple of days of back-and-forth to the same day, and none of the wandering. When something breaks, you know which station it broke at.</p>
 <p><strong>Where it's heading with agents: the exceptions</strong></p>
@@ -98,7 +98,7 @@
 → Agent-to-workflow rebuilds for pilots that are too slow, too costly or too unpredictable<br>
 → Exception agents: fenced agents that only handle the cases the workflow can't<br>
 → FDE-led rollouts for SMEs that run on WhatsApp, Tally and spreadsheets</p>
-<p>India is well placed for this. The services firms and global capability centres in Chennai, Bengaluru and Hyderabad already know how to write runbooks. This is the same discipline, with a dial.</p>
+<p>India is well placed for this. The services firms and global capability centers in Chennai, Bengaluru and Hyderabad already know how to write runbooks. This is the same discipline, with a dial.</p>
 <p>A checklist doesn't get bored. An agent doesn't need to be clever every time.</p>
 <p><strong>Tools to try</strong><br>
 n8n (an AI Agent node beside plain nodes on one canvas) · Make (scenarios, plus Make AI Agents) · Zapier (Zaps, plus Zapier Agents) · LangGraph (you draw the graph and choose where the model decides) · Microsoft Power Automate and Copilot Studio agent flows (deterministic flows with AI actions inside). For reading: Anthropic's Building Effective Agents.</p>

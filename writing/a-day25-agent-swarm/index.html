@@ -53,7 +53,7 @@
 → It ends when some agent answers the customer. If none does, it doesn't end.</p>
 <p>That last line is the whole article.</p>
 <p>OpenAI's Swarm, an experimental, educational library from 2024, made the pattern popular; its production successor, the OpenAI Agents SDK, is built around handoffs. LangGraph, AWS's Strands Agents and Microsoft Agent Framework all ship their own versions.</p>
-<figure><img src="A-day25-2-in-article-architecture.jpg" alt="Caption: A swarm with rules. Five agents hand the case to each other, everyone reads one shared case record, and plain code around them sets the map, the limits, the decider and the exit. Grey is what you already have. Amber is new." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: A swarm with rules. Five agents hand the case to each other, everyone reads one shared case record, and plain code around them sets the map, the limits, the decider and the exit. Grey is what you already have. Amber is new.</figcaption></figure>
+<figure><img src="A-day25-2-in-article-architecture.jpg" alt="Caption: A swarm with rules. Five agents hand the case to each other, everyone reads one shared case record, and plain code around them sets the map, the limits, the decider and the exit. Gray is what you already have. Amber is new." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: A swarm with rules. Five agents hand the case to each other, everyone reads one shared case record, and plain code around them sets the map, the limits, the decider and the exit. Gray is what you already have. Amber is new.</figcaption></figure>
 
 <p><strong>Why good agents loop</strong></p>
 <p>Here's the part people don't like hearing: none of the five agents was wrong. Each one made a reasonable call. The architecture let five reasonable calls go in a circle.</p>
@@ -94,7 +94,7 @@
 <p>Who pays? Banks, NBFCs, insurers, telecoms and appliance brands: anyone whose customers already complain about being bounced between departments.</p>
 <p>Two products:</p>
 <p>→ <strong>Cross-department journey agents with the contract built in.</strong> Sell the outcome: "refund cases closed in under five turns, with a named decider and a full trace."<br>
-→ <strong>Agent conversation audits.</strong> Contact centres already pay for call-quality audits. This is the same for agent-to-agent talk: find the loops, the re-asks and the cost per decision, and report it monthly. India's BPO industry already has the people and the habit. The new skill is reading traces.</p>
+→ <strong>Agent conversation audits.</strong> Contact centers already pay for call-quality audits. This is the same for agent-to-agent talk: find the loops, the re-asks and the cost per decision, and report it monthly. India's BPO industry already has the people and the habit. The new skill is reading traces.</p>
 <p><strong>Tools to try</strong><br>
 OpenAI Agents SDK (handoffs, input filters, a max-turns limit) · LangGraph Swarm · Strands Agents Swarm from AWS (handoff limits, timeouts, repetitive-handoff detection) · Microsoft Agent Framework (handoff and group-chat orchestration, the successor to AutoGen and Semantic Kernel) · CrewAI (iteration limits, delegation off by default).</p>
 <hr>

@@ -50,7 +50,7 @@
 <p>A stream processor such as Apache Flink sits on that stream and keeps a running picture: how many debits from this account in the last minute, is this payee new, has this device ever been seen before.</p>
 <p>Banks and payment companies already run this way for rules: "block if more than five debits a minute". And the volume makes it necessary. NPCI's data shows UPI handled about 25.5 billion transactions in October 2026 alone. Nobody reviews that by hand, and nobody should review it from last night's copy.</p>
 <p>👉 <strong>[IMAGE: A-day14-2-in-article-architecture.png]</strong><br>
-<em>Caption: Three clocks. A fast model scores every event in milliseconds, plain-code limits decide, and the AI agent works the case in minutes. Grey is what you already have. Amber is new.</em></p>
+<em>Caption: Three clocks. A fast model scores every event in milliseconds, plain-code limits decide, and the AI agent works the case in minutes. Gray is what you already have. Amber is new.</em></p>
 <p><strong>Where AI plugs in now: three clocks, not one</strong></p>
 <p>Here's the mistake I see in agent demos: someone wires a large language model into the payment path and asks it, "Is this fraud?" for every transaction. It's too slow, too costly, and it doesn't give the same answer twice.</p>
 <p>Split the work by speed instead:</p>

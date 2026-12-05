@@ -58,7 +58,7 @@
 → <strong>Agents call products, not tables.</strong> The data product is exposed as a tool, often through an MCP server, with the same permissions a person would have. The agent never wanders into <code>sales_all_regions_v2</code> again.<br>
 → <strong>A failed check blocks the agent.</strong> If Karnataka's load still has returns in it, the product fails its contract, the agent gets "not available", and the owner is paged.</p>
 <p>👉 <strong>[IMAGE: A-day19-2-in-article-architecture.png]</strong><br>
-<em>Caption: Each domain owns a data product with a contract and a named owner. Agents call products through a catalog, never raw tables. Grey is what you already have. Amber is new.</em></p>
+<em>Caption: Each domain owns a data product with a contract and a named owner. Agents call products through a catalog, never raw tables. Gray is what you already have. Amber is new.</em></p>
 <p>This isn't the same as Day 11's semantic layer. That was about defining "revenue" once. This is about who stands behind the data underneath it, region by region, when it goes wrong.</p>
 <p><strong>Where it's heading with agents</strong></p>
 <p>In two or three years, I expect agents to be the biggest consumers of company data, ahead of dashboards. An incentive agent, a replenishment agent, a collections agent and the CFO's assistant, all asking the sales domain every hour.</p>
@@ -75,7 +75,7 @@
 → The people who understand the data now control its quality, instead of a central team guessing<br>
 → Agents get clean, versioned tools instead of hundreds of tables, which also makes their answers easier to audit</p>
 <p><strong>Cons</strong><br>
-→ It's an organisation change before it's a technology change, and sales ops didn't ask for a new job<br>
+→ It's an organization change before it's a technology change, and sales ops didn't ask for a new job<br>
 → Domains drift apart. Five teams with five definitions of "customer" is a mess of a different kind<br>
 → Smaller companies may not have enough people to own a product per domain. For them, start with the one domain that feeds an agent that moves money</p>
 <p><strong>The hard part</strong></p>
@@ -86,7 +86,7 @@
 <p>That's the market: <strong>data products packaged as agent tools.</strong> Pick the five datasets your agents touch most. Find a business owner for each. Write the contract, add the checks, publish it through a catalog with an MCP endpoint, and retire the raw-table access. Then run it as a service, with one monthly report to the CFO: which agents used which products, how many checks failed, and how much money those failures would have moved.</p>
 <p>In India, start with distributors, NBFCs and retailers with many regions or branches. Every region does things slightly differently, and every one of them is about to be read by an agent.</p>
 <p><strong>Tools to try</strong><br>
-Databricks Unity Catalog with its managed MCP servers · Snowflake Horizon Catalog and its internal marketplace · dbt model contracts to enforce columns and types · Collibra or Atlan to catalogue products and their owners · the Open Data Contract Standard for a vendor-neutral contract file · any model behind the agent: Claude, GPT, Gemini or an open model.</p>
+Databricks Unity Catalog with its managed MCP servers · Snowflake Horizon Catalog and its internal marketplace · dbt model contracts to enforce columns and types · Collibra or Atlan to catalog products and their owners · the Open Data Contract Standard for a vendor-neutral contract file · any model behind the agent: Claude, GPT, Gemini or an open model.</p>
 <hr>
 <p><strong>Your turn 👇</strong><br>
 <strong>When an agent pays out on bad data, who owns the mistake: the data team or the business team? Pick one.</strong></p>

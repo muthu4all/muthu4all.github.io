@@ -41,7 +41,7 @@
 </header>
 <div class="body">
 <p>Month-end, Tuesday, 11:42 PM. Your accounts payable agent sees invoice #4471 from a steel supplier in Coimbatore. ₹3,84,000. It checks the purchase order, matches the goods receipt, and releases the payment. Good agent.</p>
-<p>At 11:43, the network blinks. The acknowledgement gets lost. The event gets delivered again.</p>
+<p>At 11:43, the network blinks. The acknowledgment gets lost. The event gets delivered again.</p>
 <p>The agent sees invoice #4471. It checks the purchase order, matches the goods receipt, and releases the payment.</p>
 <p><strong>₹3,84,000. Twice. And every log line says the agent did its job.</strong> (The story is illustrative. The failure isn't.)</p>
 <p>The agent wasn't wrong. It was doing exactly what we asked. Nobody told it that "the same event twice" is a normal Tuesday.</p>
@@ -49,7 +49,7 @@
 <p>Most modern back offices run on events. Something happens (invoice received, order placed, claim filed), a message goes onto a backbone like Kafka or EventBridge, and any system that cares picks it up. Nobody calls anybody directly, so systems stay loosely coupled and work keeps flowing.</p>
 <p>Here's the part every event engineer knows and most AI teams don't: <strong>these systems promise "at least once", not "exactly once".</strong> A message can arrive twice. AWS's own guidance says consumers should identify and safely handle duplicates. That's fine when a duplicate updates a dashboard. It's not fine when the consumer holds a payment button.</p>
 <p>👉 <strong>[IMAGE: A-day05-2-in-article-architecture.png]</strong><br>
-<em>Caption: The agent decides. The payment service pays, once. Grey is what you already have. Amber is new.</em></p>
+<em>Caption: The agent decides. The payment service pays, once. Gray is what you already have. Amber is new.</em></p>
 <p><strong>Where AI plugs in now: the agent as an event consumer</strong></p>
 <p>Put the agent on the backbone as one more consumer, and give it one job: read the event and emit a decision as a new event. Never let it touch the money directly.</p>
 <p>→ <strong>Invoice received</strong> goes in.<br>

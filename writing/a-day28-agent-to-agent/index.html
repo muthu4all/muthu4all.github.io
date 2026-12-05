@@ -41,22 +41,22 @@
 </header>
 <div class="body">
 <p>Monday, 7:40 AM. Harish, procurement head at a pump maker in Hosur, gets a call from the gate. Two trucks of steel coil are waiting. He didn't order any.</p>
-<p>His procurement agent did. At 2:14 AM it negotiated with a Raipur steel supplier's sales agent and accepted 200 tonnes at ₹58,400 a tonne. That's about ₹1.17 crore. The approved budget was ₹54,000 a tonne, and the plan said 150 tonnes. Nobody at either company read the deal before the trucks left. (Both companies are composites, and every number here is <em>illustrative</em>.)</p>
+<p>His procurement agent did. At 2:14 AM it negotiated with a Raipur steel supplier's sales agent and accepted 200 metric tons at ₹58,400 a metric ton. That's about ₹1.17 crore. The approved budget was ₹54,000 a metric ton, and the plan said 150 metric tons. Nobody at either company read the deal before the trucks left. (Both companies are composites, and every number here is <em>illustrative</em>.)</p>
 <p>So: is that a contract?</p>
-<p>Last night I wrote about customers' AI agents buying from you through APIs and agent-ready catalogues. Today is the plumbing underneath, and whether what two agents agree binds anyone.</p>
+<p>Last night I wrote about customers' AI agents buying from you through APIs and agent-ready catalogs. Today is the plumbing underneath, and whether what two agents agree binds anyone.</p>
 <p><strong>The architecture today</strong></p>
 <p>Yesterday was MCP, which connects an agent to tools and data. Today's protocol connects an agent to another company's agent, often on a different vendor's stack.</p>
 <p>The best-known one is A2A (Agent2Agent). Google launched it in April 2025 and handed it to the Linux Foundation that June, with AWS, Cisco, Microsoft, Salesforce, SAP and ServiceNow among the founding members. Here's how it works:</p>
 <p>→ Each agent publishes an agent card: a small JSON file at a well-known web address saying who it is, what it can do and how to authenticate.<br>
-→ The buyer's agent finds the supplier's card and sends it a task: "quote for 200 tonnes of HR coil."<br>
+→ The buyer's agent finds the supplier's card and sends it a task: "quote for 200 metric tons of HR coil."<br>
 → They exchange offers and counters until the task is done, fails, or needs a person.</p>
 <p>The short version: MCP goes down to your tools. A2A goes across to someone else's agent.</p>
-<figure><img src="A-day28-2-in-article-architecture.jpg" alt="Caption: Two companies, two agents, one protocol. Grey is what both companies already run. Amber is new: the agents, their cards, the mandate check and the deal log." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: Two companies, two agents, one protocol. Grey is what both companies already run. Amber is new: the agents, their cards, the mandate check and the deal log.</figcaption></figure>
+<figure><img src="A-day28-2-in-article-architecture.jpg" alt="Caption: Two companies, two agents, one protocol. Gray is what both companies already run. Amber is new: the agents, their cards, the mandate check and the deal log." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: Two companies, two agents, one protocol. Gray is what both companies already run. Amber is new: the agents, their cards, the mandate check and the deal log.</figcaption></figure>
 
 <p><strong>Is it a contract? Careful here</strong></p>
 <p>I'm not a lawyer, and this isn't legal advice. Ask yours. But two sections of India's IT Act, 2000 are worth knowing.</p>
 <p>Section 10A says a contract isn't unenforceable just because the offer and acceptance were made electronically. Section 11 says an electronic record is attributed to the originator if it was sent by an information system programmed by or on behalf of the originator to operate automatically.</p>
-<p>Read together, "the agent did it, not us" looks like a weak defence. I expect the first real disputes to be messy. But the useful question isn't legal. It's this: <strong>what was the agent allowed to agree to?</strong> At the Hosur company, nobody had written that down.</p>
+<p>Read together, "the agent did it, not us" looks like a weak defense. I expect the first real disputes to be messy. But the useful question isn't legal. It's this: <strong>what was the agent allowed to agree to?</strong> At the Hosur company, nobody had written that down.</p>
 <p><strong>An agent without a mandate is a signatory without a limit.</strong></p>
 <p><strong>Where AI plugs in now: quotes, not acceptance</strong></p>
 <p>The low-risk start is simple. Let the agents do everything except say yes.</p>
@@ -77,7 +77,7 @@
 <p><strong>Watch it work</strong></p>
 <p>The same negotiation, two endings.</p>
 <p>👉 <strong>[GIF: A-day28-4-in-article-negotiation.gif]</strong><br>
-<em>Caption: Offers go back and forth over A2A and the buyer's counters creep up. Without a mandate, the deal closes at ₹58,400 a tonne. With one, the agent stops and sends it to Harish to sign. All figures illustrative.</em></p>
+<em>Caption: Offers go back and forth over A2A and the buyer's counters creep up. Without a mandate, the deal closes at ₹58,400 a metric ton. With one, the agent stops and sends it to Harish to sign. All figures illustrative.</em></p>
 <p><strong>Pros</strong><br>
 → Quotes in minutes, not days, and you can ask ten suppliers instead of three<br>
 → Every offer is on record, which beats a phone call nobody minuted<br>

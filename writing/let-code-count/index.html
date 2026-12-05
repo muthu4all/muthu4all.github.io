@@ -87,12 +87,12 @@ A miscalibrated weighing scale gives you the same wrong reading every time. Dete
 <p>An agent doesn't just answer. It decides which tool to use, gathers data and takes actions. Every one of those steps is a new chance to go wrong.</p>
 <p>So the boundaries need to be explicit.</p>
 <p>An agent can <em>prepare</em> a payment from an invoice. That doesn't mean it should <em>approve and execute</em> the payment on its own.</p>
-<p>Reading the invoice, calculating the amount, checking the vendor, authorising and paying should each have a clear owner and a clear control. The agent coordinates. It isn't the final authority on everything.</p>
+<p>Reading the invoice, calculating the amount, checking the vendor, authorizing and paying should each have a clear owner and a clear control. The agent coordinates. It isn't the final authority on everything.</p>
 <p>And when something doesn't add up, the system should <strong>fail closed</strong>: stop and ask instead of inventing a value to keep the workflow moving.</p>
 <p><strong>Where this leaves us</strong></p>
 <p>The first wave of enterprise GenAI was about what models <em>can</em> do.</p>
 <p>The next wave is about how <em>reliably</em> we can plug them into real business operations.</p>
-<p>A proof of concept shows the model can read an invoice. A production system has to show that the data was validated, the maths was right, permissions were respected, failures were handled and the whole thing can be audited.</p>
+<p>A proof of concept shows the model can read an invoice. A production system has to show that the data was validated, the math was right, permissions were respected, failures were handled and the whole thing can be audited.</p>
 <p>That doesn't come from prompt engineering. It comes from system design.</p>
 <p>So I don't think the goal is to make AI deterministic. That fights the very thing that makes it useful.</p>
 <p>The goal is to make sure <strong>probabilistic outputs can never bypass the deterministic controls your business depends on.</strong></p>

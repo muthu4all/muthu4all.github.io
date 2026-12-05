@@ -49,7 +49,7 @@
 <p>Event sourcing changes what you store. You don't overwrite the current state. You append every change as an event: invoice received, vendor checked, payment approved. The current state is simply all the events added up.</p>
 <p>If that sounds abstract, look at a bank passbook. Your balance isn't stored on its own. It's every entry since you opened the account, line after line, and nobody rubs one out.</p>
 <p>👉 <strong>[IMAGE: A-day10-2-in-article-architecture.png]</strong><br>
-<em>Caption: The agent reads from the read side and only proposes commands. Plain code decides. Every step, including the agent's own decision, lands in an append-only log. Grey is what you already have. Amber is new.</em></p>
+<em>Caption: The agent reads from the read side and only proposes commands. Plain code decides. Every step, including the agent's own decision, lands in an append-only log. Gray is what you already have. Amber is new.</em></p>
 <p><strong>Where AI plugs in now: read here, propose there, record everything</strong></p>
 <p>Three changes, all low-risk:</p>
 <p>→ <strong>The agent reads only from read models.</strong> It never touches the write database. It can't corrupt anything there.<br>

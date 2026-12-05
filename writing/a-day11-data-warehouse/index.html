@@ -48,14 +48,14 @@
 <p>Day 11 opens Phase 2 of this series. The next ten days are about data, because no agent is smarter than the numbers it can find.</p>
 <p><strong>The architecture today</strong></p>
 <p>A data warehouse is the company's official memory. Every night, jobs pull data out of Tally or SAP, the billing system, the POS and the CRM. They clean it and load it into neat fact and dimension tables. Dashboards and finance reports read from there.</p>
-<p>It works because a few analysts know the rules. Revenue is counted on invoice date, not order date. GST isn't revenue. Returns and credit notes come off. Cancelled orders don't count.</p>
+<p>It works because a few analysts know the rules. Revenue is counted on invoice date, not order date. GST isn't revenue. Returns and credit notes come off. Canceled orders don't count.</p>
 <p>Those rules live in report formulas, in old SQL, and in two people's heads. Not in one place a machine can read.</p>
 <p><strong>Where AI plugs in now: a semantic layer, not raw tables</strong></p>
 <p>The tempting shortcut is text-to-SQL straight on the warehouse. The model sees forty tables, guesses the joins and writes a query. It looks brilliant in a demo.</p>
-<p>That's how you get ₹4 crore. In this example, the agent's own query included GST, ignored returns, counted cancelled orders, and doubled some rows through a bad join. Every query ran. Every query was wrong.</p>
+<p>That's how you get ₹4 crore. In this example, the agent's own query included GST, ignored returns, counted canceled orders, and doubled some rows through a bad join. Every query ran. Every query was wrong.</p>
 <p>The fix is a layer that most companies skipped: a <strong>semantic layer</strong>. You write each business metric down once, as code: net revenue, gross margin, active customer, DSO. The agent doesn't pick tables. It picks a metric, a time period and a filter. The layer turns that into SQL that finance has already approved.</p>
 <p>👉 <strong>[IMAGE: A-day11-2-in-article-architecture.png]</strong><br>
-<em>Caption: The warehouse stays as it is. The agent only talks to the semantic layer, which holds the metric definitions finance approved. Grey is what you already have. Amber is new.</em></p>
+<em>Caption: The warehouse stays as it is. The agent only talks to the semantic layer, which holds the metric definitions finance approved. Gray is what you already have. Amber is new.</em></p>
 <p>Three rules I'd start with:<br>
 → <strong>Read-only, metrics-only.</strong> The agent's database role can't see raw tables at all.<br>
 → <strong>Show the working.</strong> Every answer carries the metric definition and the SQL behind it.<br>

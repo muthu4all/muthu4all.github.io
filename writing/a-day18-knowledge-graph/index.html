@@ -42,14 +42,14 @@
 <div class="body">
 <p>An NBFC in Coimbatore put an AI agent on its business-loan desk. It reads the bank statements, checks the GST returns, pulls the bureau report and writes the credit note. It's fast and it's thorough.</p>
 <p>In March it approved three working-capital loans of ₹50 lakh each. Sri Vinayaga Traders, SV Textiles and Vinayaga Exports. Each file was clean. Each got the same careful review, one at a time.</p>
-<p>All three had the same director, R. Shankar. Two shared an office address in Tiruppur. One stood guarantor for another. That's ₹1.5 crore of exposure to one family of companies, and nobody saw it as one. In November the group stopped paying. All three loans went bad in the same week. (The NBFC, the firms, the director and every number are <em>illustrative</em>. Credit teams will recognise the pattern.)</p>
+<p>All three had the same director, R. Shankar. Two shared an office address in Tiruppur. One stood guarantor for another. That's ₹1.5 crore of exposure to one family of companies, and nobody saw it as one. In November the group stopped paying. All three loans went bad in the same week. (The NBFC, the firms, the director and every number are <em>illustrative</em>. Credit teams will recognize the pattern.)</p>
 <p><strong>The agent read every document. It never asked who was behind them.</strong></p>
 <p><strong>The architecture today</strong></p>
 <p>Most enterprise data lives in tables, and most AI agents read documents. Neither is good at relationships.</p>
 <p>A loan system stores applications as rows. The documents sit in a file store, maybe embedded for search, as we saw on Day 15. Ask the agent about Sri Vinayaga Traders and it finds everything about Sri Vinayaga Traders. It doesn't think to look for the other two firms, because nothing in the question mentions them.</p>
 <p>A knowledge graph stores the connections themselves. Things become nodes: a company, a person, a PAN, a GSTIN, an address, a bank account. Facts become edges: <em>is director of</em>, <em>owns</em>, <em>stands guarantor for</em>, <em>shares an address with</em>. Once the edges exist, "who is connected to this applicant?" is a simple query, not a research project.</p>
 <p>👉 <strong>[IMAGE: A-day18-2-in-article-architecture.png]</strong><br>
-<em>Caption: The loan system and document store stay. An extraction step builds a graph of companies, people, IDs and addresses, and the agent asks the graph before it writes a credit note. Grey is what you already have. Amber is new.</em></p>
+<em>Caption: The loan system and document store stay. An extraction step builds a graph of companies, people, IDs and addresses, and the agent asks the graph before it writes a credit note. Gray is what you already have. Amber is new.</em></p>
 <p><strong>Where AI plugs in now: build the graph, then make the agent ask it</strong></p>
 <p>The first job for AI here isn't the decision. It's the extraction, which used to take an analyst a day per file.</p>
 <p>→ <strong>Pull out the entities.</strong> A model reads the application, the GST registration, the board resolution and the bank statements, and lists every company, person, PAN, GSTIN, address and account it finds.<br>
@@ -73,7 +73,7 @@
 → Every connection keeps its source, so the credit committee can check why two firms are linked<br>
 → One graph serves credit, procurement, compliance and fraud, so you build it once</p>
 <p><strong>Cons</strong><br>
-→ Entity resolution is hard. Get it wrong and you merge two different "Shankars", or miss the same one spelt two ways<br>
+→ Entity resolution is hard. Get it wrong and you merge two different "Shankars", or miss the same one spelled two ways<br>
 → Graphs need upkeep. Directors resign, addresses change, guarantees expire, and a stale edge is a wrong answer<br>
 → A new store, a new query language, and a new skill your data team may not have yet</p>
 <p><strong>The hard parts</strong></p>

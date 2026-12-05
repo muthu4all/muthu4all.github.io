@@ -42,14 +42,14 @@
 <div class="body">
 <p>A CA firm in Madurai reads 2,000 invoices a month. Nearly all of them land in the last week.</p>
 <p>Someone sold them an AI setup with its own GPU server. It works well. For about 40 hours a month.</p>
-<p>The other 690 hours, it sits in a data centre doing nothing, and the meter keeps running. ₹80,000 a month. That's ₹40 to read one invoice. (The firm and its numbers are <em>illustrative</em>. The maths is the point.)</p>
+<p>The other 690 hours, it sits in a data center doing nothing, and the meter keeps running. ₹80,000 a month. That's ₹40 to read one invoice. (The firm and its numbers are <em>illustrative</em>. The math is the point.)</p>
 <p>The partner asked me a fair question: <strong>"Why am I paying rent for a machine that's asleep?"</strong></p>
 <p><strong>The architecture today</strong></p>
 <p>Serverless flips the old deal. You don't rent a server. You upload a small function, and the cloud runs it only when something triggers it: a file arrives, a message comes in, a timer fires. When nothing's happening, nothing's running, and nothing's billed.</p>
 <p>It's been around for more than a decade. Most back offices use it for dull jobs like resizing images and sending emails.</p>
 <p>That dull old pattern happens to suit small AI work very well, because most AI work in a small business isn't constant. It comes in bursts: month-end, GST dates, Monday morning.</p>
 <p>👉 <strong>[IMAGE: A-day09-2-in-article-architecture.png]</strong><br>
-<em>Caption: Small AI functions wake up when an invoice arrives, and go back to sleep. Tally stays exactly where it is. Grey is what you already have. Amber is new.</em></p>
+<em>Caption: Small AI functions wake up when an invoice arrives, and go back to sleep. Tally stays exactly where it is. Gray is what you already have. Amber is new.</em></p>
 <p><strong>Where AI plugs in now: small functions, not one big server</strong></p>
 <p>Don't start with an always-on agent. Start with three tiny AI functions:</p>
 <p>→ <strong>Read.</strong> A photo or PDF arrives on WhatsApp or email. The function pulls out the vendor, GSTIN, amount and date.<br>

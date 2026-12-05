@@ -49,15 +49,15 @@
 <p>That invoice agent makes about 1,20,000 model calls a month, and most of them are small:</p>
 <p>→ Is this email an invoice, a payment reminder or spam?<br>
 → Pull out the GSTIN, the invoice number and the total.<br>
-→ Summarise a three-line note from the supplier.<br>
+→ Summarize a three-line note from the supplier.<br>
 → Once in a while: work out why the PO, the goods receipt and the invoice disagree, and which is right.</p>
 <p>All four go to one model through one API key. One <code>model=</code> line in a config file, set on demo day and never touched again.</p>
 <p>On most vendors' own price lists, the largest model costs tens of times more per token than the smallest one in the same family. The ₹200 and ₹2 in the title are a figure of speech. The gap is real.</p>
-<figure><img src="A-day23-2-in-article-architecture.jpg" alt="Caption: The router sits between the agent and the models. Easy calls take the small lane, hard ones the large lane, and low-confidence answers bounce up. An eval set scores every route. Grey is existing. Amber is new." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: The router sits between the agent and the models. Easy calls take the small lane, hard ones the large lane, and low-confidence answers bounce up. An eval set scores every route. Grey is existing. Amber is new.</figcaption></figure>
+<figure><img src="A-day23-2-in-article-architecture.jpg" alt="Caption: The router sits between the agent and the models. Easy calls take the small lane, hard ones the large lane, and low-confidence answers bounce up. An eval set scores every route. Gray is existing. Amber is new." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: The router sits between the agent and the models. Easy calls take the small lane, hard ones the large lane, and low-confidence answers bounce up. An eval set scores every route. Gray is existing. Amber is new.</figcaption></figure>
 
 <p><strong>Where AI plugs in now: a model router</strong></p>
 <p>A model router sits between the agent and the models and decides which model gets each call. Three ways to decide, usually adopted in this order:</p>
-<p>→ <strong>By task type.</strong> Plain rules. Classifying and extracting go to the small model. Reconciliation and money judgement go to the large one. An afternoon's work.<br>
+<p>→ <strong>By task type.</strong> Plain rules. Classifying and extracting go to the small model. Reconciliation and money judgment go to the large one. An afternoon's work.<br>
 → <strong>By confidence.</strong> The small model answers first. If it's unsure, or a code check fails (bad GSTIN, totals don't add up), the call goes to the large model. That's the fallback.<br>
 → <strong>By a learned router.</strong> A model trained on past calls predicts which model will handle this one well. That's what Martian, Not Diamond and the cloud routers sell.</p>
 <p>None of this works without an evaluation set: a few hundred real calls with known right answers. Every route runs against it, and you track cost per task and accuracy. If the small route drops below the agreed line, it doesn't ship.</p>
@@ -91,7 +91,7 @@
 <p>Every company that put an agent into production this year has a <code>model=</code> line nobody revisited. That's the market.</p>
 <p>→ <strong>Model routing as a service for Indian SMEs.</strong> Connect to the agent they already run, build an eval set from their real invoices, set the routes, and charge a share of the monthly saving.<br>
 → <strong>Cost-optimised AI platforms for enterprises.</strong> Routing, fallbacks, evals and a cost-per-task view, so the CFO sees what every agent costs per invoice, per ticket, per claim.<br>
-→ <strong>Eval sets as a product.</strong> Labelled GST invoices, e-way bills, customer emails in Tamil and Hinglish. A router is easy to copy. A good eval set for Indian paperwork isn't.</p>
+→ <strong>Eval sets as a product.</strong> Labeled GST invoices, e-way bills, customer emails in Tamil and Hinglish. A router is easy to copy. A good eval set for Indian paperwork isn't.</p>
 <p>And the people to run it: AgentOps engineers who can read a P&amp;L as well as a trace.</p>
 <p><strong>Tools to try</strong><br>
 LiteLLM, an open-source proxy with routing and fallbacks · OpenRouter's Auto Router · Martian · Not Diamond · Amazon Bedrock Intelligent Prompt Routing · the Microsoft Foundry model router. If you run the AI gateway from Day 7, start there: the router usually lives beside it.</p>

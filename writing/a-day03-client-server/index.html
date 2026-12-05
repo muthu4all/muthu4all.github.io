@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Not Every Prompt Deserves a Data Centre.</title>
+<title>Not Every Prompt Deserves a Data Center.</title>
 <meta name="description" content="You&#x27;re on the Chennai Metro, somewhere under Anna Salai. You ask the app&#x27;s shiny new AI assistant to fix the spelling in one message. It spins. &quot;Something went wrong. Check your connection.&quot; To…">
 <meta name="author" content="Muthukumar Subramanian">
 <link rel="canonical" href="https://muthu4all.github.io/writing/a-day03-client-server/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
-<meta property="og:title" content="Not Every Prompt Deserves a Data Centre.">
+<meta property="og:title" content="Not Every Prompt Deserves a Data Center.">
 <meta property="og:description" content="You&#x27;re on the Chennai Metro, somewhere under Anna Salai. You ask the app&#x27;s shiny new AI assistant to fix the spelling in one message. It spins. &quot;Something went wrong. Check your connection.&quot; To…">
 <meta property="og:url" content="https://muthu4all.github.io/writing/a-day03-client-server/">
 <meta property="og:image" content="https://muthu4all.github.io/writing/a-day03-client-server/A-day03-1-cover-poster.jpg">
@@ -35,25 +35,25 @@
 <main class="article">
 <header>
   <div class="eyebrow">Architecture of the Day · Day 3/50 · 29 Oct 2026</div>
-  <h1>Not Every Prompt Deserves a Data Centre.</h1>
+  <h1>Not Every Prompt Deserves a Data Center.</h1>
   <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
-  <div class="cover"><img src="A-day03-1-cover-poster.jpg" alt="Cover: Not Every Prompt Deserves a Data Centre." width="1600" height="900"></div>
+  <div class="cover"><img src="A-day03-1-cover-poster.jpg" alt="Cover: Not Every Prompt Deserves a Data Center." width="1600" height="900"></div>
 </header>
 <div class="body">
 <p>You're on the Chennai Metro, somewhere under Anna Salai. You ask the app's shiny new AI assistant to fix the spelling in one message.</p>
 <p>It spins. "Something went wrong. Check your connection."</p>
-<p>To correct four words, your phone sent them to a data centre a thousand kilometres away, and the signal didn't make it out of the tunnel.</p>
+<p>To correct four words, your phone sent them to a data center a thousand kilometres away, and the signal didn't make it out of the tunnel.</p>
 <p>Your phone was more than capable of doing it. Nobody asked it to.</p>
 <p>That's the client-server problem in the AI era: <strong>we built AI apps as if the client were still a dumb terminal.</strong></p>
 <p><strong>The architecture today</strong></p>
 <p>Client-server is the oldest pattern on this list and still the most common. The client (a phone app, a browser, a desktop app) shows screens and collects input. The server holds the logic and the data. Every request goes over the network and every answer comes back.</p>
 <p>When AI arrived, most teams kept the same shape. The client got a chat box, and every prompt, however small, went to a large model in the cloud. That means network latency on every keystroke, a per-token bill on every request, the user's private text leaving the device, and nothing at all when the network drops.</p>
 <p>👉 <strong>[IMAGE: A-day03-2-in-article-architecture.png]</strong><br>
-<em>Caption: AI at both ends. A small model on the device, a large model on the server, and a router that decides. Grey is what you already have. Amber is new.</em></p>
+<em>Caption: AI at both ends. A small model on the device, a large model on the server, and a router that decides. Gray is what you already have. Amber is new.</em></p>
 <p><strong>Where AI plugs in now: a small model on the device, first</strong></p>
-<p>Today's phones and laptops ship with capable small models, and you can call them from your app. Apple's Foundation Models framework gives iOS developers the on-device Apple Intelligence model in a few lines of Swift. On Android, Gemini Nano runs inside the AICore system service and is exposed through the ML Kit GenAI APIs for summarising, proofreading, rewriting and prompting. On laptops and office servers, Ollama and llama.cpp run open models locally.</p>
+<p>Today's phones and laptops ship with capable small models, and you can call them from your app. Apple's Foundation Models framework gives iOS developers the on-device Apple Intelligence model in a few lines of Swift. On Android, Gemini Nano runs inside the AICore system service and is exposed through the ML Kit GenAI APIs for summarizing, proofreading, rewriting and prompting. On laptops and office servers, Ollama and llama.cpp run open models locally.</p>
 <p>So the first, low-risk move is a <strong>router on the device</strong>:<br>
-→ <strong>Small, private, frequent tasks stay on the phone.</strong> Fix the spelling, summarise this thread, classify this message, pull the amount and GSTIN out of a photographed bill.<br>
+→ <strong>Small, private, frequent tasks stay on the phone.</strong> Fix the spelling, summarize this thread, classify this message, pull the amount and GSTIN out of a photographed bill.<br>
 → <strong>Hard tasks go to the server.</strong> Long reasoning, large documents, anything that needs your company's tools or data.<br>
 → <strong>Before anything leaves the phone, the small model strips what doesn't need to go.</strong> Names, phone numbers and account numbers get masked on the device.</p>
 <p>Start with one feature. Move it on device, keep the cloud as the fallback, and measure what happens to latency, cost and complaints.</p>

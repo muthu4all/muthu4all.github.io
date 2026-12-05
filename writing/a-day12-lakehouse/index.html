@@ -43,21 +43,21 @@
 <p>The CFO of a Chennai auto-parts distributor typed one question into the company's new AI agent:</p>
 <p>"What credit period did we agree with Sri Murugan Traders?"</p>
 <p>The agent replied: "I couldn't find that information."</p>
-<p>The answer was sitting in their own data lake, on page 3 of a scanned agreement from 2022, in a folder called <code>scans_final_v2</code>. Next to it were 4.2 lakh other files: PDFs, email exports, call recordings, WhatsApp chats. Over five years the lake had cost them about ₹1 crore in storage, licences and the team that built it. (The company, the vendor and every number here are <em>illustrative</em>. The pattern isn't.)</p>
+<p>The answer was sitting in their own data lake, on page 3 of a scanned agreement from 2022, in a folder called <code>scans_final_v2</code>. Next to it were 4.2 lakh other files: PDFs, email exports, call recordings, WhatsApp chats. Over five years the lake had cost them about ₹1 crore in storage, licenses and the team that built it. (The company, the vendor and every number here are <em>illustrative</em>. The pattern isn't.)</p>
 <p><strong>They didn't have a data problem. They had a reading problem.</strong></p>
 <p><strong>The architecture today</strong></p>
 <p>A data lake is the cheap basement of a company's data. You dump everything into object storage in its raw form and decide later what to do with it. A lakehouse adds a proper floor on top: open table formats like Apache Iceberg and Delta Lake turn files into tables with transactions, versions and a catalog, so dashboards and SQL can trust them.</p>
 <p>That top floor works well for rows and columns. Sales, stock, ledgers.</p>
 <p>Everything else stays in the basement as files. Invoices as scanned images. Contracts as PDFs. Customer complaints as call audio. Nobody parsed them, so nobody can query them. Analysts have repeated for years that most company data, 80% or more by the usual estimate, is unstructured. That's the part your AI agent needs most, and it's the part the lake never learned to read.</p>
 <p>👉 <strong>[IMAGE: A-day12-2-in-article-architecture.png]</strong><br>
-<em>Caption: The lake you already have, plus one new lane that reads files into governed tables. Grey is what you already have. Amber is new.</em></p>
+<em>Caption: The lake you already have, plus one new lane that reads files into governed tables. Gray is what you already have. Amber is new.</em></p>
 <p><strong>Where AI plugs in now: a reading lane, one folder at a time</strong></p>
 <p>Don't point an agent at the whole lake. Add a reading lane beside it:</p>
 <p>→ <strong>Parse.</strong> A document model reads each PDF, scan or recording and pulls out the fields that matter: vendor, credit days, amount, date, page number.<br>
 → <strong>Tag.</strong> Every extracted row keeps its source file, its owner, who may see it, and whether the person in it consented to this use.<br>
 → <strong>Index.</strong> The text gets chunked and embedded for search, and the fields land in a normal lakehouse table.</p>
 <p>Start with one folder that has a clear owner and a clear payoff. Vendor agreements are a good first pick: finance asks about them every week, and a wrong answer costs real money.</p>
-<p>Now the agent's answer changes: "45 days. Source: agreement_2022.pdf, page 3." <strong>An answer without a source is a rumour.</strong></p>
+<p>Now the agent's answer changes: "45 days. Source: agreement_2022.pdf, page 3." <strong>An answer without a source is a rumor.</strong></p>
 <p><strong>Where it's heading with agents</strong></p>
 <p>In two or three years, I expect the lakehouse to become the agent's long-term memory. One catalog will govern tables, files, embeddings and agent access together. When an agent reads a contract, the catalog will know which agent, for which user, under which permission. When an agent finds something, say a duplicate vendor, it'll write it back as a table with lineage, not a chat message nobody can audit.</p>
 <p>The person who decides what the agent may read is becoming a role of its own. Some companies call it a Context Engineer: the one who picks which documents go in, how they're split, what's off-limits, and how fresh they must be. On the delivery side, a forward deployed engineer (FDE), someone who sits with the customer's team and ships on their real systems, finds which folders actually matter. Those titles are still settling. The work isn't.</p>

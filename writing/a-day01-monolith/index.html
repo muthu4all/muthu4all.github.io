@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Your Monolith Doesn&#x27;t Need a Rewrite to Get AI</title>
-<meta name="description" content="The most expensive sentence in enterprise AI is: &quot;Let&#x27;s modernise the monolith first. Then we&#x27;ll add AI.&quot; That sentence has delayed more AI projects than any model limitation ever did. The migration…">
+<meta name="description" content="The most expensive sentence in enterprise AI is: &quot;Let&#x27;s modernize the monolith first. Then we&#x27;ll add AI.&quot; That sentence has delayed more AI projects than any model limitation ever did. The migration…">
 <meta name="author" content="Muthukumar Subramanian">
 <link rel="canonical" href="https://muthu4all.github.io/writing/a-day01-monolith/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
 <meta property="og:title" content="Your Monolith Doesn&#x27;t Need a Rewrite to Get AI">
-<meta property="og:description" content="The most expensive sentence in enterprise AI is: &quot;Let&#x27;s modernise the monolith first. Then we&#x27;ll add AI.&quot; That sentence has delayed more AI projects than any model limitation ever did. The migration…">
+<meta property="og:description" content="The most expensive sentence in enterprise AI is: &quot;Let&#x27;s modernize the monolith first. Then we&#x27;ll add AI.&quot; That sentence has delayed more AI projects than any model limitation ever did. The migration…">
 <meta property="og:url" content="https://muthu4all.github.io/writing/a-day01-monolith/">
 <meta property="og:image" content="https://muthu4all.github.io/writing/a-day01-monolith/A-day01-1-cover-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,7 +41,7 @@
 </header>
 <div class="body">
 <p>The most expensive sentence in enterprise AI is:</p>
-<p><strong>"Let's modernise the monolith first. Then we'll add AI."</strong></p>
+<p><strong>"Let's modernize the monolith first. Then we'll add AI."</strong></p>
 <p>That sentence has delayed more AI projects than any model limitation ever did. The migration takes two years, the budget gets cut in year one, and the AI never arrives.</p>
 <p>Here's the uncomfortable truth: your 15-year-old monolith is not the problem. It's full of exactly what AI needs: real data, real rules, real history. You don't need to rewrite it. You need to put something beside it.</p>
 <p>This is Day 1 of <strong>Architecture of the Day</strong>, a 50-day series in which I take one architecture each day and show how AI and agents change it. We start with the one most companies actually run.</p>
@@ -56,7 +56,7 @@
 → <strong>Shows up</strong> as one small "Ask" panel in the existing UI</p>
 <p>The core code doesn't change on day one. Not one line.</p>
 <p>👉 <strong>[IMAGE: A-day01-2-in-article-architecture.png]</strong><br>
-<em>Caption: The AI sidecar pattern. Grey is what you already have. Amber is new.</em></p>
+<em>Caption: The AI sidecar pattern. Gray is what you already have. Amber is new.</em></p>
 <p><strong>The rollout that actually works: Read, then Assist, then Act</strong></p>
 <p><strong>Level 1, Read.</strong> The AI only answers questions. <em>"Why was invoice 4471 ₹500 higher?"</em> It reads the history and replies with the source. Risk: low.</p>
 <p><strong>Level 2, Assist.</strong> The AI drafts the reply, the refund form or the next action. A person reviews it and clicks send. Risk: medium.</p>
@@ -70,7 +70,7 @@
 <em>Caption: AI in a monolith, three levels. Zero lines of core code changed.</em></p>
 <p><strong>Where it's heading with agents</strong></p>
 <p>Once the sidecar exists, something interesting happens. Each existing API becomes a <em>tool</em> that agents can use, exposed once through a standard like MCP. New features start getting built as agent workflows <em>on top of</em> the monolith instead of <em>inside</em> it.</p>
-<p>Over time the monolith quietly becomes the system of record, and the agents become the system of work. That's modernisation without the big-bang rewrite.</p>
+<p>Over time the monolith quietly becomes the system of record, and the agents become the system of work. That's modernization without the big-bang rewrite.</p>
 <p><strong>Pros</strong><br>
 → Value in weeks, not after a two-year migration<br>
 → No risk to the core: the sidecar can be switched off<br>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Which of Your AI Agents Is Actually Worth What It Costs?</title>
+<meta name="description" content="First Monday of November, at a SaaS company in Austin. The head of finance forwards one line to the engineering lead: &quot;Our AI bill doubled. Which agent did this?&quot; September: $20,600. October:…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/a-day37-cost/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Which of Your AI Agents Is Actually Worth What It Costs?">
+<meta property="og:description" content="First Monday of November, at a SaaS company in Austin. The head of finance forwards one line to the engineering lead: &quot;Our AI bill doubled. Which agent did this?&quot; September: $20,600. October:…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/a-day37-cost/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/a-day37-cost/A-day37-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <div class="eyebrow">Architecture of the Day · Day 37/50 · 2 Dec 2026</div>
+  <h1>Which of Your AI Agents Is Actually Worth What It Costs?</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="A-day37-1-cover-poster.jpg" alt="Cover: Which of Your AI Agents Is Actually Worth What It Costs?" width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>First Monday of November, at a SaaS company in Austin. The head of finance forwards one line to the engineering lead: "Our AI bill doubled. Which agent did this?"</p>
+<p>September: $20,600. October: $41,200.</p>
+<p>They run twelve AI agents. Nobody can answer the question. The bill comes from the model providers as one number per account, not per agent. So an engineer spends two days joining logs by hand.</p>
+<p>The answer is agent #7, the support-triage agent. On 9 October an old billing API started timing out. The agent did what it was built to do: it tried again. And again. Up to 30 times per ticket, each retry carrying the whole conversation so far. On its own, #7 spent $22,900 in October. That's more than the other eleven agents put together.</p>
+<p>Tickets it resolved in October: about 600. Same as September.</p>
+<p>A taxi meter running for a month with the car parked. (The company, the agents and every number here are <em>illustrative</em>. I've seen the pattern more than once.)</p>
+<p>Here's my claim for today: <strong>"How much does AI cost us?" is the wrong question. "Which agent is worth what it costs?" is the right one.</strong> The cheapest agent in your fleet might be the one to switch off. The most expensive might deserve a bigger budget.</p>
+<p>On 1 November I wrote about the AI bill that tripled while nobody could say what it bought. On Day 23 I wrote about routing small jobs to small models. Today is the architecture that ties them together: a cost layer that meters every agent, stops the runaway ones and tells you what each one is worth.</p>
+<p><strong>The architecture today</strong></p>
+<p>In most companies I see, it looks like this:</p>
+<p>→ Each agent calls the model provider directly, through one shared API key, often set up on demo day.<br>
+→ The provider bills the account once a month. One number, no agent names on it.<br>
+→ Nobody connects the spend to what the agent achieved. Cost lives in finance, outcomes live in the helpdesk, and the two never meet.</p>
+<p>That's fine with one agent. With twelve, it's a fleet of taxis sharing one meter.</p>
+<p><strong>Where AI plugs in now: a meter on every agent</strong></p>
+<p>The first step is low risk because it changes no answers. You put a thin layer between your agents and the model providers, usually called an AI gateway, and you do three things there:</p>
+<ol>
+<li><strong>Tag every call.</strong> Agent ID, task ID, customer, team. Now the bill splits itself.</li>
+<li><strong>Join cost to outcomes.</strong> Your helpdesk already knows which tickets were resolved. Divide each agent's spend by its resolved tasks and you get cost per outcome.</li>
+<li><strong>Put a budget guard on every agent.</strong> A cap on steps per task, a cap on retries, a dollar limit per day. When it trips, the agent stops and hands the task to a person, instead of quietly trying a 30th time.</li>
+</ol>
+<p>Then come the controls that cut cost without cutting quality:</p>
+<p>→ <strong>Prompt caching.</strong> Most of what an agent sends on every call never changes: the system prompt, tool definitions, policy text. Anthropic, OpenAI and Google all cache it now, and cached input is billed at a fraction of the normal price. On Anthropic's models, a cache read costs 10% of the base input price. OpenAI applies caching automatically once a prompt passes 1,024 tokens. Gemini 2.5 and newer models cache implicitly by default.<br>
+→ <strong>A batch lane.</strong> Anything that can wait a few hours (overnight summaries, back-office checks, re-tagging old tickets) goes through a batch API. OpenAI, Anthropic and Google all price batch work at 50% off, with results within 24 hours.<br>
+→ <strong>A semantic cache.</strong> If two customers ask the same question in different words, answer the second from the first. Redis LangCache is one managed option. Use it carefully (more on that below).<br>
+→ <strong>A router.</strong> Small jobs to small models, hard ones to big models. That was Day 23.</p>
+<figure><img src="A-day37-2-in-article-cost-controls.jpg" alt="Caption: The road every request travels. Gray is what you already run. Amber is the cost layer: tag, cache, route, batch, and a budget guard that hands a stuck task to a person." width="1600" height="980" loading="lazy" decoding="async"><figcaption>Caption: The road every request travels. Gray is what you already run. Amber is the cost layer: tag, cache, route, batch, and a budget guard that hands a stuck task to a person.</figcaption></figure>
+
+<p><strong>Cost per outcome changes the conversation</strong></p>
+<p>Here's what Austin's twelve agents look like once every call is tagged and joined to outcomes.</p>
+<figure><img src="A-day37-3-in-article-cost-per-outcome.jpg" alt="Caption: Twelve agents ranked by cost per resolved task, next to what one task is worth. The expensive agents aren&#x27;t the problem. The ones that cost more than the job is worth are. Illustrative." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: Twelve agents ranked by cost per resolved task, next to what one task is worth. The expensive agents aren&#x27;t the problem. The ones that cost more than the job is worth are. Illustrative.</figcaption></figure>
+
+<p>Look at agent #3, the contract summarizer. $6.10 per contract is the second-highest number on the chart, and it's one of the best deals in the company, because a lawyer's first read of a contract is worth far more than that. Now look at #11, the sales-email drafter. Under $5 per email sounds cheap, until you see the email is worth about $1.50 and most get rewritten anyway.</p>
+<p><strong>A cheap agent can be a bad deal. An expensive one can be a bargain. Only cost per outcome tells you which.</strong></p>
+<p>Here's the month in motion, from the runaway retries to the morning the controls went on.</p>
+<figure><img src="A-day37-4-in-article-runaway-agent.gif" alt="Caption: Twelve agents, one month of daily spend. Agent #7 runs away in a retry loop. Caching, routing and a budget guard switch on, and it drops back in line. Illustrative. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow." width="1000" height="667" loading="lazy" decoding="async"><figcaption>Caption: Twelve agents, one month of daily spend. Agent #7 runs away in a retry loop. Caching, routing and a budget guard switch on, and it drops back in line. Illustrative. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow.</figcaption></figure>
+
+<p><strong>Where it's heading with agents</strong></p>
+<p>In two or three years, I think every agent will carry its own budget the way every employee carries a cost center.</p>
+<p>→ Each agent in the registry has an owner, a monthly budget and a target cost per outcome. Overspend triggers a review, not a surprise.<br>
+→ Agents get told their budget at the start of a task, and plan around it: "This one's worth $2. Use the small model, skip the second search."<br>
+→ Finance runs a monthly agent review the way it reviews headcount: keep, fix, retire.<br>
+→ Vendors sell outcomes, not tokens. Some already do: Intercom prices its Fin agent at $0.99 per outcome.</p>
+<p>That last point cuts both ways. Once you're paying per outcome, the definition of "resolved" becomes the most expensive sentence in the contract.</p>
+<p>The FinOps Foundation's State of FinOps 2026 survey found 98% of practitioners now manage some form of AI spend, up from 31% two years earlier. And the top skill those teams said they want to add is AI value management. That tells me the cost tracking is mostly in place. The value side is what's missing.</p>
+<p><strong>Pros</strong><br>
+→ The bill splits itself, so "which agent did this?" takes one query, not two days<br>
+→ Runaway loops get stopped in hours, by a guard, not in a month, by finance<br>
+→ You can defend the agents that are worth it, with numbers, when budgets get cut</p>
+<p><strong>Cons</strong><br>
+→ The gateway is one more thing in the path of every request, so it needs to be fast and highly available<br>
+→ Outcome data lives in a dozen systems, and joining it is unglamorous work<br>
+→ Budget guards that are too tight cut off a real customer mid-conversation</p>
+<p><strong>What could go wrong</strong></p>
+<p>Defining "resolved" is harder than it sounds. Is a ticket resolved when the customer stops replying? When they don't reopen it for a week? Finance and support need to agree on one definition before anyone looks at a chart, or every agent will quietly look great.</p>
+<p>A semantic cache can serve the wrong answer. "Can I cancel my plan?" and "Can I cancel my plan without paying the fee?" look alike to an embedding model and aren't the same question. Keep the similarity threshold strict, never cache anything personal, and keep cached answers out of anything to do with a customer's account.</p>
+<p>Cheap can be expensive. A smaller model that gets 4% more tickets wrong costs more in rework and lost trust than it saves on tokens. Every routing change goes through your evals (that was Day 35).</p>
+<p>Shared costs don't split cleanly. One agent serving three teams, one cache saving money for everyone: someone has to decide who pays, and that's a policy question, not a code one.</p>
+<p>And prices move. Providers change rates, discounts and caching rules every few months. Your cost model needs a date on it.</p>
+<p>This is work for an AgentOps Engineer, someone who runs agents in production the way site reliability teams run services. They own the gateway, the budget guards and the alerts. Next to them sits a FinOps practitioner who already does this for cloud spend and now does it per agent. Neither title is settled yet. Both jobs are already busy.</p>
+<p><strong>The opportunity</strong></p>
+<p>Who pays: any company running more than a handful of agents, which is quickly becoming every SaaS company, bank, insurer and large retailer, in Austin, London, Singapore or Bengaluru.</p>
+<p>What it creates:<br>
+→ <strong>Agent cost attribution as a service:</strong> set up the gateway, the tags and the cost-per-outcome dashboard in two weeks<br>
+→ <strong>Agent portfolio reviews:</strong> a quarterly keep / fix / retire report for every agent, written for a CFO<br>
+→ <strong>FinOps tools that speak outcomes:</strong> cost per resolved ticket, per contract, per claim, not just per token<br>
+→ <strong>Budget-aware agent frameworks:</strong> agents that plan within a budget and degrade gracefully when it runs low<br>
+→ <strong>Contract advice for outcome pricing:</strong> helping buyers define "resolved" before they sign</p>
+<p><strong>Tools to try</strong><br>
+Prompt caching from Anthropic, OpenAI and Google · Batch APIs from all three (50% off) · LiteLLM, an open-source gateway with per-key and per-team budgets · Cloudflare AI Gateway for caching, rate limits and cost analytics · Amazon Bedrock application inference profiles with cost allocation tags · Redis LangCache for semantic caching. Start with tagging; everything else depends on it.</p>
+<hr>
+<p><strong>Your turn</strong><br>
+<strong>If you had to switch off one of your AI agents tomorrow, would you know which one? Yes or no.</strong></p>
+<p>Tag the person in your company who gets the AI bill and has to explain it.</p>
+<p><em>Day 37 of 50 · follow along. Tomorrow: Day 38 · One Invisible Line in a Résumé Told the AI Agent: Shortlist Me.</em></p>
+</div>
+<div class="tags"><span>#ArchitectureOfTheDay</span><span>#AgenticAI</span><span>#AIArchitecture</span><span>#FinOps</span><span>#AICosts</span><span>#AgentOps</span><span>#CFO</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../a-day36-observability/"><span>&#8592; Previous</span>Your AI Agent Failed at 3 AM. The Logs Say Everything Was Fine.</a><a class="next" href="../a-day38-prompt-injection/"><span>Next &#8594;</span>One Invisible Line in a Résumé Told the AI Agent: Shortlist Me.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>

@@ -50,7 +50,7 @@
 <p>The two sides don't need to be up at the same time. That one property is why batch payroll still runs after a server reboot.</p>
 <p>Then AI arrived, and many teams wrote this instead: a loop that calls the model directly, invoice after invoice, and hopes.</p>
 <p>👉 <strong>[IMAGE: A-day06-2-in-article-architecture.png]</strong><br>
-<em>Caption: A queue in front of the agent. Nothing is lost when the model isn't there. Grey is what you already have. Amber is new.</em></p>
+<em>Caption: A queue in front of the agent. Nothing is lost when the model isn't there. Gray is what you already have. Amber is new.</em></p>
 <p><strong>Where AI plugs in now: put a queue in front of the agent</strong></p>
 <p>You don't need a new platform. You probably run a queue already. The first, low-risk move is to stop calling the model from a loop:</p>
 <p>→ <strong>Every invoice becomes a message.</strong> It stays on the queue until an agent worker confirms it's done. If a worker dies, the message comes back.<br>

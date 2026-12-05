@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Never Let an AI Agent Do the Math.</title>
+<meta name="description" content="2:40 AM on a children&#x27;s ward in Sydney. A nurse has a sick four-year-old, a weight on the chart, and a dose to work out. The ward has a new AI assistant, so she types the question in plain words.…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/a-day40-deterministic-core/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Never Let an AI Agent Do the Math.">
+<meta property="og:description" content="2:40 AM on a children&#x27;s ward in Sydney. A nurse has a sick four-year-old, a weight on the chart, and a dose to work out. The ward has a new AI assistant, so she types the question in plain words.…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/a-day40-deterministic-core/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/a-day40-deterministic-core/A-day40-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <div class="eyebrow">Architecture of the Day · Day 40/50 · 5 Dec 2026</div>
+  <h1>Never Let an AI Agent Do the Math.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="A-day40-1-cover-poster.jpg" alt="Cover: Never Let an AI Agent Do the Math." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>2:40 AM on a children's ward in Sydney. A nurse has a sick four-year-old, a weight on the chart, and a dose to work out. The ward has a new AI assistant, so she types the question in plain words.</p>
+<p>"Drug X. 7.5 mg per kg. Child weighs 14.6 kg. Liquid is 40 mg per mL. How many mL?"</p>
+<p>The answer comes back in a second: 2.74 mL. Neat working, confident tone.</p>
+<p>Her colleague asks the same question on the next screen. 2.7 mL. A third nurse tries it on her phone. 2.47 mL.</p>
+<p>Three answers. One child. (Drug X, the doses and every number here are <em>illustrative</em>. This is not dosing advice, and please don't treat it as one.)</p>
+<p>The right answer is 2.74. The second one rounded without being asked. The third swapped two digits and explained its working beautifully. Nobody on that ward is careless. They did exactly what the tool invited them to do.</p>
+<p>Here's my claim for today: <strong>an AI agent should never be the thing that produces a number someone acts on.</strong> Not a dose, not a tax figure, not a load limit. It can read the question. It can explain the answer. The number itself has to come from code.</p>
+<p><strong>The architecture today</strong></p>
+<p>In October I wrote "Let AI Talk. Let Code Count." It was about invoices: let the model read, let plain code calculate. Today is the architecture behind that line, and why it matters even more once agents are involved.</p>
+<p>The pattern has a name: a deterministic core with a probabilistic edge.</p>
+<p>→ The edge is where the model works. It reads messy language, pulls out the inputs, asks when something's missing, and explains the result.<br>
+→ The core is ordinary software. A validated calculator, a rules table, a database. Same input, same output, every time, with tests to prove it.<br>
+→ Between them sits a contract: a strict schema. The model doesn't hand over prose. It hands over fields, types and units, and the core refuses anything that doesn't fit.</p>
+<figure><img src="A-day40-2-in-article-core-and-edge.jpg" alt="Caption: The model reads and explains at the edge. A validated calculator does the math in the core. A nurse checks before anything reaches the child. Amber is the new AI part. Gray is the code you already trust." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: The model reads and explains at the edge. A validated calculator does the math in the core. A nurse checks before anything reaches the child. Amber is the new AI part. Gray is the code you already trust.</figcaption></figure>
+
+<p><strong>Why the model gets it wrong in the first place</strong></p>
+<p>A language model doesn't calculate. It predicts the next piece of text. Often that prediction is the right digit, and newer models are much better at arithmetic than they were. But "often" is the wrong word for a dose.</p>
+<p>And turning the temperature to zero doesn't fix it. In September 2025, Thinking Machines Lab ran the same prompt through an open model 1,000 times at temperature zero. They got 80 different completions. The cause wasn't randomness in the model. It was how servers batch requests from different users together. You don't control that, and neither does your vendor's sales team.</p>
+<p><strong>Where AI plugs in now: extraction, not arithmetic</strong></p>
+<p>The low-risk first step is to change what you ask the model for. Not "what's the dose?" but "fill in this form".</p>
+<ol>
+<li>The nurse types her question the same way she did before.</li>
+<li>The model returns structured output: drug, dose per kg, weight, weight unit, concentration. OpenAI, Anthropic's Claude and Google's Gemini all support schema-constrained output now, so the format is guaranteed.</li>
+<li>A validator checks every field. Is the weight in kilograms? Is it plausible for a four-year-old? Is Drug X in the hospital's formulary?</li>
+<li>A calculator the pharmacy team owns and has tested does the math: 14.6 × 7.5 ÷ 40 = 2.7375, rounded by the hospital's rule to 2.74 mL.</li>
+<li>The nurse sees the inputs, the result and the rule used, and checks it as she always would.</li>
+<li>Only then does the model come back, to explain the answer in plain words.</li>
+</ol>
+<p>Ask it three times now and you get 2.74, 2.74, 2.74.</p>
+<p>Notice what the model never does: produce the number. It moves the inputs from one place to another. If it gets an input wrong, the nurse sees exactly which input, because it's printed on the screen, not hidden inside a paragraph.</p>
+<p><strong>Where it's heading with agents</strong></p>
+<p>A chatbot answers one question. An agent plans, picks tools and acts. That makes the line between core and edge more important, not less, because now the model decides <em>whether</em> to call the calculator at all.</p>
+<p>So the rule has to live in the architecture, not in the prompt:</p>
+<p>→ <strong>Every number has a receipt.</strong> Any figure an agent shows or acts on must trace back to a tool call: which calculator, which version, which inputs. No receipt, no number.<br>
+→ <strong>Calculators become shared tools.</strong> A hospital, a tax firm or an engineering office publishes its validated calculators as tools any agent can call, for example as MCP servers (the Model Context Protocol, now an open standard under the Linux Foundation).<br>
+→ <strong>Rules move out of code into tables people can read.</strong> Decision tables in the DMN standard, run by engines like Drools, let a pharmacist or a tax lead read and sign off the rule itself.<br>
+→ <strong>Auditors check the core, not the model.</strong> You can't certify a model's arithmetic. You can certify a calculator, its tests and its change log.</p>
+<p>Here's the contrarian part: <strong>a code interpreter is not a calculator.</strong> OpenAI, Anthropic and Google all let a model write and run its own Python now. That's great for analysis. But it's still the model deciding which formula to write, fresh every time. For a dose, a tax return or a beam load, you want the formula written once, tested, and owned by a person with a name.</p>
+<figure><img src="A-day40-3-in-article-what-goes-where.jpg" alt="Caption: What belongs in the core and what belongs at the edge. If a wrong answer could hurt someone or break a law, it goes in the core. Screenshot it for your next design review." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: What belongs in the core and what belongs at the edge. If a wrong answer could hurt someone or break a law, it goes in the core. Screenshot it for your next design review.</figcaption></figure>
+
+<p><strong>Watch it work</strong></p>
+<p>Here's the ward question, asked three times, both ways.</p>
+<figure><img src="A-day40-4-in-article-three-asks.gif" alt="Caption: The same question asked three times. The model alone gives three answers. Routed through extraction and a calculator, it gives the same answer three times. Illustrative numbers, not a real dose. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow." width="960" height="640" loading="lazy" decoding="async"><figcaption>Caption: The same question asked three times. The model alone gives three answers. Routed through extraction and a calculator, it gives the same answer three times. Illustrative numbers, not a real dose. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow.</figcaption></figure>
+
+<p><strong>Pros</strong><br>
+→ Same input, same answer, every time, and you can prove it<br>
+→ Errors become visible: a wrong input shows on screen, instead of a wrong number buried in a fluent paragraph<br>
+→ Regulators and auditors get something they already know how to review: tested code with an owner</p>
+<p><strong>Cons</strong><br>
+→ Someone has to build and maintain the calculators, and that's slow, unglamorous work<br>
+→ It's less flexible: a question the core can't handle gets a polite "I can't calculate that" instead of a guess<br>
+→ More moving parts: schema, validator, calculator, logging</p>
+<p><strong>The hard parts</strong></p>
+<p>Garbage in, precise garbage out. If the model reads 14.6 <em>pounds</em> as 14.6 kilograms, the calculator will do perfect math on the wrong number. Patient-safety bodies such as ECRI and ISMP have warned about pound-and-kilogram mix-ups for years. The validator has to check units and plausible ranges, and the nurse has to see the inputs, not just the answer.</p>
+<p>Children are where this bites hardest. A 2001 study of children in two US hospitals, published in JAMA, found potentially harmful medication errors about three times as often as an earlier study of adults, and most of them happened at ordering, many involving the dose. Almost every children's medicine is dosed by weight, so every order is a calculation. That's not a place for prediction.</p>
+<p>Medicine regulation varies. In many places, software that calculates a dose can count as a medical device, and the EU, the UK, the US and Australia draw that line differently. If you build this for a hospital, talk to the regulatory team before the first line of code, not after the pilot.</p>
+<p>People stop checking. Once a system gives the same answer 500 times, the nurse stops looking at the inputs. Design for that: highlight anything unusual, and make the check part of the workflow, not an optional glance.</p>
+<p>And none of this makes the core correct by default. A tested calculator with the wrong rule in it is consistently wrong. The core needs an owner, a test suite and a change log, like any other clinical or financial system.</p>
+<p>Two roles fit here. A forward deployed engineer (FDE), an engineer who works inside the customer's team on their real systems, spends a week with the pharmacy turning their dosing references into tested calculators and schemas. A Context Engineer, someone who decides what an agent sees and which tools it gets, makes sure the agent is handed the calculator rather than asked to improvise. Both titles are still settling. The work isn't new: it's what good system design always was.</p>
+<p><strong>The opportunity</strong></p>
+<p>Who pays: anyone whose numbers get audited or can hurt someone. Hospitals and pharmacies, tax and accounting firms, insurers, banks, engineering and construction firms.</p>
+<p>What it creates:<br>
+→ Validated calculator libraries as tools: dosing, tax, interest, load and tolerance calculators, versioned and tested, that any agent can call<br>
+→ "Number receipts" for AI systems: logging that ties every figure an agent shows to the tool, version and inputs behind it, ready for an auditor<br>
+→ Retrofitting existing chatbots: finding every place a model currently does arithmetic and moving it into the core<br>
+→ Domain rule packs written as decision tables that experts can read and sign<br>
+→ Regulatory-ready design for clinical and financial AI, built with the compliance team from day one</p>
+<p>The money isn't in the smartest model. It's in being the calculator everyone trusts.</p>
+<p><strong>Tools to try</strong><br>
+Structured outputs in the OpenAI, Anthropic Claude and Google Gemini APIs · tool or function calling in any of them, pointing at your own calculator · Drools with DMN decision tables for rules experts can read · the code-execution tools from OpenAI, Anthropic and Google for analysis, not for the final number. Pick the model you like. Own the calculator.</p>
+<hr>
+<p>Tag the pharmacist, actuary or tax lead who'd never trust a chatbot's arithmetic. They're right.</p>
+<p><strong>Your turn</strong><br>
+<strong>Should an AI agent ever be allowed to show a number it worked out by itself? Yes or no.</strong></p>
+<p><em>Day 40 of 50 · follow along. Tomorrow: Day 41 · The Code That Pays Your Pension Is Older Than You. Who Still Reads It?</em></p>
+</div>
+<div class="tags"><span>#ArchitectureOfTheDay</span><span>#AgenticAI</span><span>#AIArchitecture</span><span>#PatientSafety</span><span>#HealthcareAI</span><span>#ResponsibleAI</span><span>#AIEngineering</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../a-day39-agent-identity/"><span>&#8592; Previous</span>Who Gave the AI Agent Admin Access? Nobody Remembers.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>

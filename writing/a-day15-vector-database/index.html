@@ -51,7 +51,7 @@
 <p>That's brilliant for meaning. Ask "what's the penalty for late delivery?" and it finds the clause that says "liquidated damages", even though no word matches. Keyword search never could.</p>
 <p>But it has a blind spot. It has no idea that "Sri Balaji Logistics" and "Sri Balaji Logistics &amp; Movers" are two different legal entities with two different GSTINs. To an embedding, they're nearly the same thing. A vendor ID, an expiry date or a GSTIN isn't a meaning. It's a fact. Facts need exact answers.</p>
 <p>👉 <strong>[IMAGE: A-day15-2-in-article-architecture.png]</strong><br>
-<em>Caption: Contracts get embedded and tagged. A search gateway sits between the agent and the stores: exact match first, filters always, meaning second. Grey is what you already have. Amber is new.</em></p>
+<em>Caption: Contracts get embedded and tagged. A search gateway sits between the agent and the stores: exact match first, filters always, meaning second. Gray is what you already have. Amber is new.</em></p>
 <p><strong>Where AI plugs in now: a search gateway, not a raw index</strong></p>
 <p>Don't let the agent query the vector index directly. Put a small gateway in between, with three rules:</p>
 <p>→ <strong>Exact match first.</strong> If the invoice carries a vendor ID or GSTIN, look that up in the ERP's vendor master. No similarity involved.<br>
@@ -80,7 +80,7 @@
 <p>The labels are the real work, not the database. Somebody has to decide that every chunk carries a vendor ID, a valid-till date and a status, and then keep them right when a contract is amended by email.</p>
 <p>Filters have a trap too. In some setups the filter runs after the nearest-neighbour search, so a narrow filter can quietly return fewer results than you asked for. Test with your messiest vendor, not the demo one.</p>
 <p>And permissions don't survive embedding by default. An HR letter turned into a vector is still an HR letter. Copy the access rule onto every chunk.</p>
-<p>That labelling job is becoming a role. Some teams call it a Context Engineer: the person who decides what the agent may retrieve, with which labels, and how fresh it must be. The title is still settling. The job is already there in every company that put an agent on top of documents.</p>
+<p>That labeling job is becoming a role. Some teams call it a Context Engineer: the person who decides what the agent may retrieve, with which labels, and how fresh it must be. The title is still settling. The job is already there in every company that put an agent on top of documents.</p>
 <p><strong>The opportunity</strong></p>
 <p>Two markets, both open.</p>
 <p>First, search and recommendation rebuilt on meaning. Indian e-commerce, insurance and government portals still run on keyword search that fails on "silk saree for Pongal under ₹5,000" or a query typed half in Tamil. Meaning-based search, with filters for price, stock and region, is a clear upgrade businesses will pay for.</p>

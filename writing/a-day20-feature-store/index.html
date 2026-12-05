@@ -50,7 +50,7 @@
 <p>The plumbing around it is the weak part. A monthly batch job builds the features from the warehouse. A data scientist trained the model in a notebook on a CSV from last year. At serving time, a different piece of code recomputes the same features for one applicant, slightly differently. Nobody notices that the training "days past due" counted grace days and the live one doesn't. That gap has a name, training-serving skew, and it quietly bends every score.</p>
 <p>Now we've put an LLM agent on top. It's fast, it's polite, it reads documents brilliantly, and it trusts whatever number the score API returns.</p>
 <p>👉 <strong>[IMAGE: A-day20-2-in-article-architecture.png]</strong><br>
-<em>Caption: The credit model you already have, plus three new parts: a feature store that timestamps every value, a freshness gate in plain code, and an LLM agent that explains but never scores. Grey is what you already have. Amber is new.</em></p>
+<em>Caption: The credit model you already have, plus three new parts: a feature store that timestamps every value, a freshness gate in plain code, and an LLM agent that explains but never scores. Gray is what you already have. Amber is new.</em></p>
 <p><strong>Where AI plugs in now: a feature store and a freshness gate</strong></p>
 <p>The first fix isn't a better model. It's a <strong>feature store</strong>: one place where every feature is defined once, computed once, and served the same way to training and to live decisions.</p>
 <p>→ <strong>One definition per feature.</strong> "Days past due" is written once, as code, with an owner in credit risk. Training and serving read the same definition, so the skew disappears.<br>
@@ -62,7 +62,7 @@
 <p>👉 <strong>[IMAGE: A-day20-3-in-article-freshness-table.png]</strong><br>
 <em>Caption: A freshness SLA for every feature the agent relies on, and what happens when it's missed. Screenshot it for your next credit-model review. SLAs are illustrative.</em></p>
 <p><strong>Where it's heading with agents</strong></p>
-<p>Today one agent calls one credit model. In two or three years, a lender will run a dozen agents: onboarding, collections, pricing, renewal offers, fraud. Every one of them will ask the same facts: income, exposure, repayment behaviour, risk score.</p>
+<p>Today one agent calls one credit model. In two or three years, a lender will run a dozen agents: onboarding, collections, pricing, renewal offers, fraud. Every one of them will ask the same facts: income, exposure, repayment behavior, risk score.</p>
 <p>That turns the feature store into the facts layer for agents. Not a data-science tool hidden in the ML team, but the place every agent goes for numbers, with versions, owners and timestamps. The model registry becomes the list of which models an agent may call, in which version, for which decision.</p>
 <p>The vendors see it. Databricks bought the feature-store company Tecton in 2025 and talked about it as real-time data for AI agents. Expect every platform to pitch "features as agent tools".</p>
 <p><strong>Watch it work</strong></p>

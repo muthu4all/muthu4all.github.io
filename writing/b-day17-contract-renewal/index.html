@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A ₹50 Lakh Contract Renewed Itself Last Month. Your AI Agent Would Have Flagged It.</title>
-<meta name="description" content="1 October, 10.40 in the morning. The finance head of a packaging manufacturer in Ambattur opens an invoice from their old warehouse-software vendor. ₹50,00,000 for another year of licences and…">
+<meta name="description" content="1 October, 10.40 in the morning. The finance head of a packaging manufacturer in Ambattur opens an invoice from their old warehouse-software vendor. ₹50,00,000 for another year of licenses and…">
 <meta name="author" content="Muthukumar Subramanian">
 <link rel="canonical" href="https://muthu4all.github.io/writing/b-day17-contract-renewal/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
 <meta property="og:title" content="A ₹50 Lakh Contract Renewed Itself Last Month. Your AI Agent Would Have Flagged It.">
-<meta property="og:description" content="1 October, 10.40 in the morning. The finance head of a packaging manufacturer in Ambattur opens an invoice from their old warehouse-software vendor. ₹50,00,000 for another year of licences and…">
+<meta property="og:description" content="1 October, 10.40 in the morning. The finance head of a packaging manufacturer in Ambattur opens an invoice from their old warehouse-software vendor. ₹50,00,000 for another year of licenses and…">
 <meta property="og:url" content="https://muthu4all.github.io/writing/b-day17-contract-renewal/">
 <meta property="og:image" content="https://muthu4all.github.io/writing/b-day17-contract-renewal/B-day17-1-cover-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,7 +41,7 @@
 </header>
 <div class="body">
 <p>1 October, 10.40 in the morning. The finance head of a packaging manufacturer in Ambattur opens an invoice from their old warehouse-software vendor.</p>
-<p>₹50,00,000 for another year of licences and support. Plus a 7% escalation, "as per Clause 11".</p>
+<p>₹50,00,000 for another year of licenses and support. Plus a 7% escalation, "as per Clause 11".</p>
 <p>They'd moved to a new system in June. Everyone knew the old contract was ending.</p>
 <p>Except the contract didn't know that. It renewed automatically for 12 months unless someone sent written notice 90 days before the renewal date. The notice deadline was 3 July. The signed PDF sat in a shared drive folder called <code>Vendor Agreements FINAL</code>. The contract register in Excel had a "renewal date" column. It was blank for this row.</p>
 <p>Nobody did anything wrong on 1 October. The mistake happened, quietly, on 3 July. (The company and every number here are <em>illustrative</em>. Ask any procurement head whether the story is.)</p>
@@ -75,14 +75,14 @@
 <p><strong>Who makes it work</strong></p>
 <p>Not a tool you switch on. Every company's contracts are messier than the demo: three versions of the same agreement, an amendment that lives only in an email, a scanned page with a handwritten "12 months" crossed out.</p>
 <p>That's the job of a <strong>forward deployed engineer (FDE)</strong>: an engineer who works inside the customer's team and ships on their real systems. Here, two weeks with legal and procurement, going through the top 50 contracts by value, deciding which clauses matter and who owns each one.</p>
-<p>After go-live, someone owns the agent's behaviour: which clauses it tracks, who gets which alert, how early, and what it must never send on its own. Some companies are starting to call that person an <strong>AI Agent Manager</strong>. The titles are still settling. In an SME it's usually the finance head with two hours a month.</p>
+<p>After go-live, someone owns the agent's behavior: which clauses it tracks, who gets which alert, how early, and what it must never send on its own. Some companies are starting to call that person an <strong>AI Agent Manager</strong>. The titles are still settling. In an SME it's usually the finance head with two hours a month.</p>
 <p><strong>The hard parts</strong></p>
 <p>→ <strong>Wrong version, wrong date.</strong> The agent reads the 2021 draft instead of the signed 2023 copy. Every extracted value must point to the exact clause in the signed document. If it can't, it's a guess. (On Day 17 of my architecture series I wrote about agents citing clauses that don't exist. Same rule here: check the clause is real.)<br>
 → <strong>Amendments outside the PDF.</strong> "Notice period reduced to 60 days, as agreed on call" in an email thread. The register is only as good as what you feed it.<br>
 → <strong>Alert fatigue.</strong> 400 contracts, 1,200 alerts a year. Alert on money and deadlines, not on every clause.<br>
 → <strong>Confidential documents.</strong> Contracts carry prices and margins. Use a company-approved AI workspace, never a free chat window.<br>
 → <strong>Some renewals are wanted.</strong> The agent shouldn't push you to terminate. It should make sure that renewing is a decision, not an accident.<br>
-→ <strong>Legal judgement stays legal.</strong> Whether a notice is valid, how it must be served, what the clause really means: that's your lawyer's call. I'm not giving legal advice here.</p>
+→ <strong>Legal judgment stays legal.</strong> Whether a notice is valid, how it must be served, what the clause really means: that's your lawyer's call. I'm not giving legal advice here.</p>
 <p><strong>The opportunity</strong></p>
 <p>→ <strong>For CFOs and procurement heads:</strong> list your top 20 contracts by annual value. For each, write the next notice deadline and its owner. If you can't fill that in within an hour, you know what to fix first.<br>
 → <strong>For SME owners:</strong> your AMC, software, rent, security and transport contracts are enough to start. Ten contracts, one register, one owner.<br>

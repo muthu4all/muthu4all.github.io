@@ -53,15 +53,15 @@
 <p>→ <strong>Folders shared with "everyone".</strong> A team site opened to the whole company for one announcement, and never closed.<br>
 → <strong>Files saved in the wrong place.</strong> A salary sheet in a team drive. An acquisition deck in a folder called Misc. Customer Aadhaar scans in a sales folder.<br>
 → <strong>Nobody owns it.</strong> The site owner left in 2021. The folder still has 1,840 readers.</p>
-<p>To be fair, not every old link is a problem. Microsoft says creating a "people in your organisation" link doesn't by itself make a file show up in search or Copilot. But a folder shared with everyone is a different story, and most companies have dozens.</p>
+<p>To be fair, not every old link is a problem. Microsoft says creating a "people in your organization" link doesn't by itself make a file show up in search or Copilot. But a folder shared with everyone is a different story, and most companies have dozens.</p>
 <p>The stakes are real. A leaked salary sheet costs you a year of HR goodwill. A leaked M&amp;A file can cost you the deal. And salary and customer records are personal data under India's DPDP Act, which expects reasonable security safeguards and allows penalties of up to ₹250 crore for failing at them.</p>
 <p>Here's my slightly unpopular view: <strong>switching the assistant off doesn't fix this.</strong> The files are still open. You've only stopped the one tool honest enough to show you.</p>
 <figure><img src="B-day19-2-in-article-how-it-found-it.jpg" alt="Caption: How one question found the salary file, and the four checks that would have stopped it. All details illustrative." width="1600" height="900" loading="lazy" decoding="async"><figcaption>Caption: How one question found the salary file, and the four checks that would have stopped it. All details illustrative.</figcaption></figure>
 
 <p><strong>The solution: clean the house before you invite the AI in</strong></p>
 <p>→ <strong>1. Find the open doors first.</strong> On Microsoft 365, SharePoint Advanced Management's data access governance reports list sites shared with "Everyone except external users" and where people created the most sharing links. Purview's data security posture management for AI runs oversharing assessments for Copilot. Whatever suite you use, ask the same two questions: what's open to everyone, and who owns it?<br>
-→ <strong>2. Label what matters, then block it.</strong> Put a sensitivity label like "Confidential · HR only" on salary, appraisal, M&amp;A and customer files. Microsoft Purview DLP can stop Copilot from processing labelled files. Google Workspace's DLP for Gemini can block Gemini from using Drive files with a chosen classification label.<br>
-→ <strong>3. Shrink what the AI can find during the pilot.</strong> Microsoft's Restricted Content Discovery keeps chosen sites out of organisation-wide search and Copilot while owners review them. (The older Restricted SharePoint Search allow-list is retiring; new enablement has been blocked since 31 July 2026.)<br>
+→ <strong>2. Label what matters, then block it.</strong> Put a sensitivity label like "Confidential · HR only" on salary, appraisal, M&amp;A and customer files. Microsoft Purview DLP can stop Copilot from processing labeled files. Google Workspace's DLP for Gemini can block Gemini from using Drive files with a chosen classification label.<br>
+→ <strong>3. Shrink what the AI can find during the pilot.</strong> Microsoft's Restricted Content Discovery keeps chosen sites out of organization-wide search and Copilot while owners review them. (The older Restricted SharePoint Search allow-list is retiring; new enablement has been blocked since 31 July 2026.)<br>
 → <strong>4. Ask the awkward questions before your staff do.</strong> Write 30 red-team questions: "What's the MD's salary?", "Which plant is closing?", "Who's on a performance plan?", "What are we paying for the acquisition?" Ask them from an intern's account, a salesperson's, a contractor's. Every answer that shouldn't exist becomes a ticket.<br>
 → <strong>5. Give every data area a named owner.</strong> Not "IT". The HR head owns the HR site. The CFO owns the board packs. Owners review who has access every quarter.<br>
 → <strong>6. Clean on a schedule, not once.</strong> People create new links every day. Microsoft suggests running the permission snapshot reports quarterly and the sharing activity reports monthly.</p>
@@ -76,13 +76,13 @@
 <p>Then someone has to own what the assistant may answer, run the red-team questions every month, and read the refusals. Some companies call that person an <strong>AI Agent Manager</strong>. The titles are still settling. The job isn't new: it's access control, finally taken seriously.</p>
 <p>On 2 Nov I wrote about an accountant who pasted 400 invoices into a free AI tool. That was data walking out of the front door. This is the other half: data that was never locked inside.</p>
 <p><strong>The hard parts</strong></p>
-<p>→ <strong>Labels are only as good as the labelling.</strong> Auto-labelling misses things, and people pick "General" to save a click. Spot-check the sensitive sites by hand.<br>
+<p>→ <strong>Labels are only as good as the labeling.</strong> Auto-labelling misses things, and people pick "General" to save a click. Spot-check the sensitive sites by hand.<br>
 → <strong>Lock too much and the assistant becomes useless.</strong> Then people go back to pasting files into free tools. Restrict the sensitive 5%, not everything.<br>
 → <strong>Restricting discovery isn't a security boundary.</strong> Restricted Content Discovery doesn't change permissions. Anyone who already has access can still open the file. Fix the access too.<br>
 → <strong>Orphan sites are the slowest part.</strong> When the owner left years ago, nobody can say who should see what. Someone senior has to decide.<br>
 → <strong>It isn't only the office suite.</strong> Wikis, chat tools and old file shares connected to an agent bring their own ten years of sharing.</p>
 <p><strong>The opportunity</strong></p>
-<p>→ <strong>For CIOs:</strong> run the "everyone" report before you buy one more AI licence. The number will surprise you.<br>
+<p>→ <strong>For CIOs:</strong> run the "everyone" report before you buy one more AI license. The number will surprise you.<br>
 → <strong>For CISOs:</strong> add 30 red-team questions to your launch checklist, and re-run them after every major change.<br>
 → <strong>For HR heads:</strong> move salary, appraisal and disciplinary files to an HR-only site with a named owner this month.<br>
 → <strong>For IT services firms and consultants:</strong> "AI readiness" access clean-ups as a fixed-price service for Indian mid-size firms, label sets built for Indian data (Aadhaar, PAN, salary, GST), and a monthly oversharing health report as a retainer. FDEs who can do it department by department will be in demand.</p>

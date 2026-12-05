@@ -42,14 +42,14 @@
 <div class="body">
 <p>Picture a March audit, a few years from now.</p>
 <p>A textile group in Coimbatore. 4,000 employees. The auditor sends one question: <em>"Why did PF deductions go up for 1,100 employees in December?"</em></p>
-<p>The payroll was rebuilt last year by an AI agent. Not in Java, not in Python. In its own optimised form: no folders, no classes, no comments, one compact binary that runs the whole month in seconds. The vendor says it has never miscalculated a payslip.</p>
+<p>The payroll was rebuilt last year by an AI agent. Not in Java, not in Python. In its own optimized form: no folders, no classes, no comments, one compact binary that runs the whole month in seconds. The vendor says it has never miscalculated a payslip.</p>
 <p>The finance team opens the "source". It's a wall of hex. The engineer who set it up has moved on. The vendor's support agent offers a confident explanation that nobody can check.</p>
 <p>The payroll is probably right. Nobody can prove it. (The company, the numbers and the scene are <em>illustrative</em>.)</p>
 <p><strong>So who signs the audit?</strong></p>
 <p><strong>The idea I can't stop thinking about</strong></p>
 <p>Here's what's been on my mind. Today we make AI write code in <em>our</em> languages. JavaScript, Java, Python. Our folder structures, our layers, our design patterns. Then we review it line by line, as if the machine were a junior developer.</p>
 <p>But think about why those things exist. I've been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. Almost every language and framework I learned was built for one reader: a tired human who has to hold the system in their head. MVC, microservices, clean code, naming conventions. They're crutches for our brains, not for the CPU.</p>
-<p>So why not let AI pick its own language? Generate something optimised for the machine, skip our crutches, and eventually build whole systems from what the business needs, with no human in between.</p>
+<p>So why not let AI pick its own language? Generate something optimized for the machine, skip our crutches, and eventually build whole systems from what the business needs, with no human in between.</p>
 <p>This isn't science fiction. It's already started at the bottom of the stack.</p>
 <p>→ In 2023, DeepMind's AlphaDev worked directly in assembly and found faster sorting routines. They went into LLVM's libc++, the first change to those standard sorting routines in over a decade. DeepMind then translated them back into C++ so humans could use them.<br>
 → In 2024, Meta released LLM Compiler, models trained on about 546 billion tokens of compiler IR and assembly, the layer below the code we read.<br>
@@ -70,7 +70,7 @@
 <em>Caption: Two ways an AI can build your payroll. Both may run perfectly. Only one can answer the auditor.</em></p>
 <p><strong>"But the AI won't make mistakes"</strong></p>
 <p>Maybe one day it won't make coding mistakes. It'll still build exactly what it was told.</p>
-<p>Take "deduct PF correctly". Correct by which rule, from which date, for whom? India's four labour codes took effect on 21 November 2025, with a new definition of wages that pushes many salary structures towards a larger PF base. Should the company restructure salaries? From when? For contract staff too? Those are business decisions, not coding ones.</p>
+<p>Take "deduct PF correctly". Correct by which rule, from which date, for whom? India's four labor codes took effect on 21 November 2025, with a new definition of wages that pushes many salary structures toward a larger PF base. Should the company restructure salaries? From when? For contract staff too? Those are business decisions, not coding ones.</p>
 <p><strong>Even a perfect builder needs a perfect spec. Businesses almost never have one.</strong> The mistakes don't disappear. They move from the code to the intent.</p>
 <p><strong>The resolution: let the machine write it, make it prove it</strong></p>
 <p>So I'd split the job. Let the AI write in any form it likes, as fast as it likes. But it has to hand over an evidence pack that humans can read:</p>

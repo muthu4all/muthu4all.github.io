@@ -41,8 +41,8 @@
 </header>
 <div class="body">
 <p>The summary looked perfect: one page, four green ticks, and a bold line at the top. "Vendor check: PASSED. Risk: low."</p>
-<p>Arvind runs purchasing at an auto-parts maker in Hosur. He read that page on his phone between two meetings and signed a ₹38 lakh castings contract with a new supplier in Salem. Eleven weeks later his accountant asked why none of the supplier's invoices were showing up in GSTR-2B. The answer: the supplier's GSTIN had been cancelled in March 2025. About ₹6.8 lakh of input tax credit was suddenly in doubt. (The company, the people and every number here are <em>illustrative</em>.)</p>
-<p>Nobody lied. Four AI agents did the check. One read the GST certificate the vendor had uploaded and wrote "GST filings: all current". The manager agent merged four answers into one confident page, and the cancelled GSTIN never reached a human screen.</p>
+<p>Arvind runs purchasing at an auto-parts maker in Hosur. He read that page on his phone between two meetings and signed a ₹38 lakh castings contract with a new supplier in Salem. Eleven weeks later his accountant asked why none of the supplier's invoices were showing up in GSTR-2B. The answer: the supplier's GSTIN had been canceled in March 2025. About ₹6.8 lakh of input tax credit was suddenly in doubt. (The company, the people and every number here are <em>illustrative</em>.)</p>
+<p>Nobody lied. Four AI agents did the check. One read the GST certificate the vendor had uploaded and wrote "GST filings: all current". The manager agent merged four answers into one confident page, and the canceled GSTIN never reached a human screen.</p>
 <p><strong>Delegation moves the work. It never moves the responsibility.</strong></p>
 <p>On Day 8, two agents disagreed on a refund and we asked who was responsible. Today's agents agreed with each other, which is worse, because agreement looks like proof.</p>
 <p><strong>The architecture today</strong></p>
@@ -52,7 +52,7 @@
 → Each worker runs with its own instructions and tools, often in parallel.<br>
 → The supervisor merges the results into one answer for a human.</p>
 <p>Anthropic called its 2025 research feature an "orchestrator-worker" pattern. CrewAI calls it a hierarchical process, and OpenAI's Agents SDK calls it agents as tools. It's the same shape every time.</p>
-<figure><img src="A-day24-2-in-article-architecture.jpg" alt="Caption: Supervisor and workers, with the two parts most teams skip: a rule check before the merge, and a named owner at the end. Grey is what you already have. Amber is new." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: Supervisor and workers, with the two parts most teams skip: a rule check before the merge, and a named owner at the end. Grey is what you already have. Amber is new.</figcaption></figure>
+<figure><img src="A-day24-2-in-article-architecture.jpg" alt="Caption: Supervisor and workers, with the two parts most teams skip: a rule check before the merge, and a named owner at the end. Gray is what you already have. Amber is new." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: Supervisor and workers, with the two parts most teams skip: a rule check before the merge, and a named owner at the end. Gray is what you already have. Amber is new.</figcaption></figure>
 
 <p>The weak spot is the merge. A smooth summary is exactly where one wrong worker disappears.</p>
 <p><strong>Where AI plugs in now: make the workers show their work</strong></p>
@@ -64,7 +64,7 @@
 <li><strong>Show disagreements.</strong> If the financials worker reports strong turnover and the GST worker finds no filings since March 2025, that conflict goes on page one. It doesn't get averaged into "medium risk".</li>
 <li><strong>A named owner signs.</strong> The sign-off says Suresh, the vendor-risk lead, not "procurement". He sees the evidence on screen and his name goes in the log.</li>
 </ol>
-<p><strong>A supervisor without checks is just a very confident summariser.</strong></p>
+<p><strong>A supervisor without checks is just a very confident summarizer.</strong></p>
 <figure><img src="A-day24-3-in-article-delegation-contract.jpg" alt="Caption: The delegation contract: five rules before a manager agent merges anything. Screenshot it before your next multi-agent demo." width="1600" height="840" loading="lazy" decoding="async"><figcaption>Caption: The delegation contract: five rules before a manager agent merges anything. Screenshot it before your next multi-agent demo.</figcaption></figure>
 
 <p><strong>Where it's heading with agents</strong></p>
@@ -73,7 +73,7 @@
 <p><strong>Watch it work</strong></p>
 <p>The same four workers and the same wrong answer, run twice: once without a check and once with one.</p>
 <p>👉 <strong>[GIF: A-day24-4-in-article-supervisor-check.gif]</strong><br>
-<em>Caption: Without a check, the GST worker's "all current" merges into PASSED. With one, the live lookup says Cancelled and Suresh gets the evidence before anyone signs. All figures illustrative.</em></p>
+<em>Caption: Without a check, the GST worker's "all current" merges into PASSED. With one, the live lookup says Canceled and Suresh gets the evidence before anyone signs. All figures illustrative.</em></p>
 <p><strong>Pros</strong><br>
 → A week of checking becomes an afternoon, with each specialist doing what it's good at<br>
 → Each worker is small, so you can test, swap or improve one without touching the rest<br>
