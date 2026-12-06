@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Code That Pays Your Pension Is Older Than You. Who Still Reads It?</title>
+<meta name="description" content="Monday, 9:10 AM, at a public pension fund. It could be in Dublin, Toronto or Melbourne. I&#x27;ve sat in versions of this room on more than one continent. A small rule change has come through: from…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/a-day41-legacy-modernisation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="The Code That Pays Your Pension Is Older Than You. Who Still Reads It?">
+<meta property="og:description" content="Monday, 9:10 AM, at a public pension fund. It could be in Dublin, Toronto or Melbourne. I&#x27;ve sat in versions of this room on more than one continent. A small rule change has come through: from…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/a-day41-legacy-modernisation/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/a-day41-legacy-modernisation/A-day41-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../architecture-of-the-day/">Architecture of the Day</a><span>/</span><a href="../architecture-of-the-day/#phase-4-running-ai-in-production">Phase 4 · Running AI in production</a></nav>
+  <div class="eyebrow">Architecture of the Day · Day 41/50 · 6 Dec 2026</div>
+  <h1>The Code That Pays Your Pension Is Older Than You. Who Still Reads It?</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="A-day41-1-cover-poster.jpg" alt="Cover: The Code That Pays Your Pension Is Older Than You. Who Still Reads It?" width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>Monday, 9:10 AM, at a public pension fund. It could be in Dublin, Toronto or Melbourne. I've sat in versions of this room on more than one continent.</p>
+<p>A small rule change has come through: from January, years spent caring for a parent count toward your pension. It's a kind rule, and it should be a small change.</p>
+<p>The developer who gets the ticket opens PENSION-CALC. Written in 1979. 14,200 lines of COBOL. 38 copybooks. A paragraph called 4200-CREDIT-YRS, last changed in 2009 by someone whose name means nothing to anyone in the building.</p>
+<p>She can write the change in a day. Being sure it doesn't quietly change anything else will take six weeks. (The fund, the program and every number in this scene are <em>illustrative</em>.)</p>
+<p>That's the real cost of old code. Not writing it. Reading it.</p>
+<p>The code that pays your pension may well be older than the person maintaining it. And here's my claim for today: <strong>the riskiest code in a modernization project isn't the old code. It's the new code written by people who never read the old.</strong></p>
+<p><strong>The architecture today</strong></p>
+<p>Most pension, benefits and insurance systems still look roughly like this:</p>
+<p>→ During the day, staff look up and change records on green screens, usually CICS transactions on a mainframe.<br>
+→ Overnight, batch jobs written in JCL run COBOL programs that read and write millions of records in DB2 tables or VSAM files.<br>
+→ Once a month, a payment run works out every pension and sends a file to the bank.</p>
+<p>It works. Much of it has worked for forty years. The trouble is that the knowledge of <em>why</em> it works lives inside the code, and fewer people can read that code every year.</p>
+<p>This isn't one country's problem:</p>
+<p>→ The US Social Security Administration has told its inspector general it runs more than 60 million lines of COBOL.<br>
+→ In the UK, the National Audit Office found in 2021 that about 134,000 pensioners had been underpaid their State Pension, around £1 billion in total. It pointed to complex rules, outdated and unautomated IT, and a lot of manual work. MPs later described the core system as dating back to 1988.<br>
+→ In April 2020, as unemployment claims surged, New Jersey's governor publicly asked for volunteers who knew COBOL.</p>
+<p>How much COBOL is still running worldwide? Honest answer: nobody knows. A widely repeated 2017 Reuters estimate said 220 billion lines. A 2022 survey done for Micro Focus put it at 775 to 850 billion. Both are estimates, not counts. The direction isn't in doubt.</p>
+<p><strong>Where AI plugs in now: reading, not rewriting</strong></p>
+<p>The lowest-risk first step changes nothing at all. The agent only reads.</p>
+<p>→ It reads every program, copybook and JCL job, and draws the map: which job calls which program, which field flows where.<br>
+→ It explains each paragraph in plain English and cites the lines it got that from. "4200-CREDIT-YRS adds caring years, caps the total at 10, then adds one more year for records opened before April 1996."<br>
+→ It flags what a human should look at: magic numbers, dead code, a field reused for two purposes, a date check that looks like an old Y2K patch.</p>
+<p>Read-only access to source code is a much easier conversation with your security team than write access to production.</p>
+<p>Then comes the step most teams skip: tests.</p>
+<p>Michael Feathers, in <em>Working Effectively with Legacy Code</em>, calls them characterization tests. They record what the code actually does, not what anyone thinks it should do. Agents are very good at writing them.</p>
+<p>→ Take last year's payment run. Mask the names. Keep the inputs and the outputs.<br>
+→ The agent builds hundreds of cases from it, and adds edge cases it found in the code itself: the leap-day birthday, the record opened in 1995, the widow who remarried.<br>
+→ Every case runs against the old program and the answer is pinned. That becomes the definition of "correct" until a person says otherwise.</p>
+<figure><img src="A-day41-2-in-article-read-pin-replace.jpg" alt="Caption: The gray core keeps paying pensions the whole time. The amber agents read it, explain it and pin its behavior in tests. A person decides what&#x27;s a bug and what&#x27;s a rule. Only then is one slice replaced, and it runs side by side with the old one until they agree." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: The gray core keeps paying pensions the whole time. The amber agents read it, explain it and pin its behavior in tests. A person decides what&#x27;s a bug and what&#x27;s a rule. Only then is one slice replaced, and it runs side by side with the old one until they agree.</figcaption></figure>
+
+<p>Here's where it gets interesting. Look at that example again. The cap of 10 is applied <em>before</em> the bonus year, so some people get 11. Bug or rule? The agent can't know. Maybe a 1996 law protected people who were already in the scheme. Maybe someone made a mistake in 1996 that nobody ever noticed. Only a person with the rules in front of them can say.</p>
+<p>That review step is where knowledge finally gets written down. Not in a wiki nobody opens, but next to a test that fails if anyone breaks it.</p>
+<p><strong>Where it's heading with agents</strong></p>
+<p>In two or three years, I think modernization stops being a big-bang project and becomes a steady, almost boring process:</p>
+<p>→ An agent keeps a living specification of the old system, updated every time the code changes.<br>
+→ New code arrives one slice at a time: one calculation, one screen, one batch job. Architects call this the strangler fig pattern, after the vine that grows around a tree until it can stand on its own.<br>
+→ Each new slice runs alongside the old one on every real payment run. Only when the two agree, month after month, does the old slice retire.<br>
+→ Agents write much of the new code too, but they're held to the characterization tests, not to their own confidence.</p>
+<p>On 25 October I wrote "Your Last COBOL Expert Retires Next Year. Who Remembers Why the Code Works?" That piece was about getting the <em>why</em> out of people before they leave. Today is about getting the <em>what</em> out of the code, and proving it. You need both. The second one doesn't have a retirement date. You could start on Monday.</p>
+<p>Rewrites without that safety net have a painful history. Canada's Phoenix pay system replaced a 40-year-old federal pay system in 2016. It went on to pay hundreds of thousands of public servants too much, too little or nothing at all, and the cost of fixing it has run into billions of Canadian dollars. It wasn't a COBOL rewrite, and its failures had many causes. But it shows what's at stake when money reaches people through a system nobody fully understood before switching it on.</p>
+<figure><img src="A-day41-3-in-article-same-surprises.jpg" alt="Caption: Every legacy system hides the same surprises. Rewrite first and you meet them after go-live, in people&#x27;s bank accounts. Read first and you meet them in a test. Illustrative timelines. Screenshot it for your next steering committee." width="1600" height="900" loading="lazy" decoding="async"><figcaption>Caption: Every legacy system hides the same surprises. Rewrite first and you meet them after go-live, in people&#x27;s bank accounts. Read first and you meet them in a test. Illustrative timelines. Screenshot it for your next steering committee.</figcaption></figure>
+
+<p>Same surprises. Different side of go-live.</p>
+<p>Here's what reading first looks like, one line at a time.</p>
+<figure><img src="A-day41-4-in-article-evidence-trail.gif" alt="Caption: Line by line, the old code gets a plain-English explanation and a pinned test. One line gets a question mark until a person answers it. Illustrative code. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow." width="1000" height="733" loading="lazy" decoding="async"><figcaption>Caption: Line by line, the old code gets a plain-English explanation and a pinned test. One line gets a question mark until a person answers it. Illustrative code. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow.</figcaption></figure>
+
+<p><strong>Pros</strong><br>
+→ Nothing changes in production while you learn. The first months are read-only<br>
+→ The tests outlive the project. Whatever you modernize to, they prove nothing was lost<br>
+→ New engineers learn the system in weeks, with explanations that point to line numbers</p>
+<p><strong>Cons</strong><br>
+→ Explanations can be confidently wrong, and they read well, which makes them dangerous<br>
+→ Characterization tests faithfully pin the bugs too, so someone has to decide which is which<br>
+→ The experts' review time becomes the bottleneck, and it's always scarce</p>
+<p><strong>The hard parts</strong></p>
+<p>Agents misread old code. A REDEFINES clause or a packed decimal field can fool a model that reads COBOL as if it were Java. Every explanation must cite its lines and be backed by a test. Never trust the prose on its own.</p>
+<p>Pension data is about as personal as data gets. Test cases have to be masked, and many funds can't send code or data to an outside model at all. On-premises or private-cloud options matter here more than the benchmark scores.</p>
+<p>It's not only COBOL. Logic hides in JCL, job schedules, assembler routines, database triggers and in the order the overnight jobs run. An agent that reads only the .cbl files sees half the system.</p>
+<p>Some behavior that looks like a bug is required by law. Some that looks like a rule is a bug. The agent can sort the questions. It can't answer them.</p>
+<p>And people worry, with reason, that this is how mainframe teams get replaced. In my experience it's the opposite: their review becomes the scarce part. Say that out loud, early, or the people who know the most will quietly help the least.</p>
+<p>One emerging role fits here. A forward deployed engineer (FDE) is an engineer who works inside the client's team, on their real systems, rather than back at the vendor's office. On a project like this, the FDE sits with the pensions team, runs the reading agents on their code, and brings every odd test result to the people who know the rules. Some firms call a close cousin of the job a Context Engineer: the person who decides what the agent reads and in what order. The titles are still settling. The work is already real.</p>
+<p><strong>The opportunity</strong></p>
+<p>Who pays: pension funds, social security agencies, insurers, banks and payroll bureaus. Anyone whose money reaches people through code older than most of its staff.</p>
+<p>What it creates:<br>
+→ Code reading as a service: a plain-English, line-referenced map of a legacy estate, delivered in weeks, not years<br>
+→ Characterization test suites as a product: built from masked real runs, owned by the client, and reusable whichever vendor does the modernizing<br>
+→ Parallel-run verification: compare old and new on every payment run and report every difference<br>
+→ Expert review tools that make an expert's 20 minutes on a question count, and keep the answer next to the test<br>
+→ FDE-led knowledge recovery teams for governments and funds that can't hire COBOL developers fast enough</p>
+<p>The cheapest modernization is the one where you understood the system before you started.</p>
+<p><strong>Tools to try</strong><br>
+Claude Code (Anthropic) · GitHub Copilot · IBM watsonx Code Assistant for Z, which explains COBOL, JCL and PL/I in plain English · AWS Transform for mainframe · Google Cloud's Mainframe Assessment Tool. Pick one, point it at a single batch job, read-only, before you sign anything bigger.</p>
+<hr>
+<p><strong>Your turn</strong><br>
+<strong>Your organization is about to modernize a 40-year-old system. Rewrite first, or read first?</strong></p>
+<p>Tag the person who still knows what the overnight batch actually does.</p>
+<p><em>Day 41 of 50 · follow along. Tomorrow: Day 42 · You Bought Everyone a Copilot. Most of Them Still Work the Old Way.</em></p>
+</div>
+<div class="tags"><span>#ArchitectureOfTheDay</span><span>#AgenticAI</span><span>#AIArchitecture</span><span>#LegacyModernization</span><span>#COBOL</span><span>#Mainframe</span><span>#GovTech</span><span>#Pensions</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../a-day40-deterministic-core/"><span>&#8592; Previous</span>Never Let an AI Agent Do the Math.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>
