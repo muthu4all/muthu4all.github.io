@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You Bought Everyone a Copilot. Most of Them Still Work the Old Way.</title>
+<meta name="description" content="Monday, 9:10 AM, at an insurance company in London. The IT director opens the license report she&#x27;s been putting off. Two thousand people got an AI copilot in May. Big launch, a town hall, a…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/a-day42-embedded-copilot/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="You Bought Everyone a Copilot. Most of Them Still Work the Old Way.">
+<meta property="og:description" content="Monday, 9:10 AM, at an insurance company in London. The IT director opens the license report she&#x27;s been putting off. Two thousand people got an AI copilot in May. Big launch, a town hall, a…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/a-day42-embedded-copilot/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/a-day42-embedded-copilot/A-day42-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../architecture-of-the-day/">Architecture of the Day</a><span>/</span><a href="../architecture-of-the-day/#phase-4-running-ai-in-production">Phase 4 · Running AI in production</a></nav>
+  <div class="eyebrow">Architecture of the Day · Day 42/50 · 7 Dec 2026</div>
+  <h1>You Bought Everyone a Copilot. Most of Them Still Work the Old Way.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="A-day42-1-cover-poster.jpg" alt="Cover: You Bought Everyone a Copilot. Most of Them Still Work the Old Way." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>Monday, 9:10 AM, at an insurance company in London. The IT director opens the license report she's been putting off.</p>
+<p>Two thousand people got an AI copilot in May. Big launch, a town hall, a lunch-and-learn, stickers. Seven months later, the report says 310 of them used it more than once last week. The rest opened it a few times in June and went back to the way they've always worked. (The company and every number here are <em>illustrative</em>.)</p>
+<p>So she walks over to the claims floor to find out why.</p>
+<p>Amara, a claims handler, has six things open: the claims system, her email, a folder of policy PDFs, a spreadsheet, Teams and a notepad. The copilot lives in Word and Outlook. Amara's real work happens in the claims system, a web app built in 2011, where there's no copilot at all. To use it she'd have to copy the claim notes, switch windows, paste, ask, copy the answer and paste it back. She tried it twice. It was slower than just doing it.</p>
+<p>Nobody resisted anything. The AI was simply in the wrong room.</p>
+<p>Here's my claim for today: <strong>copilot adoption isn't a training problem. It's a placement problem.</strong> People don't adopt tools. They adopt shortcuts that show up where their hands already are.</p>
+<p><strong>The architecture today</strong></p>
+<p>Most business software still looks the way it did ten years ago: a screen, the business logic behind it, a database underneath. The AI arrived as a separate thing next to it.</p>
+<p>→ A chat window in its own tab, or a side panel in the office apps.<br>
+→ It knows only what you paste into it. It can't see the claim you're looking at.<br>
+→ It can't act. You copy its answer back into the real system by hand.</p>
+<p>That works well for writing an email. It works badly for the work that actually fills people's days, which lives inside line-of-business apps: the claims system, the CRM, the ERP, the HR portal, the hospital's patient record.</p>
+<p>The data backs this up, with caveats. In a June 2024 Gartner survey of 132 IT leaders, reported by Computerworld, only 6% had finished a Microsoft 365 Copilot pilot and were planning a large-scale rollout. 72% said employees struggled to fit the tool into their daily routines, and 57% saw engagement drop quickly after launch. That's an old survey, and the tools have improved since. But "struggled to fit it into routines" is exactly Amara's problem.</p>
+<p>The picture isn't all gloomy. The UK government gave 20,000 civil servants in 12 organizations Microsoft 365 Copilot licenses for a trial from late September to the end of December 2024. Adoption stayed around 80%, and people reported saving 26 minutes a day on average, mostly on drafting documents. But in Excel and PowerPoint, use peaked at about a quarter of users. Where the copilot matched the task, people used it. Where it didn't, they didn't.</p>
+<p><strong>Where AI plugs in now: inside the screen where the work happens</strong></p>
+<p>The low-risk first step isn't another license. It's putting the assistant inside one busy screen of one app people already use all day.</p>
+<p>→ It sees the context without being told: which claim is open, the fields on screen, the customer's history, the user's role.<br>
+→ It offers before it's asked, quietly: "Summary of this claim", "Draft the missing-documents email", "This clause in the policy applies here".<br>
+→ It can act through the app's own APIs, but only with a click from the person: fill the field, attach the letter, set the follow-up date.</p>
+<figure><img src="A-day42-2-in-article-copilot-inside-app.jpg" alt="Caption: The assistant lives inside the app, not next to it. Gray is what the company already has. Amber is what makes it a copilot: the panel, the context layer, the model gateway and the confirm-before-acting rule." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: The assistant lives inside the app, not next to it. Gray is what the company already has. Amber is what makes it a copilot: the panel, the context layer, the model gateway and the confirm-before-acting rule.</figcaption></figure>
+
+<p>The architecture under that panel has four parts, and only the first one is visible:</p>
+<p>→ The panel itself, built into the app's UI.<br>
+→ A context layer that reads the screen state and the record, and checks what this user is allowed to see.<br>
+→ A model gateway, so you can switch models without rebuilding the screen.<br>
+→ The app's own APIs as tools, with a human confirm before anything changes.</p>
+<p>You don't need to rebuild the claims system for this. Open-source frameworks such as CopilotKit and the Vercel AI SDK are made for adding an assistant that can read app state and call app actions inside a web front end. For the office suite, Microsoft 365 Copilot and Gemini in Google Workspace already sit inside the documents. Salesforce built Agentforce into its own platform. The pattern is the same everywhere: go where the record is open.</p>
+<figure><img src="A-day42-3-in-article-tab-vs-flow.jpg" alt="Caption: Same task, two placements. In a separate tab it takes seven steps and two window switches. Inside the app it takes two. Screenshot it for your next license review." width="1600" height="940" loading="lazy" decoding="async"><figcaption>Caption: Same task, two placements. In a separate tab it takes seven steps and two window switches. Inside the app it takes two. Screenshot it for your next license review.</figcaption></figure>
+
+<p><strong>Watch a day</strong></p>
+<p>Here's Amara's day, twice.</p>
+<figure><img src="A-day42-4-in-article-day-in-the-life.gif" alt="Caption: First run: six apps, dozens of switches, the chat tab never opened. Second run: the assistant shows up inside the claims screen at the moment of need, and gets used nine times before lunch. Illustrative. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow." width="1000" height="667" loading="lazy" decoding="async"><figcaption>Caption: First run: six apps, dozens of switches, the chat tab never opened. Second run: the assistant shows up inside the claims screen at the moment of need, and gets used nine times before lunch. Illustrative. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow.</figcaption></figure>
+
+<p><strong>Where it's heading with agents</strong></p>
+<p>In two or three years, I don't think "go and ask the copilot" will be a thing people do. The chat tab will feel like the help menu: there, rarely opened.</p>
+<p>→ Every serious app will ship with its own embedded agent that knows its screens, its data and its rules.<br>
+→ Those agents will notice moments, not wait for questions: a claim opened with a missing document, an order that breaks a contract term.<br>
+→ They'll talk to each other behind the screen, through standards like MCP (Day 27) and agent-to-agent protocols (Day 28), so the claims agent can ask the policy system's agent instead of Amara copying text between them.<br>
+→ The person's job shifts to deciding and approving, with the work already prepared on the screen they're looking at.</p>
+<p>Remember Clippy? Microsoft's paperclip arrived in Office 97, was switched off by default in Office XP and was gone by Office 2007. It was in the flow of work, and people hated it, because it interrupted without understanding what they were doing. <strong>In the flow of work is the right place. Interrupting is the wrong behavior.</strong> The new copilots have to earn that space by being right, quiet and useful.</p>
+<p><strong>Pros</strong><br>
+→ No copy-paste, so less risk of pasting customer data into the wrong tool<br>
+→ Adoption follows the work, so you stop paying for licenses nobody opens<br>
+→ The app's own permissions and audit trail come along for free</p>
+<p><strong>Cons</strong><br>
+→ Every app needs its own integration, and some old apps are hard to change<br>
+→ More places where an assistant can see sensitive data, so permissions need care<br>
+→ Interruptions: get the timing wrong and you've rebuilt Clippy</p>
+<p><strong>The hard parts</strong></p>
+<p>Old apps you can't touch. Plenty of line-of-business systems have no modern front end and a vendor who won't change it. The workaround is an overlay, a browser extension that reads the screen and draws a panel on top. It works, and it breaks every time the vendor moves a button. Budget for that.</p>
+<p>Seeing too much. A copilot inside the app sees what the user sees. If the user can see far more than they should, which is common, the copilot now surfaces it in seconds. Fix the permissions before you add the panel, not after.</p>
+<p>Measuring the wrong thing. "Weekly active users" tells you who clicked, not whether the claim closed faster. Microsoft's Copilot Dashboard in Viva Insights and most vendors' admin reports show usage; tie it to one business number per team, such as claims closed per day or time to first reply, or you'll be arguing about logins.</p>
+<p>People's fears. Some people don't open the copilot because they suspect it's there to measure them, or replace them. Training won't fix that. A straight answer from their manager about what the tool is for will.</p>
+<p>And honestly, I'm not sure how much of the gap is placement and how much is habit. Probably both. Even in the right place, a new habit takes weeks of nudging. In Microsoft's 2024 Work Trend Index, only 39% of AI users said their company had given them AI training, and 78% were bringing their own AI tools to work. People want the help. They're just finding it themselves.</p>
+<p>This is where a newer kind of role earns its keep. A forward deployed engineer (FDE), an engineer who works inside the customer's team on their real systems, or an AI adoption lead, sits on the claims floor for two weeks. They watch where Amara's time actually goes, pick the one screen that matters, ship the panel there, and come back a week later to see what got used. The titles are still settling. The job is clear: put the AI where the work is, then stay until it sticks.</p>
+<p><strong>The opportunity</strong></p>
+<p>Who pays: every company sitting on a pile of unused licenses, and every software vendor whose customers now ask "where's the AI in your product?"</p>
+<p>What it creates:<br>
+→ Embedded copilots for internal apps: claims, CRM, ERP, HR and service desks, built with open frameworks and any model<br>
+→ Overlay copilots for legacy screens you can't rebuild, sold with a maintenance contract<br>
+→ Copilot features as a product line for SaaS vendors, priced into the plan, not sold as a separate tab<br>
+→ Adoption services: FDEs and adoption leads who map the moments of need, team by team, and prove the business number moved<br>
+→ License-to-value audits: which seats are used, for what, and which should move to an embedded assistant instead</p>
+<p>The money isn't in selling more seats. It's in filling the ones already sold.</p>
+<p><strong>Tools to try</strong><br>
+CopilotKit (open source, for in-app copilots in React and other web front ends) · Vercel AI SDK (TypeScript, works with many model providers) · Microsoft 365 Copilot and Gemini in Google Workspace for the office suite · Salesforce Agentforce inside the CRM · Microsoft's Copilot Dashboard in Viva Insights, or your own analytics, to see where it's actually used. Start with one screen, one team, one number.</p>
+<hr>
+<p><strong>Your turn</strong><br>
+<strong>Your company's AI assistant: separate tab, or inside the app where you work? One word.</strong></p>
+<p>Tag the person in your company who owns the license report and hasn't opened it since June.</p>
+<p><em>Day 42 of 50 · follow along. Tomorrow: Day 43 · 40 Fake Identities Passed the Check. Would an AI Agent Have Caught Them?</em></p>
+</div>
+<div class="tags"><span>#ArchitectureOfTheDay</span><span>#AgenticAI</span><span>#AIArchitecture</span><span>#Copilot</span><span>#AIAdoption</span><span>#FutureOfWork</span><span>#ChangeManagement</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../a-day41-legacy-modernisation/"><span>&#8592; Previous</span>The Code That Pays Your Pension Is Older Than You. Who Still Reads It?</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>
