@@ -216,6 +216,14 @@
     .wwm__btn--primary { background: var(--wwm-accent); color: var(--amber-ink); }
     .wwm__btn--ghost { background: var(--surface); color: var(--wwm-ink); border-color: var(--wwm-line); }
     .wwm__btn:hover { filter: brightness(.95); }
+    .wwm__mail { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-right: 8px; max-width: 100%; box-sizing: border-box; }
+    .wwm__addr { white-space: nowrap; }
+    .wwm__addr b { font-weight: 700; letter-spacing: .02em; }
+    .wwm__at { width: 1.05em; height: 1.05em; margin: 0 2px; vertical-align: -0.17em;
+      fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .wwm__copy { font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; padding: 5px 10px; border-radius: 6px;
+      border: 1px solid var(--wwm-line); background: transparent; color: var(--wwm-ink); }
+    .wwm__copy:hover { border-color: var(--wwm-accent); }
     .wwm__small { font-size: 13px; color: var(--wwm-muted); margin: 20px 0 0; }
   </style>
 
@@ -271,10 +279,12 @@
          href="https://www.linkedin.com/in/muthu4all/" target="_blank" rel="noopener">
         Message me on LinkedIn ↗
       </a>
-      <a class="wwm__btn wwm__btn--ghost"
-         href="mailto:muthu4all@gmail.com?subject=Architecture%20Atlas%20-%20implementation%20enquiry">
-        Email muthu4all@gmail.com
-      </a>
+      <!-- The address is never written out in one piece (no mail link, no at-sign character), so address-harvesting bots
+           cannot match it; people read it, and "Copy" puts it together only when clicked. -->
+      <span class="wwm__btn wwm__btn--ghost wwm__mail">
+        <span class="wwm__addr" role="img" aria-label="Email address: MUTHU4ALL, at sign, gmail dot com">Email&nbsp;<b>MUTHU4ALL</b><svg class="wwm__at" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9"/></svg><b>gmail.com</b></span>
+        <button type="button" class="wwm__copy" data-u="muthu4all" data-d="gmail.com">Copy</button>
+      </span>
     </div>
   </div>
   <p class="wwm__small">Based in Chennai, India. I work with teams worldwide, remotely or on site.</p>
@@ -287,5 +297,16 @@
   <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
 </footer>
 </div>
+<script>
+  // Copy the address: built from its two parts only on click, so it never appears whole in the page source
+  document.querySelectorAll('.wwm__copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var addr = b.dataset.u + String.fromCharCode(64) + b.dataset.d;
+      var done = function () { b.textContent = 'Copied ✓'; setTimeout(function () { b.textContent = 'Copy'; }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(done, function () { prompt('Email address', addr); });
+      else prompt('Email address', addr);
+    });
+  });
+</script>
 </body>
 </html>
