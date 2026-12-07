@@ -7,6 +7,9 @@ Named, specified architectures for the agent era, by **Muthukumar Subramanian** 
 | Architecture | Status | Repository |
 |---|---|---|
 | [The Compile-Once Enterprise](https://muthu4all.github.io/compile-once-enterprise/): the LLM builds, code runs | Live · v0.1 | [muthu4all/compile-once-enterprise](https://github.com/muthu4all/compile-once-enterprise) |
-| More architectures for agent trust, accountability and agent-to-agent commerce | In development | |
+| [Proven Autonomy](https://muthu4all.github.io/proven-autonomy/): an AI agent's freedom proven per task, scoped and revocable | Live · v0.1 | [muthu4all/proven-autonomy](https://github.com/muthu4all/proven-autonomy) |
+| [Proof Before Price](https://muthu4all.github.io/proof-before-price/): buy AI on a working preview scored on hidden tests, price read last | Live · v0.1 | [muthu4all/proof-before-price](https://github.com/muthu4all/proof-before-price) |
+| [Agent Motifs](https://muthu4all.github.io/agent-motifs/): small circuits that keep AI agents honest (14 motifs) | Live | [muthu4all/agent-motifs](https://github.com/muthu4all/agent-motifs) |
+| More architectures for accountable decisions, agent safety and agent-to-agent commerce | In development | |
 
-Text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code: MIT. Each architecture has its own repository and licence files.
+Text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code: MIT. Each architecture has its own repository and license files.
