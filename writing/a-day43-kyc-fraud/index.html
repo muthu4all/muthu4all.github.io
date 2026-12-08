@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>40 Fake Identities Passed the Check. Would an AI Agent Have Caught Them?</title>
+<meta name="description" content="Tuesday morning at a digital lender in Toronto. A fraud analyst is chasing one account that stopped answering its phone. She pulls up the selfie from onboarding. Beige wall. A white light switch just…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/a-day43-kyc-fraud/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="40 Fake Identities Passed the Check. Would an AI Agent Have Caught Them?">
+<meta property="og:description" content="Tuesday morning at a digital lender in Toronto. A fraud analyst is chasing one account that stopped answering its phone. She pulls up the selfie from onboarding. Beige wall. A white light switch just…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/a-day43-kyc-fraud/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/a-day43-kyc-fraud/A-day43-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../architecture-of-the-day/">Architecture of the Day</a><span>/</span><a href="../architecture-of-the-day/#phase-5-industries-and-the-ai-native-enterprise">Phase 5 · Industries and the AI-native enterprise</a></nav>
+  <div class="eyebrow">Architecture of the Day · Day 43/50 · 8 Dec 2026</div>
+  <h1>40 Fake Identities Passed the Check. Would an AI Agent Have Caught Them?</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="A-day43-1-cover-poster.jpg" alt="Cover: 40 Fake Identities Passed the Check. Would an AI Agent Have Caught Them?" width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>Tuesday morning at a digital lender in Toronto. A fraud analyst is chasing one account that stopped answering its phone. She pulls up the selfie from onboarding. Beige wall. A white light switch just above the left shoulder.</p>
+<p>Out of curiosity, she pulls up another account that shares the same phone number. Different face. Same beige wall. Same light switch.</p>
+<p>By lunch she has 40 of them. Forty approved customers over six weeks. Forty clean passports and driving licenses. Forty selfies that passed the liveness check. Two phone numbers between them, and one wall. (The lender, the analyst and the 40 are <em>illustrative</em>. The pattern isn't.)</p>
+<p>Every check did its job. Every check said yes. And nobody was wrong, one application at a time.</p>
+<p>Here's my claim for today: <strong>fraud checks rarely fail because they're weak. They fail because they're lonely.</strong> Each one asks "is this person real?" None of them asks "have we met this person before?"</p>
+<p><strong>The architecture today</strong></p>
+<p>Most bank and fintech onboarding still works like a single-file queue.</p>
+<figure><img src="A-day43-2-in-article-kyc-pipeline.jpg" alt="Caption: Gray is what most banks already run: the onboarding portal, the document upload, the rules-based KYC check, the core banking system and the analysts&#x27; case queue. Amber is the new layer above it that links applications to each other. Illustrative." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: Gray is what most banks already run: the onboarding portal, the document upload, the rules-based KYC check, the core banking system and the analysts&#x27; case queue. Amber is the new layer above it that links applications to each other. Illustrative.</figcaption></figure>
+
+<p>→ A customer fills in the portal, uploads an ID and takes a selfie.<br>
+→ A rules engine checks the document, screens the name against sanctions lists, maybe pulls a credit file, and scores the result.<br>
+→ If it passes, the core banking system opens the account. If it doesn't, it lands in a case-management queue for a person to review.</p>
+<p>That design made sense when fraud meant one forged passport at a time. It's built to judge an application. It isn't built to notice a crowd.</p>
+<p>And the crowd is real now. In the US, the Federal Reserve's payments work describes synthetic identity fraud, where criminals combine real and made-up details to build a person who doesn't exist, as reported to be the fastest-growing type of financial crime in the country. In the UK, Cifas logged more than 242,000 identity fraud cases on its National Fraud Database in 2025, 54% of everything its members filed, and said generative AI is helping criminals make fake documents and synthetic identities faster and at scale. In November 2024, the US Treasury's FinCEN put out an alert about criminals using deepfake media, including identity documents made or altered with generative AI, to get past onboarding checks. Different countries, same direction.</p>
+<p><strong>Where AI plugs in now: inside the checks, and in the case file</strong></p>
+<p>The low-risk first step is to make each existing check sharper, and to save the analyst's time. Nothing gets approved or closed by the AI on its own.</p>
+<p>→ Document AI reads the ID, pulls the fields, and flags signs of tampering: fonts that don't match the template, edited photos, numbers that fail their own check digits. Azure AI Document Intelligence, Google's Document AI and Amazon Textract all have ID-reading models; Google also offers an identity-document fraud detector in preview.<br>
+→ Liveness checks ask "is a real person in front of this camera?" The testing standard most vendors quote, ISO/IEC 30107-3, covers attacks presented to the camera, like a printed photo or a mask. A newer European specification, CEN/TS 18099 from 2024, covers the nastier case: a deepfake video injected straight into the app, never touching a camera at all.<br>
+→ An agent assembles the case file when something is flagged. It gathers the documents, the check results, the account activity and the screening hits into one page, and writes a plain summary. The analyst reads one page instead of six screens.</p>
+<p>That's useful. But notice what it still doesn't do. It still looks at one application at a time.</p>
+<p><strong>Where it's heading with agents: looking across, not just at</strong></p>
+<p>In two or three years, I think the serious onboarding stacks will have a second layer sitting above the queue. It doesn't judge applications. It connects them.</p>
+<figure><img src="A-day43-3-in-article-link-chart.jpg" alt="Caption: Signals one check can&#x27;t see. Twelve accounts, each clean on its own, joined by two phone numbers, one device, one address, one document template and one selfie background. Illustrative. Screenshot it before your next fraud review." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: Signals one check can&#x27;t see. Twelve accounts, each clean on its own, joined by two phone numbers, one device, one address, one document template and one selfie background. Illustrative. Screenshot it before your next fraud review.</figcaption></figure>
+
+<p>→ <strong>An entity graph.</strong> Every application becomes a node, linked to the things it touches: phone numbers, devices, IP addresses, home addresses, payout accounts, the document template, even the background of the selfie. Graph databases like Neo4j, TigerGraph or Amazon Neptune are built for exactly this "who's connected to whom" question.<br>
+→ <strong>Cluster detection.</strong> Graph analytics finds groups that are too tightly linked to be a coincidence. Forty strangers don't share two phone numbers and one wall.<br>
+→ <strong>An investigation agent.</strong> When a cluster lights up, an agent built on any model with tool calling (Claude, GPT, Gemini or an open model, wired up with something like LangGraph or Bedrock Agents) walks the graph, pulls each account's history, and writes the story: when they opened, what they share, what they've done since, what's still unknown.<br>
+→ <strong>A person decides.</strong> Closing accounts, freezing funds and filing a suspicious activity report stay with a trained officer. The agent prepares the case. The human signs it.</p>
+<p>Here's the loop, in motion.</p>
+<figure><img src="A-day43-4-in-article-graph-switches-on.gif" alt="Caption: Forty applications arrive one by one, and each gets a green tick. Then the graph view switches on and lines start joining them. Each one passed. Together they&#x27;re one person. Illustrative. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow." width="960" height="640" loading="lazy" decoding="async"><figcaption>Caption: Forty applications arrive one by one, and each gets a green tick. Then the graph view switches on and lines start joining them. Each one passed. Together they&#x27;re one person. Illustrative. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow.</figcaption></figure>
+
+<p>Would an AI agent have caught the 40? Honestly: not the agent on its own. A smarter agent looking at one application at a time would have said yes 40 times, just more confidently. What catches them is the graph underneath plus an agent that knows how to read it. The intelligence is in the joins.</p>
+<p>This needs a new kind of role, too. I expect fraud teams to grow people whose job is to work alongside investigation agents: checking the agent's case notes, tuning what counts as a suspicious cluster, and catching it when it's confidently wrong. Call it an AI fraud analyst, or AgentOps for fraud (AgentOps being the people who run AI agents in production the way DevOps runs software); the titles are still settling. The skill is clear: someone who understands both fraud and how agents fail.</p>
+<p><strong>Pros</strong><br>
+→ Catches the rings that per-application checks miss by design<br>
+→ Analysts start from a written case, not six screens of raw data<br>
+→ Every link the graph finds is explainable: "these 12 share this device"</p>
+<p><strong>Cons</strong><br>
+→ Shared phones and addresses are normal for families, students and care homes, so false alarms are real<br>
+→ Linking data across products raises privacy and legal questions that need answering first<br>
+→ Criminals adapt: change the wall once, and that signal is gone</p>
+<p><strong>What could go wrong</strong></p>
+<p>False positives that hurt real people. Six students sharing a flat in Berlin share an address and a Wi-Fi network. A family in São Paulo shares one phone. Newcomers to a country, with thin credit files, look a lot like synthetic identities on paper. If the graph flags them and nobody checks, you've built a machine for turning away exactly the people who most need a bank account. The cluster is a reason to look, not a verdict.</p>
+<p>Privacy and purpose. Joining device data, addresses and photos across products is powerful, and in places with GDPR-style laws it needs a clear legal basis and a defined purpose. Fraud prevention usually has one. "Because we can" doesn't.</p>
+<p>The arms race. Once fraudsters learn you check selfie backgrounds, they'll vary them. Every single signal decays. The graph helps because it combines many weak signals, so beating one of them isn't enough. But nothing here is "solved", and I'd be wary of any vendor who says it is.</p>
+<p>Agents writing confident nonsense. An investigation agent can produce a beautifully written case that's wrong. The officer must be able to click from every sentence back to the evidence it came from. If they can't, the case file is a story, not evidence.</p>
+<p><strong>The opportunity</strong></p>
+<p>Who pays: banks, digital lenders, fintechs, buy-now-pay-later firms, telcos and insurers. Anyone who onboards strangers remotely and gets hurt when a crowd of fake people walks in.</p>
+<p>What it creates:<br>
+→ Synthetic-identity detection as a service: entity graphs and cluster scoring sold to lenders too small to build their own<br>
+→ Investigation agents that prepare case files and draft suspicious activity reports for human sign-off<br>
+→ Consortium graphs, where institutions share fraud signals within the law, the way Cifas members already share in the UK<br>
+→ Deepfake red-teaming: firms that attack your onboarding with injected video and AI-made documents before criminals do<br>
+→ Training and running the new roles: fraud analysts who can supervise agents</p>
+<p>The money isn't in a smarter check. It's in connecting the checks you already have.</p>
+<p><strong>Tools to try</strong><br>
+Neo4j, TigerGraph or Amazon Neptune for the entity graph · Azure AI Document Intelligence, Google Document AI or Amazon Textract for reading IDs · Any LLM with tool calling (Claude, GPT, Gemini, Llama) through LangGraph or AWS Bedrock Agents for the investigation agent. Start small: take last quarter's approved accounts, load phone, device and address into a graph, and look for the biggest cluster. You may not like what you find.</p>
+<hr>
+<p><strong>Your turn</strong><br>
+<strong>Your onboarding checks: one application at a time, or across all of them? One word.</strong></p>
+<p>Tag the fraud analyst in your network who has stared at the same wall in two different selfies.</p>
+<p><em>Day 43 of 50 · follow along. Tomorrow: Day 44 · Why Was the Claim Denied? If Your AI Agent Can't Explain It, Don't Ship It.</em></p>
+</div>
+<div class="tags"><span>#ArchitectureOfTheDay</span><span>#AgenticAI</span><span>#AIArchitecture</span><span>#FraudPrevention</span><span>#KYC</span><span>#IdentityVerification</span><span>#FinTech</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../a-day42-embedded-copilot/"><span>&#8592; Previous</span>You Bought Everyone a Copilot. Most of Them Still Work the Old Way.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>
