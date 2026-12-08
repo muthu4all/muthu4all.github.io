@@ -2,6 +2,8 @@
 
 Named, specified architectures for the agent era, by **Muthukumar Subramanian** (Agentic AI Architect · [linkedin.com/in/muthu4all](https://www.linkedin.com/in/muthu4all)).
 
+[![Architecture Atlas](assets/og/atlas.png)](https://muthu4all.github.io/)
+
 **Site:** https://muthu4all.github.io/
 
 | Architecture | Status | Repository |
@@ -13,3 +15,5 @@ Named, specified architectures for the agent era, by **Muthukumar Subramanian** 
 | More architectures for accountable decisions, agent safety and agent-to-agent commerce | In development | |
 
 Text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code: MIT. Each architecture has its own repository and license files.
+
+If the Atlas is useful to you, a star on this repo or on any architecture's repo helps other people find it.
