@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why Was the Claim Denied? If Your AI Agent Can&#x27;t Explain It, Don&#x27;t Ship It.</title>
+<meta name="description" content="It&#x27;s a Saturday morning in Sydney, and a family is standing in their kitchen looking up at a brown stain the size of a dinner table. A storm came through on Tuesday night. By Wednesday, water was…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/a-day44-claims/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Why Was the Claim Denied? If Your AI Agent Can&#x27;t Explain It, Don&#x27;t Ship It.">
+<meta property="og:description" content="It&#x27;s a Saturday morning in Sydney, and a family is standing in their kitchen looking up at a brown stain the size of a dinner table. A storm came through on Tuesday night. By Wednesday, water was…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/a-day44-claims/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/a-day44-claims/A-day44-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../architecture-of-the-day/">Architecture of the Day</a><span>/</span><a href="../architecture-of-the-day/#phase-5-industries-and-the-ai-native-enterprise">Phase 5 · Industries and the AI-native enterprise</a></nav>
+  <div class="eyebrow">Architecture of the Day · Day 44/50 · 9 Dec 2026</div>
+  <h1>Why Was the Claim Denied? If Your AI Agent Can&#x27;t Explain It, Don&#x27;t Ship It.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="A-day44-1-cover-poster.jpg" alt="Cover: Why Was the Claim Denied? If Your AI Agent Can&#x27;t Explain It, Don&#x27;t Ship It." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>It's a Saturday morning in Sydney, and a family is standing in their kitchen looking up at a brown stain the size of a dinner table.</p>
+<p>A storm came through on Tuesday night. By Wednesday, water was dripping through the light fitting. They lodged a home insurance claim on the app that afternoon, uploaded photos, booked a plumber, sent his report. Three weeks later, an email: "Your claim has been declined. Reason code EXC-07."</p>
+<p>That's it. A code.</p>
+<p>So she calls. 47 minutes on hold, listening to the same four bars of music and "Your call is important to us." When someone finally answers, he's kind, and he's stuck. "I can see it was declined by the system. I can see the code. I'm sorry, I can't see more than that." (The family, the insurer and every detail here are <em>illustrative</em>.)</p>
+<p>Nobody on that call knew why. Not the customer. Not the person paid to answer her.</p>
+<p>Here's my claim for today: <strong>a denial without a reason isn't a decision. It's a guess on letterhead.</strong> And if your AI agent can't explain the decision it helped make, it isn't ready, however accurate it is.</p>
+<p>Accuracy gets you to production. Explanations keep you there.</p>
+<p><strong>The architecture today</strong></p>
+<p>Most insurers run claims on a core claims administration system, a Guidewire- or Duck Creek-class platform, often surrounded by older systems that were never meant to talk to each other.</p>
+<p>→ The claim lands in the claims system from the app, a web form or the call center. Policy wording lives in a separate policy admin system. Photos and reports sit in a document store.<br>
+→ Rules and adjusters decide. Some rules are in the claims platform, some in spreadsheets, some in people's heads.<br>
+→ The outcome goes out through letters and payments as a status and a reason code. The "why" stays behind, scattered across five systems, if it was ever written down at all.</p>
+<p>That last line is the real problem. The decision got made. The reasoning didn't get kept.</p>
+<p><strong>Where AI plugs in now</strong></p>
+<p>The safe first step is the one most insurers are already trying: let AI do the reading.</p>
+<p>→ Document AI pulls the facts out of photos, invoices, plumber's reports and medical notes, and summarizes them for the assessor.<br>
+→ An agent reads the claim against the actual policy wording, finds the clause that applies, and says which fact it's relying on.<br>
+→ Anything with a number in it, such as excess, limits or what's payable, is calculated in code by a rules engine, not by the model. (That's the whole point of Day 40: let AI talk, let code count.)<br>
+→ A person approves, changes or sends it back.</p>
+<p>The part almost nobody builds is the one that matters most: <strong>every step writes down why.</strong></p>
+<figure><img src="A-day44-2-in-article-reason-trail.jpg" alt="Caption: The claim&#x27;s path on the left, the reason trail on the right. Gray is what insurers already run. Amber is new: document AI, the claims agent and the explanation writer. Every step leaves one line, and the same record serves the customer, the call center and the regulator." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: The claim&#x27;s path on the left, the reason trail on the right. Gray is what insurers already run. Amber is new: document AI, the claims agent and the explanation writer. Every step leaves one line, and the same record serves the customer, the call center and the regulator.</figcaption></figure>
+
+<p>A reason trail is boring on purpose. One line per step:</p>
+<p>→ What it read, with the page.<br>
+→ Which clause it matched, quoted.<br>
+→ Which rule ran, and which version of it.<br>
+→ What the calculation produced.<br>
+→ Who approved it, and when.<br>
+→ How the customer can challenge it.</p>
+<p>In our Sydney kitchen, that trail would have said: "Clause 4.2, gradual leaks excluded. Relied on: plumber's report, page 2, 'signs of long-term seepage'." Now she has something to answer. She gets a roofer out, who finds storm-lifted tiles right above the stain. She sends it in. The claim is reopened, and a different assessor looks at it.</p>
+<p>That's what an explanation really does. <strong>It turns "computer says no" into a conversation you can win when you're right.</strong></p>
+<p><strong>Watch it work</strong></p>
+<figure><img src="A-day44-4-in-article-reason-trail.gif" alt="Caption: One claim, five steps. Each step leaves a line on the reason trail, and at the end the trail becomes the customer&#x27;s letter. Illustrative. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow." width="1000" height="633" loading="lazy" decoding="async"><figcaption>Caption: One claim, five steps. Each step leaves a line on the reason trail, and at the end the trail becomes the customer&#x27;s letter. Illustrative. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow.</figcaption></figure>
+
+<p><strong>What a good explanation contains</strong></p>
+<p>I've read a lot of denial letters. Most of them explain the process, not the decision. Here's the test I'd use:</p>
+<figure><img src="A-day44-3-in-article-explanation-letter.jpg" alt="Caption: Five things, no codes: the clause, the fact, the calculation, the person who decided, and the way out. Screenshot it and hold it up against the last denial letter your company sent." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: Five things, no codes: the clause, the fact, the calculation, the person who decided, and the way out. Screenshot it and hold it up against the last denial letter your company sent.</figcaption></figure>
+
+<p>If your letter can't fill in all five, your system can't either. That's an architecture problem, not a copywriting one.</p>
+<p><strong>The rules are moving this way</strong></p>
+<p>I'm not a lawyer, and this differs by country, so treat this as a map, not advice.</p>
+<p>→ <strong>EU:</strong> the AI Act lists AI used for risk assessment and pricing in life and health insurance as high-risk (Annex III). Claims decisions aren't named there as such. And as the Act's high-risk rules phase in (the EU has already moved some of those dates once), Article 86 gives people affected by decisions based on high-risk Annex III systems a right to "clear and meaningful explanations" of the AI's role and the main elements of the decision.<br>
+→ <strong>GDPR, Article 22:</strong> people have the right not to be subject to a decision based solely on automated processing that significantly affects them, with safeguards such as human intervention and the right to contest it.<br>
+→ <strong>California:</strong> SB 1120, signed in 2024 and in force from January 2025, says health plans can't let AI alone deny, delay or modify care on medical-necessity grounds. A licensed physician or qualified health professional has to make that call.<br>
+→ <strong>Australia:</strong> under the General Insurance Code of Practice, which most insurers there sign up to, a denied claim comes with written reasons and information on how to complain.</p>
+<p>And then there are the courtrooms. In the US, class actions filed in 2023 allege that UnitedHealth used naviHealth's nH Predict tool to cut off post-acute care for Medicare Advantage patients, and that Cigna's PXDX system let its doctors deny claims in batches. ProPublica reported over 300,000 denials in two months at an average of 1.2 seconds each. These are allegations, not findings. UnitedHealth says the tool is a guide, not used to make coverage decisions. Cigna says the reviews happen after care and don't deny care. In February 2025 a federal judge let part of the UnitedHealth case go ahead.</p>
+<p>Whatever the courts decide, the lesson for architects is the same: if you can't show your reasoning, someone else will describe it for you.</p>
+<p><strong>Where it's heading with agents</strong></p>
+<p>In two or three years, I think every insurance decision will ship with a decision record, the way every payment ships with a receipt.</p>
+<p>→ The agent assembles the case and the trail. The customer letter, the call-centre screen and the regulator's file are all generated from that one record, so they can't disagree with each other.<br>
+→ Appeals become a re-run: the customer adds new evidence, and the agent shows exactly which line of the trail it changes.<br>
+→ The insurer's agent talks to the repairer's agent and the customer's own agent through standards like MCP (Day 27) and agent-to-agent protocols (Day 28), and every message lands in the trail.<br>
+→ Simple, clearly covered claims go straight through in minutes. Denials always get a named human, and the human's reasons go in the trail too.</p>
+<p><strong>Pros</strong><br>
+→ Fewer complaints and repeat calls, because the first answer is a real one<br>
+→ Faster appeals, because both sides argue over the same facts<br>
+→ A record the regulator, the auditor and your own lawyers can actually read</p>
+<p><strong>Cons</strong><br>
+→ More work up front: clauses, rules and decisions need clean IDs and versions<br>
+→ Explanations invite challenges, so appeals may rise before they fall<br>
+→ Old claims systems weren't built to store reasons, so someone has to bolt that on</p>
+<p><strong>The hard parts</strong></p>
+<p>Fluent but wrong. A language model can write a lovely explanation for a decision it didn't actually make. That's worse than a code. The explanation has to be generated <em>from</em> the trail, line by line, never invented after the fact. If a sentence has no trail line behind it, it doesn't go in the letter.</p>
+<p>Things you can't say. Some fraud signals can't be shared without teaching fraudsters how to beat them. Fine: explain the process honestly ("we need to check this further, and a person will contact you by Friday") and keep the detail for the regulator.</p>
+<p>Codes nobody owns. EXC-07 means something to a rule written in 2014 by someone who's since left. Mapping every legacy code to a plain-language reason is slow, unglamorous work, and it's where most projects stall.</p>
+<p>The rubber stamp. If the "human approval" is one click on a batch of 200, it isn't a review. Track how long people spend, and how often they disagree with the agent. If the answer is "never", something's wrong.</p>
+<p>Here's a pick-a-side question I'd love to see argued in the comments: <strong>would you ship a claims agent that's right 98% of the time but can't explain itself? Yes or no?</strong></p>
+<p>I'd say no. And honestly, I'm not sure every insurer will agree with me, because the accurate black box is cheaper this quarter.</p>
+<p>This is where newer roles earn their keep. A forward deployed engineer (FDE), an engineer who works inside the insurer's team on their real systems, sits with assessors and the complaints team for two weeks and reads a hundred real denial letters before writing any code. An AI Agent Manager owns the agent's rules, its trail format and its error log after go-live. The titles are still settling. The work isn't: someone has to be able to answer "why?" on a Tuesday afternoon.</p>
+<p><strong>The opportunity</strong></p>
+<p>Who pays: insurers in claims-heavy lines (home, motor, health, travel, income protection), health plans, and the claims outsourcers and third-party administrators who work for them.</p>
+<p>What it creates:<br>
+→ Explainable straight-through claims: document AI, a claims agent and a rules engine that write a reason trail by default<br>
+→ Decision-record services: one record per decision that feeds the letter, the call-centre screen and the regulator's file<br>
+→ Reason-code clean-up: mapping thousands of legacy codes and rules to plain-language reasons, versioned<br>
+→ Appeal assistants for the call center, so the person on the phone sees what the customer sees<br>
+→ And on the other side of the table: tools that help families understand and challenge a denial</p>
+<p>The money isn't in deciding faster. It's in deciding in a way you can defend.</p>
+<p><strong>Tools to try</strong><br>
+Guidewire ClaimCenter or Duck Creek Claims as the core · Azure AI Document Intelligence, Google Document AI or Amazon Textract for reading documents · AWS Bedrock Agents, Google Vertex AI or LangGraph with any model for the claims agent · Drools with DMN (the OMG decision-modelling standard) for rules that leave a trace. Start with one claim type, one denial reason, and one letter you're proud of.</p>
+<hr>
+<p><strong>Your turn</strong><br>
+<strong>When your company says no to a customer, can the person on the phone explain why?</strong></p>
+<p>Tag the person in your company who answers those calls, and the person who built the system that leaves them guessing.</p>
+<p><em>Day 44 of 50 · follow along. Tomorrow: Day 45 · The Doctor Looked at the Patient, Not the Screen. The AI Agent Wrote the Notes.</em></p>
+</div>
+<div class="tags"><span>#ArchitectureOfTheDay</span><span>#AgenticAI</span><span>#AIArchitecture</span><span>#Insurance</span><span>#InsurTech</span><span>#ExplainableAI</span><span>#ResponsibleAI</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../a-day43-kyc-fraud/"><span>&#8592; Previous</span>40 Fake Identities Passed the Check. Would an AI Agent Have Caught Them?</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>

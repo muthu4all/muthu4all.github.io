@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Bot Asked &quot;Anything Else?&quot; Seven Times. The Customer Left After Three.</title>
+<meta name="description" content="11:41 PM, a hotel lobby in Lisbon. A woman from Toronto is at the front desk after a long flight, and her card has just been declined. Her bank has blocked it. Travel abroad, unusual pattern, safety…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/b-day31-bot-loop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="The Bot Asked &quot;Anything Else?&quot; Seven Times. The Customer Left After Three.">
+<meta property="og:description" content="11:41 PM, a hotel lobby in Lisbon. A woman from Toronto is at the front desk after a long flight, and her card has just been declined. Her bank has blocked it. Travel abroad, unusual pattern, safety…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/b-day31-bot-loop/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/b-day31-bot-loop/B-day31-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../problem-and-solution/">Problem and Solution</a><span>/</span><a href="../problem-and-solution/#customers-and-operations">Customers and operations</a></nav>
+  <div class="eyebrow">Problem and Solution · 9 Dec 2026</div>
+  <h1>The Bot Asked &quot;Anything Else?&quot; Seven Times. The Customer Left After Three.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="B-day31-1-cover-poster.jpg" alt="Cover: The Bot Asked &quot;Anything Else?&quot; Seven Times. The Customer Left After Three." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>11:41 PM, a hotel lobby in Lisbon. A woman from Toronto is at the front desk after a long flight, and her card has just been declined. Her bank has blocked it. Travel abroad, unusual pattern, safety first. Fair enough.</p>
+<p>She opens the bank's app and taps "Help".</p>
+<p>"Hi! I can help with balances, statements and PINs. Anything else?"</p>
+<p>She types: my card is blocked. The bot sends a link to the cards FAQ. "Anything else?"</p>
+<p>She types: I need a person. "I can help with balances, statements and PINs. Anything else?"</p>
+<p>That was the third one. She closed the app, paid for the room with a friend's card, and went to bed angry. (She, the bank and the hotel are <em>illustrative</em>. You've probably been her.)</p>
+<p>Here's the part that stays with me. When someone pulled the chat log the next week, the bot had asked "Anything else?" seven times. After she left, it kept prompting an empty window on a timer, four more times, to nobody. On the bank's dashboard, the conversation showed up as "handled without an agent".</p>
+<p>She didn't need anything else. She needed something first.</p>
+<p><strong>A bot without an exit isn't automation. It's a locked door with a friendly voice.</strong></p>
+<p><strong>This has a name now</strong></p>
+<p>The US Consumer Financial Protection Bureau looked at bank chatbots in a June 2023 report. It estimated that about 37% of the US population had interacted with a bank's chatbot in 2022, and that all of the top ten US commercial banks use them. It described customers stuck in "continuous loops of repetitive, unhelpful jargon or legalese without an offramp to a human customer service representative", and it called those loops "doom loops".</p>
+<p>People notice. In a Gartner survey of 5,728 customers, published in July 2024, 64% said they'd prefer companies didn't use AI for customer service. Their top worry wasn't wrong answers. It was that AI would make it harder to reach a person. 53% said they'd consider switching to a competitor if they found out a company was going to use AI for service.</p>
+<p>That's not people hating technology. That's people who've been in the maze.</p>
+<p>And when the bot gets it wrong, the company still owns it. In 2024, in Moffatt v. Air Canada, a tribunal in British Columbia looked at a case where the airline's website chatbot told a grieving passenger he could apply for a bereavement fare after traveling, which wasn't the airline's policy. Air Canada argued, in effect, that it wasn't responsible for what its chatbot said. The tribunal rejected that and ordered the airline to pay him about CA$812. A small amount. A very large principle: <strong>your bot speaks for you, and so does its silence.</strong></p>
+<p><strong>Why bots loop</strong></p>
+<p>Most of the bots that trap people weren't built to be cruel. They were built to "contain" contacts, because every chat that reaches a person costs money.</p>
+<p>→ They're scripted around the ten most common questions, so anything else falls through to the menu.<br>
+→ They don't notice repetition, so the same failed answer comes back word for word.<br>
+→ The "talk to a person" option is hidden, rationed or switched off at night.<br>
+→ And they're measured on what they kept away from people, not on what they actually solved.</p>
+<p>Put those together and you get a design that works perfectly on a dashboard and terribly in a hotel lobby at midnight.</p>
+<p><strong>The fix: answer properly, then design the exit</strong></p>
+<p>The AI-era fix isn't "no bots". Done well, an AI agent can answer far more than a script can, at 3 AM, in your own language. The fix is two things together.</p>
+<p>First, ground the agent in the real policy. It answers from your current terms, procedures and the customer's own account, says which policy it's using, and says "I don't know" when the answer isn't there, instead of making one up. That alone might have spared Air Canada its day in front of the tribunal.</p>
+<p>Second, design the exit on purpose. The agent watches for signals, and any single one is enough to hand over:</p>
+<p>→ The same question twice, or the same question rephrased.<br>
+→ Words that mean "stop": useless, ridiculous, this isn't working.<br>
+→ A high-stakes moment: fraud, a death in the family, someone stranded abroad, a health issue.<br>
+→ They ask: agent, human, person, operator, or pressing 0.<br>
+→ Going quiet: long pauses, or about to close the window.</p>
+<figure><img src="B-day31-2-in-article-handoff-design.jpg" alt="Caption: Five signals, one exit. Any one of them is enough. And the person who picks up sees everything: who the customer is, what&#x27;s wrong, what&#x27;s been tried, which policy applies, and how they&#x27;re feeling." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: Five signals, one exit. Any one of them is enough. And the person who picks up sees everything: who the customer is, what&#x27;s wrong, what&#x27;s been tried, which policy applies, and how they&#x27;re feeling.</figcaption></figure>
+
+<p>The handover is where most companies fall down even when they have one. A "warm" handover means the person arrives already knowing the story. The customer never repeats themselves, never re-verifies, never hears "can you tell me what the problem is?" after telling a bot three times.</p>
+<p>In our Lisbon lobby, the new version goes like this. She types "my card is blocked, I'm at a hotel check-in". The agent recognizes a travel block, sees it's late at night and she's abroad, says plainly that it can't lift the block from chat, and brings in Maya from the card team. Maya joins in under a minute with the whole conversation on her screen. "Hi, I can see the block from 11:41 PM. I'm lifting it now. Try the card again." Done.</p>
+<figure><img src="B-day31-4-in-article-loop-to-handover.gif" alt="Caption: The same customer, twice. First the loop: &quot;Anything else?&quot; seven times and a frustration meter that hits the top. Then the new design: one clear signal, a warm handover, zero repeats. Illustrative. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow." width="1000" height="633" loading="lazy" decoding="async"><figcaption>Caption: The same customer, twice. First the loop: &quot;Anything else?&quot; seven times and a frustration meter that hits the top. Then the new design: one clear signal, a warm handover, zero repeats. Illustrative. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow.</figcaption></figure>
+
+<p><strong>The exit checklist</strong></p>
+<p>Here's the short test I'd run on any bot, yours or a supplier's, before it goes anywhere near a customer:</p>
+<figure><img src="B-day31-3-in-article-exit-checklist.jpg" alt="Caption: Five checks. Score your own bot honestly. Under four, you&#x27;ve built a maze. Clip it and send it to whoever owns your chatbot." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: Five checks. Score your own bot honestly. Under four, you&#x27;ve built a maze. Clip it and send it to whoever owns your chatbot.</figcaption></figure>
+
+<ol>
+<li>Time to a person: under two minutes, or an honest callback time.</li>
+<li>Context carried: the person sees the whole chat and what's been tried.</li>
+<li>Verify once: if the bot checked who they are, the person doesn't ask again.</li>
+<li>"Human" always works: typed, said or tapped, on every screen.</li>
+<li>A promise you'll keep: "Maya will reply in 4 minutes", and then she does.</li>
+</ol>
+<p>And publish the exit. Put "how to reach a person" on your help page, in plain words, with the hours. If it's hard to find, customers will assume it doesn't exist. Usually they're right.</p>
+<p><strong>What could go wrong</strong></p>
+<p>People cost money. A small business can't staff a team at midnight. Fine, then the honest exit is a promise: "Nobody's here until 8 AM. We'll call you at 8:05, and here's what to do until then." An honest wait is an exit. A hidden one isn't.</p>
+<p>Everyone types "human". Some customers will ask for a person on the first message, every time. Let them. Each of those chats tells you exactly what the agent can't do yet, and that's the best training data you'll get.</p>
+<p>Frustration is hard to read. Sarcasm, short replies, different languages and different cultures all fool sentiment models. That's why the signals are simple and any one of them is enough. Don't wait for the model to be sure someone's angry.</p>
+<p>Grounded can still be wrong. If the policy page is out of date, the agent will quote the out-of-date policy perfectly. Someone has to own the content, not just the bot.</p>
+<p>A handover into a 40-minute queue is still a loop. It just has hold music.</p>
+<p><strong>A new job hiding in here</strong></p>
+<p>Someone has to read the conversations that failed. Not the dashboards, the actual transcripts: where people looped, where they gave up, where the agent should have handed over and didn't. Some companies call this person a conversation designer. Others are starting to call it an AI Agent Manager: the person who owns the agent's rules, its handover signals and its weekly list of failures. The titles are still settling. The job is the same: be the customer who's stuck at 11:41 PM, once a week, on purpose.</p>
+<p><strong>The opportunity</strong></p>
+<p>Who pays: banks, airlines, telcos, utilities, insurers, health providers, and every company that put a chatbot on its help page in the last five years.</p>
+<p>What it creates:<br>
+→ Loop audits: a review of real transcripts that finds where customers got trapped and what it cost in complaints and churn<br>
+→ Handover layers that sit on top of whatever bot you already have and carry the full context to a named person<br>
+→ Grounding work: turning messy policy documents into something an agent can answer from, with owners and review dates<br>
+→ Exit design as a service: the signals, the promises and the published "reach a person" path<br>
+→ Training for the people on the other side of the handover, who now meet customers mid-story instead of at the start</p>
+<p>Tools that already support the pieces: Intercom Fin and Zendesk for AI agents with escalation to people, Microsoft Copilot Studio (it can pass the full conversation history to a live agent), Google's Customer Engagement Suite and Dialogflow CX (with a built-in human-escalation event), Amazon Connect with Contact Lens for real-time sentiment, Salesforce Agentforce, or LangGraph with any model if you're building your own with human-in-the-loop steps. The tool matters less than the decision to build the exit first.</p>
+<p>Here's a pick-a-side question: <strong>should every customer-service bot be required to hand over when someone types "human"? Yes or no?</strong></p>
+<p>Tag the person who owns your company's chatbot, and ask them when they last used it at midnight.</p>
+<hr>
+<p><strong>When did a bot last let you leave, and what did it take?</strong></p>
+</div>
+<div class="tags"><span>#CustomerExperience</span><span>#CX</span><span>#AgenticAI</span><span>#Chatbots</span><span>#CustomerService</span><span>#ConversationDesign</span><span>#AI</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../b-day30-tax-letter/"><span>&#8592; Previous</span>The AI Agent Drafted the Reply to the Tax Office. Who Signs It?</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>
