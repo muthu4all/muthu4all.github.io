@@ -12,6 +12,7 @@ Named, specified architectures for the agent era, by **Muthukumar Subramanian** 
 | [Proven Autonomy](https://muthu4all.github.io/proven-autonomy/): an AI agent's freedom proven per task, scoped and revocable | Live · v0.1 | [muthu4all/proven-autonomy](https://github.com/muthu4all/proven-autonomy) |
 | [Proof Before Price](https://muthu4all.github.io/proof-before-price/): buy AI on a working preview scored on hidden tests, price read last | Live · v0.1 | [muthu4all/proof-before-price](https://github.com/muthu4all/proof-before-price) |
 | [Agent Motifs](https://muthu4all.github.io/agent-motifs/): small circuits that keep AI agents honest (14 motifs) | Live | [muthu4all/agent-motifs](https://github.com/muthu4all/agent-motifs) |
+| [Load-Bearing](https://muthu4all.github.io/load-bearing/): survey existing apps before AI agents lean on them, with a free scanner and a Handover Pack | Live · v0.1 | [muthu4all/load-bearing](https://github.com/muthu4all/load-bearing) |
 | More architectures for accountable decisions, agent safety and agent-to-agent commerce | In development | |
 
 Text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code: MIT. Each architecture has its own repository and license files.
