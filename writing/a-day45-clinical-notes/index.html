@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Doctor Looked at the Patient, Not the Screen. The AI Agent Wrote the Notes.</title>
+<meta name="description" content="9:40 PM, a kitchen table in Manchester. A GP, call her Dr Okafor, has the laptop open next to a cold cup of tea. Twenty-two patients today. Eleven notes still to write. Her daughter asks if she&#x27;s…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/a-day45-clinical-notes/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="The Doctor Looked at the Patient, Not the Screen. The AI Agent Wrote the Notes.">
+<meta property="og:description" content="9:40 PM, a kitchen table in Manchester. A GP, call her Dr Okafor, has the laptop open next to a cold cup of tea. Twenty-two patients today. Eleven notes still to write. Her daughter asks if she&#x27;s…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/a-day45-clinical-notes/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/a-day45-clinical-notes/A-day45-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../architecture-of-the-day/">Architecture of the Day</a><span>/</span><a href="../architecture-of-the-day/#phase-5-industries-and-the-ai-native-enterprise">Phase 5 · Industries and the AI-native enterprise</a></nav>
+  <div class="eyebrow">Architecture of the Day · Day 45/50 · 10 Dec 2026</div>
+  <h1>The Doctor Looked at the Patient, Not the Screen. The AI Agent Wrote the Notes.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="A-day45-1-cover-poster.jpg" alt="Cover: The Doctor Looked at the Patient, Not the Screen. The AI Agent Wrote the Notes." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>9:40 PM, a kitchen table in Manchester. A GP, call her Dr Okafor, has the laptop open next to a cold cup of tea. Twenty-two patients today. Eleven notes still to write. Her daughter asks if she's coming to watch the film. "Ten minutes," she says. It's never ten minutes.</p>
+<p>Doctors have a name for this. Pajama time.</p>
+<p>Six months later, same GP, same list. She's done by 6:15. In each consult she faces the patient, not the screen. A small app on her phone listens, with the patient's permission. When the patient leaves, a drafted note is waiting. She reads it, fixes it and signs.</p>
+<p>One afternoon the draft says "pain in the left knee". The patient said right. She catches it because she reads every line before she signs.</p>
+<p>That one word is the whole article. (Dr Okafor, her patients and every number in her story are <em>illustrative</em>.)</p>
+<p>Here's my claim for today: <strong>the AI scribe's real job isn't writing notes. It's giving the doctor's eyes back to the patient, without making her signature mean less.</strong></p>
+<p><strong>The architecture today</strong></p>
+<p>Every clinic runs on the electronic health record, the EHR: Epic, Oracle Health and many regional systems around the world.</p>
+<p>→ The doctor talks with the patient, then types or dictates the note into the EHR.<br>
+→ Orders, referrals and billing codes are clicked in separately, often by other people.<br>
+→ Everything downstream depends on that note: the next doctor, the pharmacy, the insurer, the audit.</p>
+<p>The typing is the problem. A 2017 study in the Annals of Family Medicine used EHR logs from 142 family doctors in one US health system. They spent 5.9 hours of an 11.4-hour workday in the EHR, and 1.4 hours of that after clinic. That's older data from one system. Ask any doctor you know whether it's got better.</p>
+<p><strong>Where AI plugs in now: the ambient scribe</strong></p>
+<p>The low-risk first step is a scribe that listens and drafts, and a doctor who reviews and signs.</p>
+<p>→ With the patient's consent, it records the conversation on a phone or a room mic.<br>
+→ Speech recognition plus a language model turn it into a structured draft: history, examination, assessment, plan.<br>
+→ The draft lands in the EHR as unsigned. Nothing is final until the clinician signs it.</p>
+<figure><img src="A-day45-2-in-article-scribe-architecture.jpg" alt="Caption: Gray is what the clinic already has: the visit, the EHR, its FHIR APIs. Amber is the new part: the scribe agent and its draft. The dark box is the step that never goes away." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: Gray is what the clinic already has: the visit, the EHR, its FHIR APIs. Amber is the new part: the scribe agent and its draft. The dark box is the step that never goes away.</figcaption></figure>
+
+<p>This isn't a pilot idea any more. The Permanente Medical Group in California reports that 7,260 of its physicians used ambient scribes across about 2.6 million patient encounters between October 2023 and December 2024. A follow-up analysis estimated about 15,800 hours of documentation saved in a year.</p>
+<p>The careful studies are more modest, and I like them better for it. In a randomized trial at UCLA, published in NEJM AI in 2025, 238 physicians were split between two commercial scribes and usual care. One product cut time in notes by about 9.5% against the control group. The other showed no significant change. The doctors also reported that drafts occasionally contained clinically significant errors, mostly things left out.</p>
+<p>Where the studies agree most is on how doctors feel. In one study across six US health systems, published in JAMA Network Open in 2025, the share of clinicians reporting burnout fell from about 52% to 39% after 30 days with a scribe. It had no control group, so read it as a strong signal, not proof. <strong>The win isn't mainly minutes. It's attention.</strong></p>
+<p>Regulators see it the same way. NHS England published guidance on ambient scribing products in April 2025, and updated it in 2026. One thread runs through it: the clinician stays responsible for reviewing what the machine wrote.</p>
+<p><strong>What the doctor still checks</strong></p>
+<figure><img src="A-day45-3-in-article-marked-up-note.jpg" alt="Caption: Five things a fluent draft can get wrong: the side, a missing &quot;no&quot;, the allergy the chart already knows, the dose, the follow-up date. Illustrative note. Screenshot it for your clinic&#x27;s review checklist." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: Five things a fluent draft can get wrong: the side, a missing &quot;no&quot;, the allergy the chart already knows, the dose, the follow-up date. Illustrative note. Screenshot it for your clinic&#x27;s review checklist.</figcaption></figure>
+
+<p>A UC Davis pilot, published in 2026, reviewed 356 scribe-drafted notes. About 95% had no significant errors. But 18% had something left out and 11.5% had something added that wasn't said. Most of those were minor. A few could have hurt someone if nobody had read them.</p>
+<p>So the review isn't a formality. It's the safety system.</p>
+<p><strong>Watch a day</strong></p>
+<figure><img src="A-day45-4-in-article-day-clock.gif" alt="Caption: Same 22 patients, two days. Day 1: notes pile up and finish at 9:40 PM. Day 2: each consult ends with a draft she reviews in a minute or two, and she&#x27;s done by 6:15. Illustrative. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow." width="1000" height="667" loading="lazy" decoding="async"><figcaption>Caption: Same 22 patients, two days. Day 1: notes pile up and finish at 9:40 PM. Day 2: each consult ends with a draft she reviews in a minute or two, and she&#x27;s done by 6:15. Illustrative. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow.</figcaption></figure>
+
+<p><strong>Where it's heading with agents</strong></p>
+<p>In two or three years, I don't think the note will be the main output. It'll be the first of several.</p>
+<p>→ The agent proposes the orders it heard: the blood test, the X-ray, the prescription. The doctor approves each one.<br>
+→ It suggests billing codes from what was actually documented, and shows the line it used.<br>
+→ It drafts the referral letter and a plain-language summary for the patient, in the patient's own language.<br>
+→ It checks its draft against the record before the doctor sees it: "You wrote 'no known allergies'. The chart says penicillin."<br>
+→ It reads and writes through HL7 FHIR, the standard API for health records, instead of scraping screens.</p>
+<p>Some of this is already shipping. Microsoft's Dragon Copilot, announced in March 2025, combines dictation and ambient notes with referral letters and after-visit summaries. In 2026 Oracle Health added order drafting and code suggestions to its Clinical AI Agent, with the clinician confirming each one.</p>
+<p>The rule that must never change: <strong>the agent proposes, the clinician approves.</strong> The moment a code or an order files itself, we've built something else.</p>
+<p><strong>Pros</strong><br>
+→ Eyes on the patient, not the keyboard<br>
+→ Notes finished the same day, while memory is fresh<br>
+→ Less burnout, the clearest result in the studies so far</p>
+<p><strong>Cons</strong><br>
+→ Errors that read well: a wrong side, a dropped "no"<br>
+→ A microphone in the room changes the conversation for some patients<br>
+→ More detailed notes can push billing codes up, and insurers notice</p>
+<p><strong>The hard parts</strong></p>
+<p>Fluent mistakes. After 200 good drafts, you skim the 201st. That's automation bias, and it's human. Clinics need spot audits, and the agent should point to the exact line in the transcript behind each sentence, so checking is fast.</p>
+<p>Consent. Not every patient wants a microphone in the room. Think of a mental-health consult, or a teenager, or someone describing abuse at home. There has to be a one-tap "off", and saying no must never cost the patient anything.</p>
+<p>Accents and languages. A 2020 study in PNAS tested five commercial speech-recognition systems and found error rates of 0.35 for Black speakers against 0.19 for white speakers. Medical scribes have improved a lot since. But a clinic in Toronto, London or Singapore sees patients from dozens of countries. Test on your own patients, not the vendor's demo.</p>
+<p>Coding. A 2025 Johns Hopkins policy brief says early evidence suggests scribes can raise billing intensity, and insurers have started pushing back. Hospital groups such as the American Hospital Association dispute that AI is the cause. Either way, the agent should suggest codes only from what's documented, and someone should audit them.</p>
+<p>Data. Where does the audio go? How long is it kept? Is it used to train anything? If the vendor can't answer in one sentence, wait.</p>
+<p>And honestly, I don't know yet whether the time saved will stay with doctors, or quietly become two more patients a day. That's a management choice, not a technology one.</p>
+<p>This is also where a newer kind of role earns its keep. A forward deployed engineer (FDE), an engineer who works on-site inside the customer's team, can sit in clinic for two weeks. They watch where the drafts go wrong, tune the templates for each specialty, and wire the FHIR integration. Next to them you need a clinical AI safety lead: a clinician who reads the error reports and decides what's safe to switch on. The titles are still settling. The job is clear.</p>
+<p><strong>The opportunity</strong></p>
+<p>Who pays: health systems and clinics fighting burnout and staff shortages, EHR vendors whose customers now expect a scribe built in, and insurers who want clean, honest documentation.</p>
+<p>What it creates:<br>
+→ Ambient documentation for the specialties and languages the big products serve least: pediatrics, mental health, emergency care, nursing<br>
+→ FHIR integration services for the thousands of clinics that aren't on a large EHR<br>
+→ Safety review as a service: sampling notes and measuring error rates by specialty, accent and language<br>
+→ Coding compliance tools that check every suggested code against what was actually said<br>
+→ Patient-side summaries: the visit explained in plain words, in the patient's language</p>
+<p>The value isn't in typing faster. It's in a note everyone can trust.</p>
+<p><strong>Tools to try</strong><br>
+Microsoft Dragon Copilot · Abridge, which works inside Epic · Nabla · Oracle Health Clinical AI Agent · AWS HealthScribe if you're building your own (each sentence links back to the transcript) · your EHR's FHIR APIs, or the open-source HAPI FHIR server to prototype against. Any capable model, from Claude, GPT and Gemini to open models, can draft. The sign-off step is the part you can't skip.</p>
+<hr>
+<p><strong>Your turn</strong><br>
+<strong>Would you let an AI scribe listen to your next doctor's appointment? Yes or no.</strong></p>
+<p>Tag the doctor in your life who still finishes notes after dinner.</p>
+<p><em>Day 45 of 50 · follow along. Tomorrow: Day 46 · The Corner Shop Will Never Build an App. Its AI Agent Doesn't Need One.</em></p>
+</div>
+<div class="tags"><span>#ArchitectureOfTheDay</span><span>#AgenticAI</span><span>#AIArchitecture</span><span>#HealthTech</span><span>#DigitalHealth</span><span>#AmbientAI</span><span>#FHIR</span><span>#ClinicianBurnout</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../a-day44-claims/"><span>&#8592; Previous</span>Why Was the Claim Denied? If Your AI Agent Can&#x27;t Explain It, Don&#x27;t Ship It.</a><a class="next" href="../a-day46-open-commerce/"><span>Next &#8594;</span>The Corner Shop Will Never Build an App. Its AI Agent Doesn&#x27;t Need One.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>

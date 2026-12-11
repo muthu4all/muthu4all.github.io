@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Regulator Changed One Rule on Friday. By Monday, 14 Systems Were Wrong.</title>
+<meta name="description" content="Friday, 5:40 PM, at a mid-sized bank in Dublin. The regulator publishes an update. Most of it is tidying up. One line isn&#x27;t: customers must now get 60 days&#x27; notice before a fee change, not 30. Sofia,…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/b-day32-rule-change/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="The Regulator Changed One Rule on Friday. By Monday, 14 Systems Were Wrong.">
+<meta property="og:description" content="Friday, 5:40 PM, at a mid-sized bank in Dublin. The regulator publishes an update. Most of it is tidying up. One line isn&#x27;t: customers must now get 60 days&#x27; notice before a fee change, not 30. Sofia,…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/b-day32-rule-change/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/b-day32-rule-change/B-day32-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../problem-and-solution/">Problem and Solution</a><span>/</span><a href="../problem-and-solution/#money-finance-and-compliance">Money, finance and compliance</a></nav>
+  <div class="eyebrow">Problem and Solution · 11 Dec 2026</div>
+  <h1>The Regulator Changed One Rule on Friday. By Monday, 14 Systems Were Wrong.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="B-day32-1-cover-poster.jpg" alt="Cover: The Regulator Changed One Rule on Friday. By Monday, 14 Systems Were Wrong." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>Friday, 5:40 PM, at a mid-sized bank in Dublin. The regulator publishes an update. Most of it is tidying up. One line isn't: customers must now get 60 days' notice before a fee change, not 30.</p>
+<p>Sofia, a compliance analyst, reads it at 6:15 on the train home. She understands it in about a minute. What she doesn't know is where it lives. (The bank, Sofia, the rule and every number here are <em>illustrative</em>. The weekend is real for anyone who has worked in compliance.)</p>
+<p>By Monday morning she has a list. The fee engine schedules changes 30 days out. The letter templates say "30 days". So do the mobile app, the website FAQ, the call-centre scripts, the email platform, the terms and conditions PDF, the broker portal and the staff training module. The pricing policy has a sign-off step timed for 30 days. The CRM workflow, the management report and the complaints process all quietly assume it.</p>
+<p>Fourteen places.</p>
+<p>And number five is the one that stings. The bank's own AI chatbot spent Saturday telling customers, politely and confidently, that they'd get "30 days' notice". It wasn't wrong when it was built. It became wrong on Friday at 5:40.</p>
+<p>Here's my claim: <strong>compliance rarely fails at reading the rule. It fails at knowing where the rule lives.</strong></p>
+<p><strong>The problem: the rules keep moving, and the map lives in people's heads</strong></p>
+<p>Start with volume. Thomson Reuters Regulatory Intelligence captured 56,624 regulatory alerts from more than 1,000 regulatory bodies in 2019, an average of 217 a day. That's an old number. I'd be surprised if it has gone down.</p>
+<p>Then look at what real changes look like, side by side:</p>
+<p>→ <strong>EU.</strong> DORA, the Digital Operational Resilience Act, applied from 17 January 2025. From day one, in-scope financial firms needed a register of every contract with an ICT third-party provider.<br>
+→ <strong>EU, again.</strong> The AI Act's high-risk obligations were due on 2 August 2026, until the Digital Omnibus on AI came into force on 27 July 2026 and moved stand-alone high-risk systems to 2 December 2027. Even the deadlines change.<br>
+→ <strong>UK.</strong> The FCA's Consumer Duty applied to open products from 31 July 2023, and to closed products from 31 July 2024.<br>
+→ <strong>US.</strong> The SEC's amended Regulation S-P, with its incident-response and customer-notification rules, applied to larger firms from 3 December 2025 and to smaller ones from June 2026.<br>
+→ <strong>Singapore.</strong> MAS consulted on guidelines for AI risk management in financial institutions in November 2025.<br>
+→ <strong>India.</strong> In November 2025 the RBI consolidated more than 9,000 circulars into 244 Master Directions. Simpler in the long run. In the short run, every internal policy that cited an old circular number now points at something withdrawn.</p>
+<p>Each one of those lands on real systems, scripts, templates and training. And the map from "rule" to "system" usually lives in a spreadsheet last updated two audits ago, plus the heads of three people, one of whom just left.</p>
+<p>Nobody is careless here. The work is just shaped wrong. A person reads a 60-page PDF, emails twelve teams asking "does this affect you?", and waits. Some reply. Some don't. The ones who don't are usually the ones it affects.</p>
+<p><strong>The solution: an agent that follows the rule into the building</strong></p>
+<p>→ <strong>1. Watch.</strong> The agent reads regulator publications, consultations and speeches every day, from the regulators you name, in whatever format they publish.<br>
+→ <strong>2. Find what changed.</strong> Not a summary. A diff: old clause, new clause, effective date, who it applies to.<br>
+→ <strong>3. Map it.</strong> It follows each changed clause through your own documents: which policies cite it, which controls test it, which systems implement it, and who owns each one.<br>
+→ <strong>4. Draft the impact note.</strong> Every line links to the clause and to the internal document it came from. Where it can't find a link, it says so instead of guessing.<br>
+→ <strong>5. Assign and chase.</strong> Each affected system gets an owner and a due date. The agent chases, collects the evidence and updates the board.<br>
+→ <strong>6. A person decides.</strong> Compliance confirms the interpretation, signs the impact note and decides what is "not applicable". The agent never closes a rule on its own.</p>
+<figure><img src="B-day32-2-in-article-change-impact-map.jpg" alt="Caption: One changed clause, followed all the way through: three sub-clauses, three policies, three controls, fourteen systems, seven owners. The agent drafts the map from your own documents. Compliance confirms it." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: One changed clause, followed all the way through: three sub-clauses, three policies, three controls, fourteen systems, seven owners. The agent drafts the map from your own documents. Compliance confirms it.</figcaption></figure>
+
+<p>Here's the thing I've learned to say early in these projects: the agent isn't the clever part. The map is. <strong>An agent with a good map is a superpower. An agent without one is a fast way to be confidently wrong.</strong></p>
+<p>Someone has to own that map: keep the system inventory current, fix the links the agent got wrong, decide which documents it may read. That's a role I expect to see in compliance teams soon, something like a Context Engineer, the person who curates what an AI agent sees so its answers rest on the right documents. The title is still settling. In a big bank it's a job. In a small firm it's someone's Monday morning.</p>
+<figure><img src="B-day32-3-in-article-rule-radar.jpg" alt="Caption: The rule radar, reviewed every Monday. Every change starts on the outside ring and moves in: mapped, owner assigned, fixed, evidenced. Anything stuck for two weeks goes to the risk committee with a name on it. Screenshot it for your next compliance meeting." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: The rule radar, reviewed every Monday. Every change starts on the outside ring and moves in: mapped, owner assigned, fixed, evidenced. Anything stuck for two weeks goes to the risk committee with a name on it. Screenshot it for your next compliance meeting.</figcaption></figure>
+
+<p><strong>Watch it work</strong></p>
+<figure><img src="B-day32-4-in-article-mapped-by-monday.gif" alt="Caption: Friday 5:40 PM, the rule changes. Over the weekend the agent follows it into all fourteen systems, and each one gets an owner and a due date. The impact note is waiting for compliance to review on Monday morning. Illustrative. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow." width="1000" height="667" loading="lazy" decoding="async"><figcaption>Caption: Friday 5:40 PM, the rule changes. Over the weekend the agent follows it into all fourteen systems, and each one gets an owner and a due date. The impact note is waiting for compliance to review on Monday morning. Illustrative. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow.</figcaption></figure>
+
+<p><strong>What could go wrong</strong></p>
+<p>The confident "not applicable". The most dangerous output isn't a wrong answer. It's a missing one. If the agent misses system fifteen, nobody goes looking for it. Sample the agent's "not applicable" calls every week, and ask each system owner to confirm their own list.</p>
+<p>Interpretation is judgment. Does a change to a currency-conversion margin count as a "fee change"? The agent can raise the question. A person answers it, and the answer goes back into the map so it isn't asked again.</p>
+<p>Invented citations. A language model can quote a clause that doesn't exist, in a perfectly calm tone. Only accept citations that resolve to the regulator's actual published text.</p>
+<p>The map goes stale. Systems change too. A new app release that hard-codes "30 days" breaks the map silently. Tie the map to your change-management process, not to an annual review.</p>
+<p>Confidential documents. Policies, control tests and draft impact notes are sensitive. Know where the agent processes and stores them.</p>
+<p>Alert fatigue. 217 alerts a day can become 217 tasks a day. Filter by jurisdiction and business line before anything reaches a person.</p>
+<p>And honestly: I don't think any tool does the mapping well out of the box. Horizon scanning, knowing that something changed, is fairly mature. Connecting a clause to your fee engine is your own data work, and it's most of the job.</p>
+<p><strong>The opportunity</strong></p>
+<p>Who pays: banks, insurers, payment firms, fintechs and asset managers first. Then every other regulated business: healthcare, energy, telecoms, anyone with a regulator who publishes on Fridays.</p>
+<p>What it creates:<br>
+→ Change-impact mapping as a service: build and maintain the clause → policy → control → system → owner map<br>
+→ Regulatory change agents that plug into the governance, risk and compliance (GRC) tools firms already run<br>
+→ "Monday impact note" services for smaller firms that don't have a regulatory change team<br>
+→ Evidence packs for auditors and supervisors, generated from the closure trail<br>
+→ Training and hiring for the people who keep the map honest: Context Engineers in compliance</p>
+<p>The value isn't in reading regulation faster. It's in never again finding out on Monday what changed on Friday.</p>
+<p><strong>Tools to try</strong><br>
+CUBE, Corlytics, Wolters Kluwer Compliance Intelligence or Thomson Reuters Regulatory Intelligence for horizon scanning · ServiceNow, Archer or MetricStream for the GRC record of policies, controls and owners · a graph database such as Neo4j for the map · Claude, Gemini, GPT models or an open model for reading and drafting · LangGraph, or any workflow tool with a hard approval step, so the sign-off is a person, every time.</p>
+<hr>
+<p>The regulator will change another rule next Friday. The question isn't whether you'll read it. It's whether you'll know where it lives by Monday.</p>
+<p>Tag the compliance person who has spent a weekend building this spreadsheet by hand.</p>
+<p><strong>Your turn</strong><br>
+<strong>Could your company list every system a rule change touches by Monday? Yes or no.</strong></p>
+</div>
+<div class="tags"><span>#AgenticAI</span><span>#RegTech</span><span>#Compliance</span><span>#RiskManagement</span><span>#FinancialServices</span><span>#AIGovernance</span><span>#Banking</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../b-day31-bot-loop/"><span>&#8592; Previous</span>The Bot Asked &quot;Anything Else?&quot; Seven Times. The Customer Left After Three.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>
