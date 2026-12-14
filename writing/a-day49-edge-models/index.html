@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>No Signal. No Cloud. The AI Agent Still Has to Work.</title>
+<meta name="description" content="3:10 AM, ship&#x27;s time, somewhere in the middle of the Pacific. A container ship is eleven days out of Busan, bound for Long Beach. The satellite link went down forty minutes ago. A storm cell, then an…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/a-day49-edge-models/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="No Signal. No Cloud. The AI Agent Still Has to Work.">
+<meta property="og:description" content="3:10 AM, ship&#x27;s time, somewhere in the middle of the Pacific. A container ship is eleven days out of Busan, bound for Long Beach. The satellite link went down forty minutes ago. A storm cell, then an…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/a-day49-edge-models/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/a-day49-edge-models/A-day49-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../architecture-of-the-day/">Architecture of the Day</a><span>/</span><a href="../architecture-of-the-day/#phase-5-industries-and-the-ai-native-enterprise">Phase 5 · Industries and the AI-native enterprise</a></nav>
+  <div class="eyebrow">Architecture of the Day · Day 49/50 · 14 Dec 2026</div>
+  <h1>No Signal. No Cloud. The AI Agent Still Has to Work.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="A-day49-1-cover-poster.jpg" alt="Cover: No Signal. No Cloud. The AI Agent Still Has to Work." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>3:10 AM, ship's time, somewhere in the middle of the Pacific. A container ship is eleven days out of Busan, bound for Long Beach.</p>
+<p>The satellite link went down forty minutes ago. A storm cell, then an antenna fault. In the engine room, the second engineer, Rafael, is looking at an alarm on the fuel oil purifier and a manual that runs to 400 pages.</p>
+<p>For months the crew have used an AI assistant on a tablet to find the right page and walk through procedures. Tonight it says: "Unable to connect. Check your network."</p>
+<p>The link will stay down for nine hours. The purifier won't wait. (The ship, the crew and every number here are <em>illustrative</em>.)</p>
+<p>Here's my claim for today: <strong>for most work at the edge, a small model you can reach beats a big model you can't.</strong> If your AI only works when the cloud does, it isn't part of your operations. It's a website.</p>
+<p><strong>The architecture today</strong></p>
+<p>Remote sites have always had to run on their own. Ships, mines, offshore platforms, rural clinics, bank branches in towns where the line drops every time it rains.</p>
+<p>→ The critical systems run locally: the planned maintenance system, alarms and monitoring, SCADA on a mine site, a patient record that syncs when it can.<br>
+→ The link is a bonus, not the floor: satellite, microwave or a patchy mobile signal, used for email, reports and updates.<br>
+→ Everyone on site knows the rule: anything that matters for safety works offline.</p>
+<p>Then AI arrived, and most of it quietly broke that rule. The assistant on Rafael's tablet is a thin app calling a model in a data center thousands of kilometres away. When the link goes, the AI goes with it, usually at exactly the moment conditions are worst.</p>
+<p><strong>Where AI plugs in now: a small model on site</strong></p>
+<p>The low-risk first step is to move everyday AI work onto the site itself.</p>
+<p>→ A small open model on a rugged laptop or the site's server, reading the manuals, procedures and drawings already on board.<br>
+→ Read-only access to the maintenance history and the alarm log, so answers fit this machine, not machines in general.<br>
+→ Narrow, grounded jobs: find the procedure, walk the checklist, summarize the shift, translate an instruction for a crew from four countries.</p>
+<p>This is far more practical than it was two years ago. Meta's Llama 3.2 came with 1B and 3B text models built for phones and edge devices. Microsoft's Phi-4-mini has 3.8 billion parameters. Google says the smaller Gemma 3n models can run in as little as 2 to 3 GB of accelerator memory. Alibaba's Qwen3 family starts at 0.6 billion parameters. Mistral says its 24B Mistral Small 3.1, once quantized, fits on a single RTX 4090 or a Mac with 32 GB of RAM. Open-source runtimes like Ollama and llama.cpp make running them on ordinary hardware an afternoon's work.</p>
+<p>Two honest warnings. First, "open" doesn't mean one license. Qwen3 and Mistral Small 3.1 are Apache 2.0. Phi-4-mini is MIT. Llama and Gemma come with their own terms, and Llama's needs a separate license from Meta for companies above 700 million monthly users. Read the license before you put it on 40 ships.</p>
+<p>Second, "runs on a laptop" depends on the size. A quantized 3–4B model runs on a decent laptop. A 24B model needs a serious GPU or plenty of memory. A 70B model is a server, not a laptop.</p>
+<figure><img src="A-day49-2-in-article-offline-agent.jpg" alt="Caption: The brain stays on board. Gray is what the site already runs. Amber is new: a small open model, a site agent with read-only tools, and a local log that syncs to shore when the link comes back." width="1600" height="980" loading="lazy" decoding="async"><figcaption>Caption: The brain stays on board. Gray is what the site already runs. Amber is new: a small open model, a site agent with read-only tools, and a local log that syncs to shore when the link comes back.</figcaption></figure>
+
+<p><strong>Where it's heading with agents</strong></p>
+<p>→ Each site runs its own agent: a small model, local tools, a local record of every step and decision.<br>
+→ It keeps working when the link drops. Nothing that matters for safety waits on the cloud.<br>
+→ When the link returns, it syncs: logs, decisions and incident notes go up; updated models, manuals and procedures come down.<br>
+→ A router decides per task. The local model handles the everyday; a big cloud model handles the hard, slow questions, like comparing this purifier's history across 40 sister ships. If the link is down, those questions wait in a queue.<br>
+→ The fleet becomes a set of agents that can work alone and report together.</p>
+<p>How do you decide what runs where? I use a short ladder. Climb from the bottom and stop at the first yes.</p>
+<figure><img src="A-day49-3-in-article-local-or-cloud.jpg" alt="Caption: Local or cloud? Five rungs: privacy, connectivity, latency, volume, difficulty. At a remote site, most everyday work stops on one of the first three. Save it for your next architecture review." width="1600" height="1040" loading="lazy" decoding="async"><figcaption>Caption: Local or cloud? Five rungs: privacy, connectivity, latency, volume, difficulty. At a remote site, most everyday work stops on one of the first three. Save it for your next architecture review.</figcaption></figure>
+
+<p>Here's Rafael's night with an agent on board:</p>
+<figure><img src="A-day49-4-in-article-offline-night.gif" alt="Caption: The link drops. The on-board agent keeps walking the purifier checklist, quoting the manual page for each step and logging every one. Nine hours later the link returns and the logs sync to shore. Illustrative. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow." width="1000" height="633" loading="lazy" decoding="async"><figcaption>Caption: The link drops. The on-board agent keeps walking the purifier checklist, quoting the manual page for each step and logging every one. Nine hours later the link returns and the logs sync to shore. Illustrative. If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow.</figcaption></figure>
+
+<p><strong>Pros</strong><br>
+→ The AI works when it's needed most: in a storm, underground, at a clinic with no signal<br>
+→ Sensitive data, from crew records to patient notes, never has to leave the site<br>
+→ Predictable cost: no per-call bill for thousands of small everyday questions</p>
+<p><strong>Cons</strong><br>
+→ Small models know less and reason less well than the big ones<br>
+→ You now run hardware, models and updates across dozens or hundreds of sites<br>
+→ For a while there are two versions of the truth, the site's and the cloud's, until they sync</p>
+<p><strong>The hard parts</strong></p>
+<p>Small models guess. Ask a 3B model to diagnose a purifier fault from first principles and it'll sound confident and be wrong. Keep it on grounded work: find the actual procedure, quote the page, walk the checklist, and say "I don't know, escalate" when the manual doesn't cover it.</p>
+<p>Never in the safety loop. The agent reads alarms and advises. It doesn't override a trip, silence an alarm or change a setpoint. Those stay with people and with the safety systems that already exist.</p>
+<p>Updates across a fleet. One ship has last quarter's manual, another has this quarter's model. You need versions for models, prompts and documents, and a way to know what every site is actually running. That's MLOps for places with no internet, and it's mostly unsolved.</p>
+<p>Physical security. A model on a laptop can be stolen, copied or tampered with. Encrypt it, sign it, and treat the device like any other piece of site equipment.</p>
+<p>Testing offline. You can't only evaluate a site agent in the cloud. Run the tests on the same hardware, with the same documents, with the cable pulled out.</p>
+<p>And honestly, I don't know where the line between small and big models will settle. Small models get better every quarter. So do satellite links. Maybe in three years every ship is always online. I'd still design for the night it isn't.</p>
+<p>This is where a forward deployed engineer (FDE), an engineer who works on site with the customer's real systems, earns their keep. You can't design an offline agent from an office. You need someone who has stood in the engine room, seen the tablet with the cracked screen and the manual with coffee stains, and learned which questions the crew actually ask. Some companies are starting to call the ongoing version an edge AI engineer or an AgentOps engineer. The titles are still settling. The job is clear: make the AI work where the signal doesn't.</p>
+<p><strong>The opportunity</strong></p>
+<p>Who pays: shipping lines, mining and energy companies, offshore operators, rural health networks, factories and bank branches in patchy-coverage regions, and any regulated business that can't send its data to someone else's cloud.</p>
+<p>What it creates:<br>
+→ Offline agent appliances: hardware, a small model, site tools and logging, shipped as one box<br>
+→ Sync and audit layers: queue, sign and reconcile everything a site's agent did while it was offline<br>
+→ Fleet model management: versions, rollouts and tests for hundreds of sites<br>
+→ Local knowledge packs: manuals, procedures and drawings indexed and kept current, site by site<br>
+→ FDE-led rollouts: on site, ship by ship, mine by mine, clinic by clinic</p>
+<p>The edge doesn't need the biggest model. It needs the one that's still there at 3:10 AM.</p>
+<p><strong>Tools to try</strong><br>
+Ollama or llama.cpp to run models locally · Llama 3.2 (1B/3B), Phi-4-mini, Gemma 3n, Qwen3 and Mistral Small 3.1 as small open models (check each license) · a local search index over your manuals · a big cloud model through AWS Bedrock, Azure, Google Vertex AI or Anthropic's API for the hard questions, queued when the link is down. Start with one site, one manual, one checklist, and the link switched off.</p>
+<hr>
+<p><strong>Your turn</strong><br>
+<strong>For your remote sites: small local model or big cloud model? One word.</strong></p>
+<p>Tag the person who's ever had to fix something with no signal and a 400-page manual.</p>
+<p><em>Day 49 of 50 · follow along. Tomorrow: Day 50 · 50 Architectures Later, I Trust Only the AI Agents That Can Answer One Question.</em></p>
+</div>
+<div class="tags"><span>#ArchitectureOfTheDay</span><span>#AgenticAI</span><span>#AIArchitecture</span><span>#EdgeAI</span><span>#SmallLanguageModels</span><span>#OpenSourceAI</span><span>#Maritime</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../a-day48-agentic-sdlc/"><span>&#8592; Previous</span>Who&#x27;s On Call for Code Nobody Wrote?</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>
