@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>&quot;Reorder 200 Units.&quot; The Old Dashboard Said It. The AI Agent Just Did It.</title>
+<meta name="description" content="For six years, the first thing the purchase manager at a mid-size pharmacy distributor in Coimbatore saw every morning was a red tile on the dashboard. &quot;Reorder 200 units · Paracetamol syrup 60 ml.&quot;…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/agent-just-did-it/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="&quot;Reorder 200 Units.&quot; The Old Dashboard Said It. The AI Agent Just Did It.">
+<meta property="og:description" content="For six years, the first thing the purchase manager at a mid-size pharmacy distributor in Coimbatore saw every morning was a red tile on the dashboard. &quot;Reorder 200 units · Paracetamol syrup 60 ml.&quot;…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/agent-just-did-it/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/agent-just-did-it/C30-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#agents-at-work">Agents at work</a></nav>
+  <div class="eyebrow">Essay · 15 Dec 2026</div>
+  <h1>&quot;Reorder 200 Units.&quot; The Old Dashboard Said It. The AI Agent Just Did It.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="C30-1-cover-poster.jpg" alt="Cover: &quot;Reorder 200 Units.&quot; The Old Dashboard Said It. The AI Agent Just Did It." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>For six years, the first thing the purchase manager at a mid-size pharmacy distributor in Coimbatore saw every morning was a red tile on the dashboard.</p>
+<p>"Reorder 200 units · Paracetamol syrup 60 ml."</p>
+<p>He'd read it, sip his filter coffee, walk to the godown, look at the shelf, call the branch in Tiruppur, and then raise the purchase order. Some mornings he agreed with the tile. Some mornings he didn't.</p>
+<p>This year the company switched on an AI agent. Now nobody reads the tile. At 2:04 AM the agent raises the PO itself, and the supplier's truck is at the gate by ten.</p>
+<p>For ten mornings it was right. Better than right: the shelves never ran dry, and the pharmacists in the branches stopped calling to ask where the stock was.</p>
+<p>On the eleventh morning the truck brought 2,000 bottles.</p>
+<p>One branch's sales feed had been sent twice overnight. The agent saw sales double in a day, read it as a surge, projected the surge over the next four weeks, and ordered ten times its usual quantity. It did exactly what it was built to do. The godown holds about 600. The other 1,400 sat in the loading bay, blocking the space where the antibiotics and ORS packets were due to be unloaded.</p>
+<p>The managing director asked one question: "Who approved this?"</p>
+<p>Nobody had. That was the whole point of the agent.</p>
+<p><em>(The distributor, the people and the numbers are illustrative. The pattern isn't.)</em></p>
+<p><strong>The two steps the old dashboard never took</strong></p>
+<p>I mapped the full analytics ladder on Sunday: looking back, asking why, watching now, predicting, prescribing, simulating, acting, and learning from itself.</p>
+<p>For thirty years, most analytics stopped at step 5. Prescribing. The system said "you should reorder" or "you might like this film", and a person decided.</p>
+<p>AI agents add step 7, acting, where the system does what it recommended. And they need step 8, learning from itself, where it checks what its own action did.</p>
+<p>This piece is about those two.</p>
+<p><strong>Here's my uncomfortable claim</strong></p>
+<p>Recommendations were safe because a human was the last step.</p>
+<p>Take the human out of the last step and you haven't automated a decision. You've automated a responsibility.</p>
+<p>The purchase manager in that story wasn't just clicking "approve". He was the sanity check nobody ever wrote down. He knew the godown holds 600. He knew that syrup sales don't double on a Tuesday in December. He knew that when Tiruppur's numbers look strange, it's usually the billing software, not the customers.</p>
+<p>None of that was in the dashboard. It was in his head. When we automated his click, we threw it away.</p>
+<p>That's what step 7 does if you build it alone.</p>
+<p><strong>What acting without learning looks like</strong></p>
+<p>This has happened before, at internet scale.</p>
+<p>In April 2011, a postdoc in Michael Eisen's lab at UC Berkeley went to Amazon to buy a copy of Peter Lawrence's <em>The Making of a Fly</em>, a classic developmental biology book. Used copies started at $35.54. The two new copies were listed from $1,730,045.91, plus $3.99 shipping.</p>
+<p>Eisen watched the page for days and worked out what was going on. Two sellers were repricing with algorithms. One set its price at 0.9983 times the other's, to be just a little cheaper. The other set its price at 1.270589 times the first one's. Each bot acted on the other's number. Once a day, the price went up about 27%.</p>
+<p>By 18 April, one copy of a fly book was listed at $23,698,655.93.</p>
+<p>Neither bot was broken. Each did exactly what it was told. What was missing was one line of code asking: "Does this make sense?"</p>
+<p>Then the prices fell back to about $106, most likely because a person noticed. Eisen wrote it up on his blog, <em>it is NOT junk</em>, and it still comes up whenever people talk about pricing algorithms.</p>
+<p>Two systems acting. Zero systems checking.</p>
+<figure><img src="C30-4-in-article-repricing-loop.gif" alt="Caption: First, the real 2011 loop: two repricing bots feeding each other until a fly book hits $23.7 million. Then the same loop with one step-8 check that pauses at round 2 and asks a person. The second run is illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)" width="1000" height="667" loading="lazy" decoding="async"><figcaption>Caption: First, the real 2011 loop: two repricing bots feeding each other until a fly book hits $23.7 million. Then the same loop with one step-8 check that pauses at round 2 and asks a person. The second run is illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)</figcaption></figure>
+
+<p><strong>What step 8 actually means</strong></p>
+<p>"Learning from itself" sounds grand. In practice it's six plain habits, and you can build every one of them with today's tools.</p>
+<figure><img src="C30-2-in-article-act-check-loop.jpg" alt="Caption: Steps 7 and 8 are a loop, not a line. The agent&#x27;s parts are in amber, the systems you already have are in gray, and a named person sits in the middle." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: Steps 7 and 8 are a loop, not a line. The agent&#x27;s parts are in amber, the systems you already have are in gray, and a named person sits in the middle.</figcaption></figure>
+
+<ol>
+<li>
+<p>It checks the outcome against what it expected. "I ordered 200. Did stock land at 200 more, and did the shelf stop running short?"</p>
+</li>
+<li>
+<p>It notices when its own numbers look absurd. A sanity ceiling: never more than three times the usual order, never more than the godown can hold. The fly-book bots needed exactly this.</p>
+</li>
+<li>
+<p>It can undo or pause its own action. Cancel the PO before the supplier ships. Hold the next run until someone looks.</p>
+</li>
+<li>
+<p>It explains in plain words what it did and why. Not a JSON trace. "I ordered 2,000 because Tiruppur's sales doubled overnight and I projected that over four weeks. That's 10 times my usual order."</p>
+</li>
+<li>
+<p>It changes its own rule, or asks a human to. "Tiruppur's feed has doubled twice this month. Should I ignore a jump like this until it's confirmed?"</p>
+</li>
+<li>
+<p>It knows when to hand back. When the confidence is low or the stakes are high, the agent becomes a recommender again for that one decision.</p>
+</li>
+</ol>
+<p>The sixth one matters most. A good agent isn't one that always acts. It's one that knows which decisions to give back.</p>
+<p><strong>The hard parts</strong></p>
+<p>It grades its own homework. The same system that made the order is checking the order. If the sales feed is wrong, the check may be wrong in the same way. Some checks have to come from a different source: the godown count, the supplier's invoice, a person.</p>
+<p>It can learn the wrong lesson. Say the agent over-orders, the shelves never run empty, and stock-outs drop. If "fewer stock-outs" is the only score it watches, it concludes that over-ordering works. Next month it orders more. That's a feedback loop, and it looks like success on the dashboard until the expiry dates arrive.</p>
+<p>The human click can turn into a rubber stamp. If the agent asks "Is this right?" forty times a day, people stop reading and start tapping yes. Ask less often, and ask better.</p>
+<p>And a human still owns the outcome. The law, the customer and the managing director won't accept "the agent did it". Somebody's name has to be on every agent that can spend, ship or send.</p>
+<p>I don't have a neat answer to how much autonomy is right. I suspect it'll differ by product, by branch and by season, and most companies will find out by making one expensive mistake.</p>
+<p><strong>The person who reviews the agents</strong></p>
+<p>A new kind of job is forming around this. Some companies call it an AgentOps Engineer, the person who runs agents in production the way an SRE team runs services. Others call it an AI Agent Manager, closer to a team lead whose team happens to be software. The titles are still settling.</p>
+<p>Whatever it's called, the work is the same. Every Monday, someone sits down and asks: what did our agents do last week, what did they undo, what did they hand back, and what did they change in themselves?</p>
+<p>If nobody in your company asks those four questions, your agents aren't learning from themselves. They're just acting.</p>
+<p><strong>Before your AI agent stops recommending and starts doing</strong></p>
+<figure><img src="C30-3-in-article-preflight-checklist.jpg" alt="Caption: A pre-flight checklist for any agent that&#x27;s about to act on its own advice. Screenshot it before your next go-live." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: A pre-flight checklist for any agent that&#x27;s about to act on its own advice. Screenshot it before your next go-live.</figcaption></figure>
+
+<ol>
+<li>A named owner. One person, not a team, not "IT".</li>
+<li>A limit. How much it can spend or order, and how often.</li>
+<li>A sanity check. A ceiling it can't cross without asking.</li>
+<li>An undo. Tested, not assumed.</li>
+<li>A log a person can read. Plain words, not a trace file.</li>
+<li>A review rhythm. Every week, what it did and what it learned.</li>
+</ol>
+<p>And one rule above the list: start with actions that are cheap to undo. Reorder notebooks before you reorder insulin. Draft the email before you send it. Hold the UPI payout before you release it.</p>
+<p><strong>Tools that help today</strong></p>
+<p>Most agent frameworks now have a way to stop before acting. In LangGraph, an interrupt pauses the run until a person approves. The OpenAI Agents SDK lets you mark a tool as needing approval. Amazon Bedrock Agents can return control to your application before an action runs. Microsoft Copilot Studio has approval steps in its agent flows, and Google's Agent Development Kit lets a tool ask for confirmation first. For the readable log and the weekly review, look at LangSmith, Langfuse or Arize Phoenix.</p>
+<p>None of these gives you step 8 out of the box. They give you the pause button. The checks, the ceiling and the Monday review are still your design.</p>
+<p><strong>The opportunity</strong></p>
+<p>Every company that already has a "Reorder 200 units" tile will be offered an agent that clicks it. Distributors, pharmacy chains, FMCG stockists, school-supply wholesalers before June, kirana suppliers on ONDC.</p>
+<p>The money won't be in the clicking. It'll be in everything around it:<br>
+→ Guardrail design: limits, ceilings and hand-back rules written for one business, not copied from a demo<br>
+→ Plain-language action logs that a purchase manager, not just an engineer, can read<br>
+→ Undo built into the ERP: cancel windows with suppliers, holds on payouts<br>
+→ A weekly agent review as a service, for companies too small to hire an AgentOps Engineer</p>
+<p>The old dashboard told you what to do. The new one will have to tell you what it did, and why, and what it's changing.</p>
+<hr>
+<p><strong>Your turn</strong><br>
+<strong>Would you let an AI agent place a reorder without a human click? Yes or no?</strong></p>
+<p>Tag the person in your team who still approves every PO by hand. They might be the last sanity check you have.</p>
+</div>
+<div class="tags"><span>#AgenticAI</span><span>#AIAgents</span><span>#Analytics</span><span>#DecisionIntelligence</span><span>#AgentOps</span><span>#AIGovernance</span><span>#SupplyChain</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../analytics-three-more-steps/"><span>&#8592; Previous</span>What Comes After &quot;Here&#x27;s What You Should Do&quot;? Three More Steps of Analytics.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>
