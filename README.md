@@ -13,6 +13,7 @@ Named, specified architectures for the agent era, by **Muthukumar Subramanian** 
 | [Proof Before Price](https://muthu4all.github.io/proof-before-price/): buy AI on a working preview scored on hidden tests, price read last | Live · v0.1 | [muthu4all/proof-before-price](https://github.com/muthu4all/proof-before-price) |
 | [Agent Motifs](https://muthu4all.github.io/agent-motifs/): small circuits that keep AI agents honest (14 motifs) | Live | [muthu4all/agent-motifs](https://github.com/muthu4all/agent-motifs) |
 | [Load-Bearing](https://muthu4all.github.io/load-bearing/): survey existing apps before AI agents lean on them, with a free scanner and a Handover Pack | Live · v0.1 | [muthu4all/load-bearing](https://github.com/muthu4all/load-bearing) |
+| [LIFT](https://muthu4all.github.io/lift-standard/): an open standard for bringing AI into existing applications (Look, Identify, Fit, Tend), with the board record and 16 templates | Live · v1.0 | [muthu4all/lift-standard](https://github.com/muthu4all/lift-standard) |
 | More architectures for accountable decisions, agent safety and agent-to-agent commerce | In development | |
 
 Text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code: MIT. Each architecture has its own repository and license files.
