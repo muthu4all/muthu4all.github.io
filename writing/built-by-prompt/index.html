@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>64,000 Lines of Code. 1,044 Tests. I Didn&#x27;t Type One.</title>
+<meta name="description" content="On the morning of 18 November I opened an empty text file and started typing. Not code. A brief. What I wanted to build, who it was for, what &quot;good&quot; looked like, what I would never accept. By the…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/built-by-prompt/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="64,000 Lines of Code. 1,044 Tests. I Didn&#x27;t Type One.">
+<meta property="og:description" content="On the morning of 18 November I opened an empty text file and started typing. Not code. A brief. What I wanted to build, who it was for, what &quot;good&quot; looked like, what I would never accept. By the…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/built-by-prompt/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/built-by-prompt/C68-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#more-essays">More essays</a></nav>
+  <div class="eyebrow">Essay · 10 Dec 2026</div>
+  <h1>64,000 Lines of Code. 1,044 Tests. I Didn&#x27;t Type One.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="C68-1-cover-poster.jpg" alt="Cover: 64,000 Lines of Code. 1,044 Tests. I Didn&#x27;t Type One." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>On the morning of 18 November I opened an empty text file and started typing.</p>
+<p>Not code. A brief. What I wanted to build, who it was for, what "good" looked like, what I would never accept. By the time I stopped it was 5,179 words long.</p>
+<p>Three weeks later, that brief had become a free, open-source learning site called AlgoVerse. It has 54 algorithm players that run step by step beside the Python code, 50 animated system design lessons, 110 case studies of real products, and a Design Lab that marks your architecture out of 100.</p>
+<p>Behind it sit about 64,500 lines of TypeScript and Python, 1,044 automated tests, 111 commits and 25 merged pull requests. A pipeline tests every change before I see it and deploys the site on every merge.</p>
+<p>I didn't type a single line of that code. I didn't fix one either.</p>
+<p><em>(These numbers come straight from the repository on 9 December. None of them are illustrative.)</em></p>
+<p><strong>The cheapest part of software is now the code</strong></p>
+<p>Here's the claim I'll stand behind.</p>
+<p>The hard part of building software was never the typing. AI coding agents just made that impossible to ignore.</p>
+<p>What took the time on AlgoVerse wasn't code. It was deciding what to build, saying no to the wrong version, and knowing when "done" was really done. The agent wrote. I judged.</p>
+<p><strong>The whole lifecycle, by prompt</strong></p>
+<p>People hear "built with AI" and picture one clever prompt and a demo. That isn't what happened. Every stage of a normal software project happened, in order. The agent did the work, and I did what only the owner can do.</p>
+<ol>
+<li><strong>Brief →</strong> I wrote the 5,179 words. The agent asked questions, then wrote the product requirements, the architecture, the data model and a decisions log: 16 documents before any feature code.</li>
+<li><strong>Risks first →</strong> it ran six small experiments ("spikes") on the scary parts, like running real Python inside the browser and animating every step. Each one ended with a written verdict. I chose which risks mattered.</li>
+<li><strong>Build →</strong> it wrote the features and the tests together. I reviewed what the site did, not every line it was made of.</li>
+<li><strong>Check →</strong> every pull request runs typechecks, lint and the tests on GitHub Actions. A red cross means no merge.</li>
+<li><strong>Ship →</strong> every merge to main tests the site again and deploys it to GitHub Pages. It went public on 25 November and has deployed 24 times so far.</li>
+<li><strong>Run →</strong> a workflow posts a new design challenge every Monday at 9:00 India time. Another thanks first-time contributors. When my PC froze three times on day one, the agent read the logs and wrote its own incident report, with rules to stop it happening again.</li>
+<li><strong>Grow →</strong> it wrote the README, the link previews, 20 search topics, six starter issues for contributors and three community threads.</li>
+</ol>
+<figure><img src="C68-2-in-article-prompt-lifecycle.jpg" alt="The prompt-only lifecycle: seven stages of a normal software project. Amber is what the agent did; the dark line is what stayed with me." width="1600" height="960" loading="lazy" decoding="async"><figcaption>The prompt-only lifecycle: seven stages of a normal software project. Amber is what the agent did; the dark line is what stayed with me.</figcaption></figure>
+
+<p><strong>So what did I actually do?</strong></p>
+<p>More than you'd think, and none of it was code.</p>
+<p>I wrote the brief. I answered the agent's questions, which were often better questions than I'd asked myself. I said "no, not like that" more times than I can count. I approved every merge.</p>
+<p>And I did a few things no agent could. GitHub's API can't pin a discussion, so I clicked the pin. I uploaded the social preview image by hand. When a step needed my sign-in, I signed in.</p>
+<p>When I asked how to make the project popular, the agent ruled out buying or swapping GitHub stars, because that breaks GitHub's rules and can get a repository hidden. I'd have said the same. It's nice when the tool's judgment matches yours. It's a warning sign when it doesn't.</p>
+<figure><img src="C68-3-in-article-agent-vs-me-scoreboard.jpg" alt="Who did what, by the numbers. The agent&#x27;s side is bigger. My side is the reason it shipped." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Who did what, by the numbers. The agent&#x27;s side is bigger. My side is the reason it shipped.</figcaption></figure>
+
+<p><strong>The hard parts</strong></p>
+<p>This isn't magic, and I don't want anyone to read it that way.</p>
+<p>→ You approve code you didn't read line by line. That only works because there are 1,044 tests and a pipeline that runs them every time. If you can't read it all, you'd better be able to test it all.</p>
+<p>→ The machine you build on matters. Day one froze my PC three times. The agent wrote a fine incident report. I still had to restart the machine.</p>
+<p>→ Some steps stay human. Sign-ins, permissions, anything an API doesn't allow. Plan for them, or the agent stalls at the last mile.</p>
+<p>→ Ownership doesn't move. Nobody typed this code, and my name is still on it. If a lesson is wrong, that's on me, not on a model.</p>
+<p>→ Three weeks isn't three years. I don't know yet how this code ages, or how easy it is for a human contributor to change. That's the next test, and it's an honest open question.</p>
+<p><strong>What this means for the rest of us</strong></p>
+<p>I've been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I've never shipped something this size this fast, and I've never typed less code doing it.</p>
+<p>I used Claude Code as the agent. GitHub Copilot's coding agent, OpenAI Codex and Cursor work in much the same loop. The brand matters less than the pattern: brief, plan, test, check, ship, run, grow.</p>
+<p>The skill that mattered was running the whole lifecycle from the outside: writing a brief an agent can build from, knowing which risks to test first, deciding what "done" means, and owning the result. Some companies call the people who do this forward deployed engineers. Others say AI agent manager. The titles are still settling. The work isn't.</p>
+<p>If your team has a product or workflow sitting in the backlog because "we don't have the developers", that excuse is getting thinner every month. The bottleneck now is someone who can say clearly what to build and recognize when it's right.</p>
+<p>You can try AlgoVerse yourself. It's free, needs no sign-up, and runs in your browser. The link is in the first comment.</p>
+<p>Tag the developer on your team who still believes AI can't build a real project. I'd love to hear their side.</p>
+<p>Would you ship code you didn't type if 1,044 tests said it works: yes or no?</p>
+</div>
+<div class="tags"><span>#AgenticAI</span><span>#AIEngineering</span><span>#SoftwareDevelopment</span><span>#CICD</span><span>#GitHubActions</span><span>#OpenSource</span><span>#BuildInPublic</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../abundance-for-whom/"><span>&#8592; Previous</span>Abundance for Whom? Whoever Owns the Robots Owns the Future.</a><a class="next" href="../analytics-three-more-steps/"><span>Next &#8594;</span>What Comes After &quot;Here&#x27;s What You Should Do&quot;? Three More Steps of Analytics.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>

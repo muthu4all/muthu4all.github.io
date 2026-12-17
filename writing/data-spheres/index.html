@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Data Isn&#x27;t a Lake. It&#x27;s a Set of Spheres With Contracts.</title>
+<meta name="description" content="It was the first week of a new quarter in Singapore, and the data team had just finished the lake. Three months of work. Forty-one source systems copied into one place. A counter on the big screen by…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/data-spheres/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Your Data Isn&#x27;t a Lake. It&#x27;s a Set of Spheres With Contracts.">
+<meta property="og:description" content="It was the first week of a new quarter in Singapore, and the data team had just finished the lake. Three months of work. Forty-one source systems copied into one place. A counter on the big screen by…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/data-spheres/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/data-spheres/C41-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#the-compile-once-enterprise">The Compile-Once Enterprise</a></nav>
+  <div class="eyebrow">Essay · 17 Dec 2026</div>
+  <h1>Your Data Isn&#x27;t a Lake. It&#x27;s a Set of Spheres With Contracts.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="C41-1-cover-poster.jpg" alt="Cover: Your Data Isn&#x27;t a Lake. It&#x27;s a Set of Spheres With Contracts." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>It was the first week of a new quarter in Singapore, and the data team had just finished the lake.</p>
+<p>Three months of work. Forty-one source systems copied into one place. A counter on the big screen by the coffee machine: 2,316 tables.</p>
+<p>Then someone switched on the company's first AI agent and gave it a simple job. "List the customers who have an open claim and an overdue bill."</p>
+<p>The agent found four tables called customer. <code>customer</code>, <code>customer_master</code>, <code>cust_v2_final</code> and <code>crm_customer_copy</code>. Each one had a different row count. The agent picked one, answered in a confident paragraph, and was off by 11%.</p>
+<p>Nobody in the room could say which table was true.</p>
+<p>That's the part that stung. Not that the agent was wrong. That the people couldn't have told it what right looked like.</p>
+<p>A whole quarter of work, and the first real question exposed the thing nobody had built: an agreement about what "customer" means, and who answers for it.</p>
+<p><em>(The team, the counts and the 11% are illustrative. I've heard this story in a lot of forms.)</em></p>
+<p>This is part 2 of 7 in the Compile-Once series. Yesterday I laid out the whole idea I've been working on: the LLM builds, code runs. Today is the ground it stands on. Where the data lives, and how anything, a person, a program or an AI agent, is allowed to reach it.</p>
+<p><strong>A lake is a place. You need a promise.</strong></p>
+<p>When we copy everything into one big store, it feels organized. One place, one bill, one team.</p>
+<p>But the copy leaves three things behind. The owner stays with the source system. The rules stay in the head of the person who ran it. And the meaning, what "active", "customer" or "closed" actually means, stays nowhere at all.</p>
+<p>So a lake answers "where is the data?" very well. It's silent on "which one is true?" and "who do I call when it's wrong?". Those are the first two questions an AI agent asks.</p>
+<p>A small irony: James Dixon, who coined the term "data lake" in a 2010 blog post while he was at Pentaho, pictured one lake per data source. Martin Fowler points out that he called many sources together a "water garden". Most of us built one giant lake anyway.</p>
+<p><strong>What a Data Sphere is</strong></p>
+<p>In the Compile-Once architecture, company data is split into Data Spheres. A sphere is one bounded domain. For an insurer: Policy, Claims, Customer, Billing, Partners, Documents.</p>
+<p>Each sphere is reached only through a contract. The contract holds five things:</p>
+<ol>
+<li>Connection references. Pointers to the source systems, with the keys kept in a vault. Not a copy.</li>
+<li>A schema. Which fields exist and what they mean.</li>
+<li>Rules. "Every claim references exactly one policy." "Amounts have two decimals."</li>
+<li>Owners. A named data owner, a steward and a technical owner.</li>
+<li>Freshness. Some sources stream, some refresh every five minutes, some come in a nightly enrichment run. The contract says which, honestly.</li>
+</ol>
+<figure><img src="C41-2-in-article-sphere-anatomy.jpg" alt="Caption: One sphere, Claims, at contract version 9. The systems stay where they are (gray). The Forge reads the contract at build time, and capsules read the sphere at run time (amber)." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: One sphere, Claims, at contract version 9. The systems stay where they are (gray). The Forge reads the contract at build time, and capsules read the sphere at run time (amber).</figcaption></figure>
+
+<p>Three rules turn this into a sphere and not just a tidier lake:</p>
+<p>→ Systems stay where they are. The claims platform keeps running. The sphere is a view with rules over it.<br>
+→ Nothing is copied across spheres. If Billing needs a customer's name, it goes through the Customer contract.<br>
+→ Contracts are versioned. When the claims platform changes its schema, the contract moves from v9 to v10, and everything bound to it is retested before v10 goes live.</p>
+<p><strong>Where the spheres meet</strong></p>
+<p>On the cover I drew an illustrative insurer as a metro map. Six spheres, nine places where one sphere's data meets another's. A claim points at a policy. A bill points at a customer. A repair invoice points at a partner garage.</p>
+<p>Every one of those crossings goes through a contract: which key joins them, which fields may pass, and what happens when a field is the wrong shape.</p>
+<p>You can travel anywhere on a metro. You just change lines at a station. You don't walk through the tunnel.</p>
+<p><strong>Isn't this just data mesh?</strong></p>
+<p>Fair question, and credit where it's due.</p>
+<p>In May 2019, Zhamak Dehghani, then at Thoughtworks, published "How to Move Beyond a Monolithic Data Lake to a Distributed Data Mesh" on Martin Fowler's site. Data mesh rests on four principles: domain ownership, data as a product, a self-serve data platform and federated computational governance. Data contracts as a practice grew up in the same soil.</p>
+<p>Data Spheres borrow a lot from that: domain boundaries, named owners, contracts. Where they differ is the reader they're built for.</p>
+<p>Data mesh is mostly about how teams publish data for other teams. A sphere is built first for a program the Forge writes. A capsule may read only the sphere it's bound to, through the contract, and nothing else. The contract has to be precise enough that a model can write code against it and a test can prove the code stays inside it.</p>
+<p>Mesh is a way to organize people. Spheres are a boundary for AI-written software. Related, not the same. If you've done data mesh well, you're most of the way there.</p>
+<figure><img src="C41-3-in-article-lake-vs-spheres.jpg" alt="Caption: Five questions every AI agent will ask on day one, answered both ways. Screenshot it before your next data platform review." width="1600" height="980" loading="lazy" decoding="async"><figcaption>Caption: Five questions every AI agent will ask on day one, answered both ways. Screenshot it before your next data platform review.</figcaption></figure>
+
+<p><strong>Why AI agents make this urgent</strong></p>
+<p>An agent in a lake is a tourist with no map. It'll find a table. It'll find four. And it'll pick one with complete confidence.</p>
+<p>An agent working with spheres gets a contract instead: here's what "customer" means, here's the owner, here's the rule, here's what you may not touch.</p>
+<p>In this architecture the model and the agents do their work at build time, inside the Forge. They read the contract, write a small program, and write the tests. At run time, that program reads its sphere and nothing else. Same question, same table, same answer, every time.</p>
+<figure><img src="C41-4-in-article-contract-check.gif" alt="Caption: One question crosses three spheres. At each interchange the contract checks the shape of the data. One row with an impossible date is held at the crossing and never reaches the answer. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)" width="1000" height="650" loading="lazy" decoding="async"><figcaption>Caption: One question crosses three spheres. At each interchange the contract checks the shape of the data. One row with an impossible date is held at the crossing and never reaches the answer. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)</figcaption></figure>
+
+<p><strong>The person who writes the contracts</strong></p>
+<p>A role is forming around exactly this work. Some people call it the Context Engineer: the person who decides what information an AI system sees, in what shape, and under which rules. The term took off in June 2025, when Shopify's Tobi Lütke and Andrej Karpathy both said "context engineering" describes the real work better than "prompt engineering" does.</p>
+<p>The title is still settling. In a lot of companies it's a data engineer or an architect doing it under another name.</p>
+<p>In a Compile-Once company, the Context Engineer's main artifact isn't a prompt. It's the sphere contract: a versioned document a model can build against and an auditor can read.</p>
+<p><strong>What could go wrong</strong></p>
+<ol>
+<li>Drawing the lines is political. Is "customer" owned by sales, service or billing? A sphere forces the argument you've avoided for years. That's healthy, but it takes weeks, not days.</li>
+<li>Contracts drift. Source systems change their schemas without telling anyone. If nobody watches, the contract quietly lies. Every change has to be a controlled event that triggers retesting.</li>
+<li>Cross-sphere questions take longer to build. "Open claims with an overdue bill" touches three spheres. In a lake that's one SQL join. With spheres it's a composed job that goes through two contracts. Slower the first time, the same answer every time after.</li>
+<li>Freshness isn't free. If the systems stay put, a sphere is only as fresh as its feeds. A nightly enrichment means yesterday's numbers, and the contract has to say so.</li>
+<li>Some data won't fit a schema. Scanned forms, emails, photos. A Documents sphere needs small, declared models to extract fields, and that's harder to test than a table.</li>
+<li>Catalogs sprawl. Six spheres is tidy. Sixty is a new swamp with nicer signage.</li>
+</ol>
+<p>I honestly don't know the right number of spheres for a large group. My guess is fewer than you'd think. Most insurers I can picture would start with six to eight, and get one right before drawing the rest.</p>
+<p><strong>Tools to try</strong></p>
+<p>→ Write the contract: the Open Data Contract Standard (ODCS), a Bitol project under the Linux Foundation, gives you a YAML shape for schema, quality, service levels and owners. dbt's model contracts fail a build when the columns don't match what you promised.<br>
+→ Catalog and govern: Databricks' open-source Unity Catalog, Microsoft Fabric domains, Google Cloud Dataplex or Amazon DataZone data products.<br>
+→ Let agents in through the contract, not around it: the Model Context Protocol, an open standard Anthropic introduced in November 2024, lets an agent reach a sphere through one declared door. Wire it into whichever agent framework you use: LangGraph, the OpenAI Agents SDK or Google's Agent Development Kit.</p>
+<p><strong>The opportunity</strong></p>
+<p>Every company that built a lake will find out, with its first serious AI agent, that it built storage, not agreement.</p>
+<p>Who pays: CIOs and chief data officers in insurance, banking, healthcare and retail. Anyone whose board or regulator asks "which number is true?" and gets a long pause.</p>
+<p>What it creates:<br>
+→ Sphere mapping as a service: a few weeks to draw the first six boundaries and name the owners<br>
+→ Contract engineering: writing and versioning contracts that a model can build against<br>
+→ Drift watch: monitoring source systems and triggering retests when a contract moves<br>
+→ The Context Engineer, as a role inside the data team or as a fractional service for smaller firms</p>
+<p>Start with one sphere, usually Claims or Policy, and one backlog that hurts.</p>
+<p>A lake tells you where the data is. A contract tells you what it means and who answers for it. Agents need the second one.</p>
+<p>Tag the person in your company who knows which "customer" table is the real one. They're your first sphere owner.</p>
+<p>This is part 2 of 7 in the Compile-Once series.<br>
+Tomorrow: Stop Calling the LLM. Ask It to Write the Program Once.</p>
+<hr>
+<p><strong>Your turn</strong><br>
+<strong>Lake or spheres: which one would you hand your first AI agent?</strong></p>
+</div>
+<div class="tags"><span>#DataArchitecture</span><span>#AgenticAI</span><span>#DataContracts</span><span>#DataMesh</span><span>#ContextEngineering</span><span>#DataGovernance</span><span>#CompileOnce</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../ai-graded-200-papers/"><span>&#8592; Previous</span>An AI Agent Graded 200 Papers Overnight. Who Answers When a Student Fails Unfairly?</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>

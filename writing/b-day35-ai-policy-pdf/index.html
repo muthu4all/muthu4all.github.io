@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your AI Policy Is a PDF. Your AI Agent Has Never Read It.</title>
+<meta name="description" content="Tuesday morning in London. The head of compliance at a mid-size financial services firm is presenting to the risk committee. On the screen: AI_Use_Policy_v3_FINAL.pdf . Forty pages. Eight months of…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/b-day35-ai-policy-pdf/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Your AI Policy Is a PDF. Your AI Agent Has Never Read It.">
+<meta property="og:description" content="Tuesday morning in London. The head of compliance at a mid-size financial services firm is presenting to the risk committee. On the screen: AI_Use_Policy_v3_FINAL.pdf . Forty pages. Eight months of…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/b-day35-ai-policy-pdf/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/b-day35-ai-policy-pdf/B-day35-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../problem-and-solution/">Problem and Solution</a><span>/</span><a href="../problem-and-solution/#money-finance-and-compliance">Money, finance and compliance</a></nav>
+  <div class="eyebrow">Problem and Solution · 16 Dec 2026</div>
+  <h1>Your AI Policy Is a PDF. Your AI Agent Has Never Read It.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="B-day35-1-cover-poster.jpg" alt="Cover: Your AI Policy Is a PDF. Your AI Agent Has Never Read It." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>Tuesday morning in London. The head of compliance at a mid-size financial services firm is presenting to the risk committee. On the screen: <em>AI_Use_Policy_v3_FINAL.pdf</em>. Forty pages. Eight months of work. Legal signed it. The board noted it.</p>
+<p>Section 4.2 is her favorite. "Customer personal data must not be shared with external AI tools without approval from the Data Protection Officer."</p>
+<p>The committee nods. Good work.</p>
+<p>On Thursday, the firm's new customer-support agent is clearing a backlog of complaints. One complaint is in Portuguese. The agent has a plugin for an outside translation service, so it uses it. It sends the whole email thread: the customer's name, account number and a note about a medical condition.</p>
+<p>Nobody broke the rule on purpose. The agent had never seen the rule. It can't open SharePoint. It wasn't in the meeting.</p>
+<p><em>(The firm, the people and the details are illustrative. The gap isn't.)</em></p>
+<p><strong>The problem: rules live in documents, and agents don't read documents</strong></p>
+<p>Every company I talk to has an AI policy now. Most of them are good. They were written by careful people for other people: staff who read, remember, hesitate and ask.</p>
+<p>AI agents do none of that. An agent does what its instructions, its tools and its permissions allow. If the policy isn't in one of those three places, for the agent it doesn't exist.</p>
+<p>"Then paste the policy into the agent's prompt." Teams try that. It helps a little, and it isn't a control. A prompt is a suggestion the model weighs against everything else it reads, including a cleverly worded email from a stranger. Rules you can talk an agent out of aren't rules.</p>
+<p>We've seen the people version of this already. In 2023, after engineers pasted internal source code into ChatGPT, Samsung's response was a memo banning generative AI tools on company devices. A memo can work on people. It can't work on software that never reads memos.</p>
+<p>And "the AI did it" doesn't hold up. In February 2024, a Canadian tribunal ordered Air Canada to compensate a customer after its website chatbot gave him wrong information about bereavement fares. The airline had argued, in effect, that the chatbot was responsible for its own words. The tribunal didn't accept that. The company owns what its AI says, and now increasingly what its AI does.</p>
+<p>Here's my blunt version: <strong>if a rule isn't enforced where the agent runs, it isn't a rule. It's a hope.</strong></p>
+<p><strong>The solution: put the policy where the agent runs</strong></p>
+<p>Most companies already have, or are building, a single checkpoint that every AI call passes through: an AI gateway, or the runtime the agents live in. That's where the policy belongs. Not as a PDF, but as code that answers one question on every action: allow, block or escalate?</p>
+<p>Take each rule in the PDF and translate it into a check. Most AI policies boil down to five kinds:</p>
+<ol>
+<li><strong>Allowed tools.</strong> Which tools and outside services each agent may call. Anything not on the list is blocked, not "discouraged".</li>
+<li><strong>Data classes.</strong> Label data (public, internal, customer personal, restricted) and write who may send which class where. Section 4.2 becomes: customer personal data plus an external destination equals block, unless there's a recorded approval.</li>
+<li><strong>Spend caps.</strong> A budget per agent per day. Alert at 80%. Pause at 100%.</li>
+<li><strong>Human approval thresholds.</strong> Above a set amount, or for anything irreversible (a refund over $500, an account closure, an email to a regulator), the agent stops and a named person decides.</li>
+<li><strong>Logging.</strong> Every decision, allowed or not, written down with the agent, the tool, the data class, the rule ID and the outcome.</li>
+</ol>
+<figure><img src="B-day35-2-in-article-rule-to-check-flow.jpg" alt="Caption: One sentence from the PDF becomes one check in the gateway. Every agent action comes out allowed, blocked or sent to a person, and every outcome is logged with the rule&#x27;s ID. The new parts are in amber." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: One sentence from the PDF becomes one check in the gateway. Every agent action comes out allowed, blocked or sent to a person, and every outcome is logged with the rule&#x27;s ID. The new parts are in amber.</figcaption></figure>
+
+<p>Then do the part most policy teams skip: <strong>test the rules like code.</strong></p>
+<p>Every rule gets test cases. "Support agent sends a customer thread to an external translator: expect BLOCK, rule 4.2." "Support agent summarizes a ticket with the internal model: expect ALLOW." "Refund of $1,200: expect ESCALATE." The tests run every time anyone changes a rule. The rules live in version control, so you can answer "what was the policy on 14 March, and who changed it?" in one minute instead of one week.</p>
+<p>And keep one ID across both worlds. Rule 4.2 in the PDF is rule 4.2 in the code, in the test and in the log. When an auditor points at a sentence, you can point at the line that enforces it and the log that shows it working.</p>
+<figure><img src="B-day35-3-in-article-rule-translation-sheet.jpg" alt="Caption: The rule translation sheet. Five policy sentences, the check each one becomes, and who owns it. The limits are illustrative. Print it and fill it in with your own policy." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: The rule translation sheet. Five policy sentences, the check each one becomes, and who owns it. The limits are illustrative. Print it and fill it in with your own policy.</figcaption></figure>
+
+<p><strong>Watch it work</strong></p>
+<figure><img src="B-day35-4-in-article-gateway-three-requests.gif" alt="Caption: Three requests from one support agent. The first passes. The second is blocked with rule 4.2. The third, a $1,200 refund, goes to a person. The audit log fills in as it happens. Illustrative. (If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow.)" width="1000" height="625" loading="lazy" decoding="async"><figcaption>Caption: Three requests from one support agent. The first passes. The second is blocked with rule 4.2. The third, a $1,200 refund, goes to a person. The audit log fills in as it happens. Illustrative. (If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow.)</figcaption></figure>
+
+<p><strong>Tools that help today</strong></p>
+<p>You don't need to build this from scratch, and no single vendor does all of it.</p>
+<p>→ <strong>Open Policy Agent (OPA)</strong>, a graduated open-source project of the Cloud Native Computing Foundation, is a general policy engine. Its language, Rego, is built for exactly "allow, deny, why", and the policies are files you can test and version. It has a learning curve, so plan for it.<br>
+→ <strong>Amazon Bedrock Guardrails</strong> filters denied topics and sensitive information, and its ApplyGuardrail API can check text even for models that don't run on Bedrock.<br>
+→ <strong>Azure AI Content Safety</strong> in Microsoft Foundry includes Prompt Shields, which look for prompt-injection attempts, including instructions hidden in documents and emails.<br>
+→ <strong>Google's Gemini models</strong> have configurable safety filters on Google Cloud's Gemini Enterprise Agent Platform, the successor to Vertex AI.<br>
+→ <strong>NVIDIA NeMo Guardrails</strong> is an open-source toolkit for programmable rails around any model.</p>
+<p>One honest note: content filters and policy engines do different jobs. Filters ask "is this text harmful?" Policy asks "is this agent allowed to do this, with this data, right now?" You'll want both.</p>
+<p><strong>The person who owns the rules in production</strong></p>
+<p>When the policy becomes code, someone has to own the code. Compliance writes the sentence. Someone else turns it into a check, writes the tests, watches what gets blocked and tunes the thresholds when people complain.</p>
+<p>Some companies are calling that person an AgentOps Engineer: the one who runs AI agents in production the way a site reliability team runs services. The title is still settling. The pairing matters more than the name. The compliance lead and the AgentOps Engineer sign off every rule change together, and both can read the test that proves it.</p>
+<p><strong>The law is moving, slowly</strong></p>
+<p>The EU AI Act entered into force in August 2024. Its bans on certain practices have applied since February 2025, and rules for general-purpose AI models since August 2025. This year's "Digital Omnibus" amendments moved most high-risk obligations to December 2027, and to August 2028 for AI built into regulated products. For high-risk systems, the Act expects automatic logs and real human oversight.</p>
+<p>The deadlines moved. The questions didn't. Who approved this, what did the agent do, and can you prove it? A PDF can't answer any of them on its own.</p>
+<p><strong>What could go wrong</strong></p>
+<p>→ <strong>Not every rule can be coded.</strong> "Use AI responsibly" and "be fair to customers" aren't checks. Keep those as human judgment, and be honest that the code covers the concrete rules, not the values.<br>
+→ <strong>Your data isn't labeled.</strong> The data-class rule only works if data carries a class. In most companies that's the real project, and it's bigger than the gateway.<br>
+→ <strong>Too many blocks drive people around you.</strong> If the gateway says no to everything, staff and teams will find tools that skip it. Every block needs a clear reason and a fast way to ask for an exception.<br>
+→ <strong>Approval fatigue.</strong> If a person gets forty escalations a day, they'll start approving all of them. Set thresholds so escalations are rare and worth reading.<br>
+→ <strong>Agents that bypass the gateway.</strong> A direct API key in a script, or a tool connection nobody registered, and your checks see nothing. Inventory your agents and their keys.<br>
+→ <strong>The PDF and the code drift apart.</strong> Someone edits one and forgets the other. Shared rule IDs and a test per rule are the cheapest defense.<br>
+→ <strong>Guardrails make mistakes too.</strong> Filters that judge text are probabilistic; they miss things and block innocent things. Hard rules (tools, data classes, caps) should be deterministic code, not a model's opinion.</p>
+<p>And this doesn't make you compliant by itself. It makes the evidence easy to produce. That's still a big step up from a PDF nobody can test.</p>
+<p><strong>Who should act</strong></p>
+<p>→ <strong>Risk and compliance:</strong> pick your five most important AI rules and write each one as "when X, the agent must Y, or Z happens". If you can't, the rule isn't ready for agents.<br>
+→ <strong>CISOs:</strong> make the gateway the only road to models and tools, and treat any agent off that road as a finding.<br>
+→ <strong>Platform teams:</strong> put a policy engine in the gateway, give every rule an ID and a test, and log every decision.</p>
+<p>The opportunity is real for consultancies and startups too: policy-to-code translation, rule test suites, gateway setup, and "show me the evidence" packs for audits. Every company with a 40-page policy will need someone to turn it into twenty checks.</p>
+<p>Your AI policy shouldn't be something people read once. It should be something your agents can't get around.</p>
+<p>Tag the person who wrote your company's AI policy. Ask them how many of your agents have read it.</p>
+<hr>
+<p><strong>Your turn</strong><br>
+<strong>Where should your AI rules live: in the PDF or in the runtime?</strong></p>
+</div>
+<div class="tags"><span>#AIGovernance</span><span>#AgenticAI</span><span>#PolicyAsCode</span><span>#AICompliance</span><span>#CyberSecurity</span><span>#RiskManagement</span><span>#EUAIAct</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../b-day34-voice-clone/"><span>&#8592; Previous</span>&quot;It&#x27;s Me. I&#x27;m in Trouble. Please Send Money.&quot; It Wasn&#x27;t Him.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>

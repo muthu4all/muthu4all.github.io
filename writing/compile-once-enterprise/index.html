@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The LLM Builds. Code Runs. Meet the Compile-Once Enterprise.</title>
+<meta name="description" content="Six weeks ago, a claims manager at an insurer in Toronto asked IT for one small change. &quot;Flag any water-damage claim over $25,000 on a policy that&#x27;s less than 90 days old.&quot; One sentence. It&#x27;s still…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/compile-once-enterprise/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="The LLM Builds. Code Runs. Meet the Compile-Once Enterprise.">
+<meta property="og:description" content="Six weeks ago, a claims manager at an insurer in Toronto asked IT for one small change. &quot;Flag any water-damage claim over $25,000 on a policy that&#x27;s less than 90 days old.&quot; One sentence. It&#x27;s still…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/compile-once-enterprise/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/compile-once-enterprise/C40-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#the-compile-once-enterprise">The Compile-Once Enterprise</a></nav>
+  <div class="eyebrow">Essay · 16 Dec 2026</div>
+  <h1>The LLM Builds. Code Runs. Meet the Compile-Once Enterprise.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="C40-1-cover-poster.jpg" alt="Cover: The LLM Builds. Code Runs. Meet the Compile-Once Enterprise." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>Six weeks ago, a claims manager at an insurer in Toronto asked IT for one small change.</p>
+<p>"Flag any water-damage claim over $25,000 on a policy that's less than 90 days old."</p>
+<p>One sentence. It's still in the backlog, at position 214.</p>
+<p>Down the corridor, the new claims chatbot answers anything in two seconds. So on Monday she asked it: "How many open claims are over $50,000 with no adjuster notes?"</p>
+<p>It said 41.</p>
+<p>She asked again an hour later, same words. It said 38.</p>
+<p>So now she has two tools. One is slow and sure. The other is fast and unsure. She wanted neither. She wanted fast <em>and</em> the same answer every time.</p>
+<p><em>(The insurer, the manager and every number in this piece are illustrative. The tension isn't.)</em></p>
+<p><strong>We're calling the model at the wrong moment</strong></p>
+<p>Here's my claim, and I expect some of you to disagree: most of the questions companies send to a large language model today don't need a model at all. They need a small program that a model wrote once.</p>
+<p>"Open claims over $50,000 with no notes" isn't an open question. It has one right answer, sitting in a database. Asking a model to work it out on every request is like asking a chef to reinvent the recipe every time someone orders soup.</p>
+<p>And "same question, same answer" isn't something you get for free. In September 2025, Thinking Machines Lab sent the same prompt to an open model 1,000 times at temperature 0, the setting most people assume is deterministic. They got 80 different completions. They showed it can be fixed, with some engineering and some speed cost. Most production systems haven't done that work.</p>
+<p>So here's the idea I've been working on. I call it the <strong>Compile-Once Enterprise</strong>.</p>
+<p>Software people will know the word. You compile a program once, and then it runs a million times without being rewritten. Do the same with AI: <strong>the LLM builds. Code runs.</strong> The model works when something changes, never when someone asks a routine question.</p>
+<p><strong>Five parts, one rule</strong></p>
+<p>The rule: a model runs at build time only. Everything a person or a system touches at run time is ordinary software that can be tested, versioned, audited and switched off.</p>
+<ol>
+<li>
+<p><strong>Data Spheres.</strong> Split the company's data into bounded domains: for our insurer, Policy, Claims, Customer, Billing, Documents, Underwriting, Risk signals and Partners. Each sphere is reached only through a contract: a connection reference, a schema, rules and owners. The old systems stay exactly where they are.</p>
+</li>
+<li>
+<p><strong>The Forge.</strong> The only place a model runs. You ask in plain words against one sphere. The Forge reads that sphere's contract, writes a small program, writes tests for it (golden cases, edge cases, permission cases), runs them in a sandbox, checks what data the program can touch, and waits for a named owner to approve.</p>
+</li>
+<li>
+<p><strong>Capsules.</strong> What comes out of the Forge. One business function as a small, sealed program bound to one sphere: a lookup, a rules check, a calculation, a match. Same input, same answer, in milliseconds. Its manifest says, in one line, that it makes no model calls at run time.</p>
+</li>
+<li>
+<p><strong>The Capsule Exchange.</strong> An internal app store for business functions. Teams install a tested capsule instead of raising a ticket. Every listing shows the owner, version, tests and usage, so duplicates are visible and unused capsules get retired.</p>
+</li>
+<li>
+<p><strong>Constellations.</strong> Several capsules across spheres composed into a bigger job, like triaging a car-accident claim: policy, cover, documents, fraud, reserve, repairer. The Forge writes the composition and its tests once. Every run after that is plain code, and the decisions that need judgment go to a person.</p>
+</li>
+</ol>
+<figure><img src="C40-2-in-article-build-to-run-river.jpg" alt="Caption: Build time on the left, run time on the right. The model (amber) lives only in the Forge. Everything downstream is ordinary code reading the systems you already have (gray)." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: Build time on the left, run time on the right. The model (amber) lives only in the Forge. Everything downstream is ordinary code reading the systems you already have (gray).</figcaption></figure>
+
+<p><strong>What changes for the claims manager</strong></p>
+<p>Her water-damage rule goes to the Forge on Monday morning. By the afternoon there's a capsule with 24 tests, all green. Her team lead reads the tests (not the code, the tests: "a $26,000 claim on a 60-day-old policy gets flagged; a $26,000 claim on a 2-year-old policy doesn't") and approves it.</p>
+<p>By Tuesday it runs on every new claim. Thousands of times a day. Zero model calls.</p>
+<p>And when the rule changes next quarter ("make it 120 days"), nobody edits code by hand. She asks for version 1.1. The Forge rewrites it, reruns every old test plus the new ones, and keeps 1.0 ready to roll back.</p>
+<p>The chatbot question gets the same treatment. "Open claims over $50,000 with no notes" becomes a capsule too. Ask it a thousand times, it says 41 a thousand times, until the 42nd claim actually arrives.</p>
+<figure><img src="C40-3-in-article-chatbot-vs-program-ledger.jpg" alt="Caption: The same routine question, answered two ways. A model answering live versus a program the model wrote once. Figures are illustrative. Save it for your next &quot;should we add a chatbot?&quot; meeting." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: The same routine question, answered two ways. A model answering live versus a program the model wrote once. Figures are illustrative. Save it for your next &quot;should we add a chatbot?&quot; meeting.</figcaption></figure>
+
+<p>A quick, <em>illustrative</em> sum. Say a routine question costs one cent in model calls and your company asks it a million times a month. That's $10,000 a month for an answer that might change between calls. The capsule costs one build, a few minutes of a reviewer's time, and then the price of running ordinary code.</p>
+<p>The model's cost isn't the main point, though. Trust is. A regulator, an auditor or a customer can ask "why did you flag my claim?" and you can show them a readable rule, its tests and the name of the person who approved it.</p>
+<p><strong>Watch one capsule get built</strong></p>
+<figure><img src="C40-4-in-article-forge-to-exchange.gif" alt="Caption: A request enters the Forge, the code is written, tests turn green, the owner approves, the capsule drops into the Exchange, then it runs 1,000 times. Model calls at run time: 0. Illustrative. (If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow.)" width="1000" height="625" loading="lazy" decoding="async"><figcaption>Caption: A request enters the Forge, the code is written, tests turn green, the owner approves, the capsule drops into the Exchange, then it runs 1,000 times. Model calls at run time: 0. Illustrative. (If the GIF doesn&#x27;t play here, it&#x27;s in my feed tomorrow.)</figcaption></figure>
+
+<p><strong>So where are the AI agents?</strong></p>
+<p>In the Forge, working hard.</p>
+<p>This isn't an argument against agents. It's an argument about <em>when</em> they work. Coding agents are now very good at reading a contract, writing a program and writing the tests for it. That's exactly the Forge's job. Agents also watch the Exchange: they notice when a contract changes, regenerate the capsules bound to it and rerun the tests.</p>
+<p>What they don't do is sit in the path of every routine question, thinking from scratch.</p>
+<p>And some questions genuinely need a model. "Explain this complaint to me." "Draft a reply to this angry customer." Those go to a model on purpose, with a person accountable for the result. I've been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. The routine work was always the biggest share of the volume. It still is.</p>
+<p><strong>The person who sits between the business and the Forge</strong></p>
+<p>Someone has to turn "flag the risky water claims" into a precise Forge request: which sphere, which fields, what counts as an edge case, who owns it.</p>
+<p>That's the kind of work a forward deployed engineer (FDE) does: an engineer who sits with the business team, not in a separate IT queue, and turns real requests into working software. The title is still settling. Some companies will call it a Forge engineer or a solutions engineer. The job is the same: half translator, half tester, all accountability.</p>
+<p><strong>The hard parts</strong></p>
+<p>I'd be selling you something if I skipped these.</p>
+<p>→ <strong>Open questions still need a model.</strong> Not everything becomes a capsule. The skill is routing: program, search or model, on purpose.<br>
+→ <strong>Some capsules carry a small model.</strong> Reading a scanned claim form needs character recognition. The Forge writes code around a small, local, versioned model, declared in the manifest and tested like everything else. "Zero model calls" means zero calls to a large model at run time, not zero machine learning anywhere.<br>
+→ <strong>Generated code still needs owners.</strong> A capsule nobody owns is a liability, however useful it looks. And owners who approve without reading the tests are a rubber stamp, not a control.<br>
+→ <strong>Contracts drift.</strong> When the claims system changes its schema, every capsule bound to it has to be regenerated and retested before the change goes live. That's a discipline, and it costs effort.<br>
+→ <strong>Catalogs sprawl.</strong> A thousand capsules can become a new kind of mess. The Exchange needs curating, merging and retiring.<br>
+→ <strong>The software team changes shape.</strong> Fewer people hand-writing functions, more people writing contracts, reviewing tests and curating the catalog. That needs planning and reskilling, not just a tool.</p>
+<p>And the honest one: this is an architecture I've designed and published, not a product I've seen running across a whole enterprise. I think the pattern is right. Parts of it will be wrong in ways I can't see yet, and I'd like to hear where.</p>
+<p><strong>Tools to try</strong></p>
+<p>The Forge can be built from tools you already know. Coding agents such as Anthropic's Claude Code, OpenAI Codex, Google's Jules and Amazon's Kiro (which works from written specs) can draft the program and the tests. A policy engine like Open Policy Agent can check what data a capsule may touch. LangGraph can run the Forge's steps (draft, test, check, wait for approval) as one flow. Open models work too, if the code must never leave your building.</p>
+<p><strong>The opportunity</strong></p>
+<p>Who pays? Companies with long change backlogs, big model bills and auditors asking "can you reproduce that answer?": insurers, banks, hospital networks, telecoms, airlines, public services.</p>
+<p>What do they buy?<br>
+→ <strong>Forge platforms:</strong> the build environment, with sandboxes, test generation, access checks and approval workflows<br>
+→ <strong>Capsule catalogs:</strong> the internal Exchange, with ownership, versioning, usage and retirement built in<br>
+→ <strong>Contract engineering:</strong> writing and maintaining Data Sphere contracts, which is where most of the real work hides<br>
+→ <strong>Prompt-to-program audits:</strong> finding the routine questions a company sends to a model a million times a month, and turning them into capsules<br>
+→ <strong>FDE services:</strong> engineers who sit with a department for eight weeks and Forge its first 10 to 20 capsules</p>
+<p>The model doesn't need to think about the same question twice. Let it build. Let code run.</p>
+<p>Tag the person in your company who's still waiting on a six-week ticket for a one-sentence rule.</p>
+<p>This is part 1 of 7 in the Compile-Once series. Tomorrow: Your Data Isn't a Lake. It's a Set of Spheres With Contracts.</p>
+<hr>
+<p><strong>Your turn</strong><br>
+<strong>For routine questions in your company: should a model answer every time, or write the program once? Model or program?</strong></p>
+</div>
+<div class="tags"><span>#AgenticAI</span><span>#EnterpriseArchitecture</span><span>#AIArchitecture</span><span>#GenAI</span><span>#SoftwareEngineering</span><span>#CompileOnce</span><span>#AIGovernance</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../agent-just-did-it/"><span>&#8592; Previous</span>&quot;Reorder 200 Units.&quot; The Old Dashboard Said It. The AI Agent Just Did It.</a><a class="next" href="../ai-graded-200-papers/"><span>Next &#8594;</span>An AI Agent Graded 200 Papers Overnight. Who Answers When a Student Fails Unfairly?</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>
