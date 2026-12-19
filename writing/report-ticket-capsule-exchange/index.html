@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why Does Every New Report Still Need a Ticket?</title>
+<meta name="description" content="Monday morning in Sydney. A regional manager at an insurer, I&#x27;ll call her Claire, needs one list before Thursday&#x27;s broker meeting: open claims older than 30 days, grouped by broker, for New South…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/report-ticket-capsule-exchange/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Why Does Every New Report Still Need a Ticket?">
+<meta property="og:description" content="Monday morning in Sydney. A regional manager at an insurer, I&#x27;ll call her Claire, needs one list before Thursday&#x27;s broker meeting: open claims older than 30 days, grouped by broker, for New South…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/report-ticket-capsule-exchange/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/report-ticket-capsule-exchange/C43-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#the-compile-once-enterprise">The Compile-Once Enterprise</a></nav>
+  <div class="eyebrow">Essay · 19 Dec 2026</div>
+  <h1>Why Does Every New Report Still Need a Ticket?</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="C43-1-cover-poster.jpg" alt="Cover: Why Does Every New Report Still Need a Ticket?" width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>Monday morning in Sydney. A regional manager at an insurer, I'll call her Claire, needs one list before Thursday's broker meeting: open claims older than 30 days, grouped by broker, for New South Wales.</p>
+<p>She can't build it. She doesn't have access to the claims system, and she shouldn't. So she does what everyone does. She raises a ticket.</p>
+<p>Ticket #4,812. Estimated start: five weeks.</p>
+<p>It reminded her of the deli counter near her flat. You pull a paper number, 47, and the little red screen says NOW SERVING 12.</p>
+<p>Here's the part that hurts. That exact report already existed. Claims Operations in Melbourne had one. Finance had one for reserve reviews. Compliance in Toronto had one for the regulator. Three versions, built by three different people, giving three slightly different totals. Claire didn't know any of them existed. Nor did the developer who eventually picked up her ticket and built a fourth.</p>
+<p><em>(Claire, the insurer, the ticket numbers and the three copies are illustrative. The pattern isn't. Ask anyone who runs a reporting backlog.)</em></p>
+<p><strong>Here's my uncomfortable claim</strong></p>
+<p>Most of the ticket queue isn't new work. It's lost work.</p>
+<p>We don't have a shortage of people who can build reports. We have a shortage of ways to find what's already built, trust it, and use it.</p>
+<p>Hire more developers and the queue moves faster. It also produces a fifth copy, and a sixth.</p>
+<p>I've been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I've seen the same customer list rebuilt in so many places that nobody could say which one was right. The ticket queue isn't a capacity problem. It's a discovery problem.</p>
+<p><strong>Install it. Don't request it.</strong></p>
+<p>This is part 4 of 7 in the Compile-Once series, an architecture idea I've been working on. The short version: the AI model builds software at build time, and plain code runs it at run time.</p>
+<p>Quick recap for anyone joining today:<br>
+→ <strong>Data Spheres</strong> split company data into bounded domains like Claims, Policy and Billing, each reached through a contract.<br>
+→ <strong>The Forge</strong> is the only place a model runs. It turns a plain-words request into a small, tested program, and a named owner approves it.<br>
+→ <strong>Capsules</strong> are those programs. One business function each, bound to one sphere, same answer every time, zero model calls at run time.</p>
+<p>Today is about where capsules live once they're built: <strong>the Capsule Exchange</strong>.</p>
+<p>Think of it as an app store inside the company. Not for apps, for business functions. "Aged claims by broker." "Premium arrears by region." "Open claims over $50,000 with no adjuster notes." Each one is listed with the things you'd want to know before you trust it:</p>
+<p>→ <strong>Owner:</strong> a named team, and a named person behind it.<br>
+→ <strong>Version:</strong> what changed, and when.<br>
+→ <strong>Tests:</strong> how many, and whether they're passing today.<br>
+→ <strong>Installs:</strong> who else is using it. Usage is the best review there is.<br>
+→ <strong>Spheres:</strong> which data it reads, and through which contract.</p>
+<p>In Claire's world, she opens the Exchange, types "claims by broker", and sees Melbourne's capsule at the top. 37 teams use it. 42 tests, all green. She installs it, sets the region to New South Wales, and has her list before her coffee's cold.</p>
+<p>Installing doesn't copy the code. It gives her team a governed way to run the same capsule, inside the permissions her role already has. If she isn't allowed to see a broker's data, installing doesn't change that.</p>
+<figure><img src="C43-2-in-article-exchange-listing.jpg" alt="Caption: What Claire sees when she searches. Three capsules, each with an owner, a version, tests, installs and the spheres it reads. The amber parts were built in the Forge. Nobody raised a ticket." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: What Claire sees when she searches. Three capsules, each with an owner, a version, tests, installs and the spheres it reads. The amber parts were built in the Forge. Nobody raised a ticket.</figcaption></figure>
+
+<p><strong>And when nothing fits?</strong></p>
+<p>Then she makes a request, and it goes to the Forge instead of a queue. The model drafts the program and its tests from the sphere's contract. Before it writes anything new, the Forge agent searches the Exchange for near-matches and asks: "Is this one of these with a different filter?" Often it is.</p>
+<p>If it isn't, the new capsule gets built, tested, approved and listed. The next person with the same need finds it.</p>
+<p><strong>Every request that's fulfilled should make the next request unnecessary.</strong> Today, every report ticket closed makes the next one more likely, because nobody can find the last one.</p>
+<figure><img src="C43-4-in-article-install-not-request.gif" alt="Caption: Search, find, install, run. The report appears in seconds and the ticket queue drops by one. Figures are illustrative." width="1000" height="625" loading="lazy" decoding="async"><figcaption>Caption: Search, find, install, run. The report appears in seconds and the ticket queue drops by one. Figures are illustrative.</figcaption></figure>
+
+<p><strong>Where AI agents fit</strong></p>
+<p>AI agents become customers of the Exchange too.</p>
+<p>Say a claims assistant agent gets asked "Which brokers have the most claims open past 30 days?" The old way, it writes a fresh query against the database every time, and every answer is a small gamble. The Compile-Once way, it searches the Exchange, finds the capsule, and calls it. The agent decides <em>what</em> to run. The code decides <em>the answer</em>.</p>
+<p>That's the series in one line. Agents and models do the building, the choosing and the explaining. Tested code does the counting.</p>
+<p><strong>A capsule has a life, not just a launch</strong></p>
+<p>An app store without retirement becomes a junk drawer. So every capsule has a life cycle, and the Exchange tracks each stage:</p>
+<ol>
+<li><strong>Built</strong> in the Forge, with its tests.</li>
+<li><strong>Approved</strong> by a named owner who read those tests.</li>
+<li><strong>Installed</strong> by teams who need it. Usage grows.</li>
+<li><strong>Versioned</strong> when a rule or a contract changes. The Forge regenerates it, the old tests and the new ones run, and the previous version stays available for rollback.</li>
+<li><strong>Deprecated</strong> when a better capsule replaces it. Installers get a notice and a date.</li>
+<li><strong>Retired</strong> when it has no owner or no usage. It leaves the Exchange, however useful it once looked.</li>
+</ol>
+<figure><img src="C43-3-in-article-capsule-life.jpg" alt="Caption: One capsule&#x27;s life, from build to retirement. The line is usage. The amber steps are where the Forge does the work; the rest are people deciding. Illustrative." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: One capsule&#x27;s life, from build to retirement. The line is usage. The amber steps are where the Forge does the work; the rest are people deciding. Illustrative.</figcaption></figure>
+
+<p><strong>This idea isn't new. The application is.</strong></p>
+<p>I want to be fair about where this comes from. Developers have had internal catalogs for years. Spotify built Backstage, open-sourced it in 2020 and gave it to the Cloud Native Computing Foundation the same year. Today it's one of the most widely used open frameworks for internal developer portals, and its heart is a software catalog: every service listed with an owner. Microsoft's Power Platform has a catalog (still in preview) where makers share and install templates and components inside their organization, with approvals.</p>
+<p>The Capsule Exchange borrows that habit and points it at business functions, with tests, owners and data contracts in every listing, and with the model doing the building so the catalog can actually keep up.</p>
+<p><strong>The new job behind the Exchange</strong></p>
+<p>Someone has to look after the store. I'd call this person the <strong>Exchange curator</strong>. In some companies it'll sit with an <strong>AgentOps Engineer</strong>, the person who runs AI agents and their outputs in production the way an ops team runs servers. The titles are still settling, and I may be naming it wrong.</p>
+<p>The work is clear, though. Watch usage. Spot near-duplicates and merge them. Chase owners when people move teams. Retire what nobody runs. Make search find "stale claims" when someone types "aged claims". Part librarian, part product manager, part ops.</p>
+<p><strong>The hard parts (please don't skip this)</strong></p>
+<p>→ <strong>Catalog sprawl is the new backlog.</strong> A thousand capsules can be as confusing as a thousand reports. Without curation, you've moved the mess, not removed it.<br>
+→ <strong>Search is harder than it looks.</strong> People describe the same need in very different words. If search fails, people build again.<br>
+→ <strong>Trust crosses team lines slowly.</strong> Will Finance run a capsule owned by Claims? Only if the tests and the owner are visible, and the numbers match what Finance already believes.<br>
+→ <strong>New versions can break the teams that installed them.</strong> Pinning versions, giving notice, and keeping the old one for rollback are not optional.<br>
+→ <strong>Incentives favor building.</strong> In most companies you get credit for shipping something new, not for reusing something old. If that doesn't change, the Exchange won't either.<br>
+→ <strong>Some questions still need a model.</strong> "Why are Queensland claims slower this month?" isn't a capsule. Route it to a model on purpose, with a person accountable for the answer.<br>
+→ <strong>Contracts drift.</strong> When the claims system changes, every capsule bound to that sphere gets regenerated and retested. That's work, and it needs a budget.</p>
+<p><strong>The opportunity</strong></p>
+<p>Who pays for this? Every COO and CIO with a reporting backlog measured in months, and every head of data who's been asked "which number is right?" one time too many.</p>
+<p>What gets built:<br>
+→ <strong>Exchange platforms:</strong> catalog, manifest, usage, versions and install, for business functions rather than developer services.<br>
+→ <strong>Duplicate harvesting:</strong> services that scan existing reports and queries, find the near-copies, and turn the best one into a capsule with tests.<br>
+→ <strong>Curation as a service:</strong> an Exchange curator or AgentOps team for companies that can't staff one yet.<br>
+→ <strong>Forge-to-Exchange pipelines:</strong> so every approved capsule is listed automatically, with its owner and tests.</p>
+<p><strong>Tools to try</strong></p>
+<p>→ <strong>Backstage</strong> (open source, CNCF) for the catalog pattern and how owners and metadata are kept.<br>
+→ <strong>Microsoft Power Platform catalog</strong> to see "share and install inside the organization" with approvals.<br>
+→ <strong>Claude Code, OpenAI Codex or Gemini Code Assist</strong> to have a model draft a small function and its tests from a plain-words spec.<br>
+→ <strong>LangGraph or the OpenAI Agents SDK</strong> to build a Forge agent that searches for near-matches before it builds anything new.<br>
+→ <strong>Amazon Bedrock AgentCore</strong> to run agents that call capsules as tools, with a gateway and logs.</p>
+<p><strong>Pick a side:</strong> you find a capsule that's 90% of what you need. Install and adjust, or build your own? <strong>Install or build?</strong></p>
+<p>Tag the person in your company who has built the same report three times, for three different teams.</p>
+<p>This is part 4 of 7 in the Compile-Once series. Tomorrow: <em>Six Small Programs. Five Data Sources. 3.8 Seconds. Zero Model Calls.</em></p>
+<p><strong>How many of your open tickets are for something that already exists somewhere in your company?</strong></p>
+</div>
+<div class="tags"><span>#CompileOnce</span><span>#AgenticAI</span><span>#EnterpriseArchitecture</span><span>#AIAgents</span><span>#AgentOps</span><span>#DataStrategy</span><span>#DigitalTransformation</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../pilot-saved-400-hours/"><span>&#8592; Previous</span>Your AI Pilot Saved 400 Hours. Your Budget Didn&#x27;t Move.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>

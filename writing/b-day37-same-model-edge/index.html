@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Same Model. Same Price. Their AI Agents Still Win.</title>
+<meta name="description" content="Two home-goods retailers. One in Austin, one in London. Similar size, similar stores, similar customers. In the same month last year, both launched an AI agent for customer service. Both picked the…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/b-day37-same-model-edge/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Same Model. Same Price. Their AI Agents Still Win.">
+<meta property="og:description" content="Two home-goods retailers. One in Austin, one in London. Similar size, similar stores, similar customers. In the same month last year, both launched an AI agent for customer service. Both picked the…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/b-day37-same-model-edge/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/b-day37-same-model-edge/B-day37-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../problem-and-solution/">Problem and Solution</a><span>/</span><a href="../problem-and-solution/#running-ai-in-production">Running AI in production</a></nav>
+  <div class="eyebrow">Problem and Solution · 19 Dec 2026</div>
+  <h1>Same Model. Same Price. Their AI Agents Still Win.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="B-day37-1-cover-poster.jpg" alt="Cover: Same Model. Same Price. Their AI Agents Still Win." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>Two home-goods retailers. One in Austin, one in London. Similar size, similar stores, similar customers.</p>
+<p>In the same month last year, both launched an AI agent for customer service. Both picked the same foundation model, on the same pricing tier. Both CEOs gave the same speech at the all-hands: "We're an AI company now."</p>
+<p>Twelve months later, the Austin agent settles 68% of return requests on its own, start to finish. The London agent settles 31%. The rest go to a person, usually after the customer has explained everything twice.</p>
+<p>Austin's repeat-purchase rate went up. London's support costs went up.</p>
+<p>Same model. Same price. Different score.</p>
+<p><em>(Both retailers and every number in this story are illustrative. I've seen versions of it in very different industries.)</em></p>
+<p><strong>The problem: everyone has the same engine now</strong></p>
+<p>A few years ago, having access to a strong model felt like an advantage. It isn't anymore.</p>
+<p>→ Stanford's 2026 AI Index found that, as of March 2026, the top four model providers on the Arena leaderboard, where people vote on answers side by side, sat within 25 points of each other. The best open-weight model was about 3% behind the best closed one.<br>
+→ The price of a given level of capability keeps falling. In 2024, Guido Appenzeller at Andreessen Horowitz estimated the cost of an LLM at the same performance was dropping about 10 times a year, while saying himself the rate could slow.</p>
+<p>So your competitor can get your model tomorrow, with a credit card. If your AI strategy is "we picked the best model", it's a strategy anyone can copy by Friday.</p>
+<p>Here's my claim, and I know some people will disagree: <strong>the model is the least defensible thing in your AI stack. You don't even own it.</strong></p>
+<p><strong>So where did Austin's edge come from?</strong></p>
+<p>Not from a better prompt. I asked myself what Austin had that London didn't, and it came down to five layers built around the same model.</p>
+<p>→ <strong>1. Their own data.</strong> Austin connected the agent to eight years of orders, returns, delivery exceptions and product defects. When a customer says "the lamp arrived cracked", the agent knows it's the third cracked lamp from that supplier this month. London's agent had the FAQ page.<br>
+→ <strong>2. Workflows it can actually finish.</strong> Austin rewired the returns process so the agent could issue a label and a refund up to a set limit, and book a pickup. London's agent could only say "I've passed this to our team."<br>
+→ <strong>3. Their own evaluation set.</strong> Austin collected 400 real conversations, hard ones included, with what a great answer looks like. Every change to the agent runs against them before it ships. London tested by "trying a few things".<br>
+→ <strong>4. A feedback loop.</strong> Every week, store staff flag the agent's worst answers. Those become new test cases and new rules. Month by month, it gets less wrong. London's agent is the same as on launch day.<br>
+→ <strong>5. Distribution.</strong> Austin put the agent on the order page and in the app, where people already are when something goes wrong. London's sits behind a "Help" link three clicks deep.</p>
+<p>None of these is exciting on its own. Together, they compound.</p>
+<figure><img src="B-day37-2-in-article-edge-stack.jpg" alt="Caption: The edge stack. The model at the bottom is the same for everyone. Everything above it is yours, and that&#x27;s where the score comes from." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: The edge stack. The model at the bottom is the same for everyone. Everything above it is yours, and that&#x27;s where the score comes from.</figcaption></figure>
+
+<p><strong>The copy test</strong></p>
+<p>Here's a test I now use with leadership teams. For each layer, ask: <strong>could a competitor copy this in 90 days?</strong></p>
+<p>→ The model: yes, in a day.<br>
+→ The prompt: yes, in a week. It can even leak.<br>
+→ Your data: no. Eight years of returns don't download.<br>
+→ Your workflows: mostly no. They depend on your systems, your permissions and your people agreeing to change.<br>
+→ Your evaluation set: no. It's your hard cases, labeled by people who know your customers.<br>
+→ Your feedback loop: no. Its value is time, and they started later.<br>
+→ Your distribution: rarely. Habits take years to move.</p>
+<p>If every answer on your list is "yes", you don't have an AI advantage. You have an AI subscription.</p>
+<figure><img src="B-day37-3-in-article-copy-test.jpg" alt="Caption: The copy test. Score your own AI agents layer by layer. Every &quot;No&quot; is an edge. Save it for your next strategy meeting." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: The copy test. Score your own AI agents layer by layer. Every &quot;No&quot; is an edge. Save it for your next strategy meeting.</figcaption></figure>
+
+<p><strong>Who does the wiring</strong></p>
+<p>Layers 2 to 4 need a kind of engineer most companies don't have yet. The name getting traction is <strong>forward deployed engineer</strong>, or FDE: an engineer who sits with the business team, learns how the work really happens, and wires the model into those workflows, data and checks. Less "build a platform", more "make it work on Tuesday at the returns desk". The title is still settling, and plenty of people do this job under other names.</p>
+<p>In my story, Austin had two of them sitting with the returns team for six weeks. London had a vendor's integration guide.</p>
+<figure><img src="B-day37-4-in-article-quarterly-race.gif" alt="Caption: Two identical agents, one race. Each quarter, one gets a new layer: data, then workflows, then evals, then a feedback loop. The other stays where it started. Illustrative." width="1000" height="625" loading="lazy" decoding="async"><figcaption>Caption: Two identical agents, one race. Each quarter, one gets a new layer: data, then workflows, then evals, then a feedback loop. The other stays where it started. Illustrative.</figcaption></figure>
+
+<p><strong>The hard parts</strong></p>
+<p>→ <strong>Data is messy.</strong> Eight years of returns also means eight years of wrong codes and free-text notes. Cleaning it is slow, unglamorous work.<br>
+→ <strong>Workflows are politics, not tech.</strong> Letting an agent issue refunds means someone in finance agrees to a limit and owns the risk. That conversation takes longer than the code.<br>
+→ <strong>Feedback loops can learn the wrong thing.</strong> If staff only flag rude answers, the agent gets polite and still wrong. Someone has to watch what's being learned.<br>
+→ <strong>Models still leap.</strong> A new model can jump ahead for a quarter, and you should be able to switch. The edge is the system, so build it so the model underneath can be swapped.<br>
+→ <strong>Small firms can't out-data a giant.</strong> Go narrow instead. A deep edge in one niche beats a shallow one everywhere.<br>
+→ <strong>Customer data comes with duties.</strong> Using it to make an agent better has to fit privacy law and what your customers agreed to.<br>
+→ <strong>I could be wrong about the timing.</strong> If one lab pulls far ahead for a long stretch, the model matters more again. I don't think that's the likely path, but I'd be lying if I said I was sure.</p>
+<p><strong>Who should act</strong></p>
+<p>→ <strong>CEOs:</strong> ask one question at the next review: "Which parts of our AI would a competitor need more than 90 days to copy?" If the answer is a model name, push back.<br>
+→ <strong>Strategy and product heads:</strong> budget for evals and feedback loops as part of the product, not as a project that ends at launch.<br>
+→ <strong>COOs and operations leaders:</strong> pick one workflow and let the agent finish it end to end, within limits you set.<br>
+→ <strong>CIOs and heads of AI:</strong> put the model behind one gateway, so changing models is a config change, not a rebuild. Then spend your energy above that line.</p>
+<p><strong>The opportunity</strong></p>
+<p>The money in this wave won't go only to the model labs. It goes to whoever builds the layers above them:<br>
+→ <strong>FDE teams and services</strong> that sit inside a business and wire agents into real workflows.<br>
+→ <strong>Evaluation-set building:</strong> turning a company's hard cases into test suites that catch regressions before customers do.<br>
+→ <strong>Feedback-loop operations:</strong> the weekly routine of flagging, labeling and retesting, done as a service.<br>
+→ <strong>Tools that make the stack portable:</strong> gateways, eval runners and tracing that work across OpenAI, Anthropic Claude, Google Gemini, Microsoft, AWS Bedrock and open models alike. Langfuse, Google's Vertex AI evaluation service and Microsoft Foundry's evaluations are all worth a look.</p>
+<hr>
+<p>Everyone can rent the engine. Not everyone builds the car.</p>
+<p>Tag the person in your company who still thinks choosing the model was the strategy.</p>
+<p><strong>Your turn</strong><br>
+<strong>Where will your edge come from in 2027: the model, or the system around it?</strong></p>
+</div>
+<div class="tags"><span>#AIStrategy</span><span>#AgenticAI</span><span>#AIAgents</span><span>#Leadership</span><span>#CustomerExperience</span><span>#DigitalTransformation</span><span>#FDE</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../b-day36-open-vs-paid-model/"><span>&#8592; Previous</span>Open Model or Paid API? Both Teams Were Sure. Both Were Wrong.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>
