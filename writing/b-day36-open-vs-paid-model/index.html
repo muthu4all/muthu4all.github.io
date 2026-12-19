@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open Model or Paid API? Both Teams Were Sure. Both Were Wrong.</title>
+<meta name="description" content="Two teams. Two cities. The same month last year. In São Paulo, a health-tech team made the call in one meeting. &quot;We&#x27;ll use the best paid API. Why would we host anything?&quot; They shipped a…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/b-day36-open-vs-paid-model/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Open Model or Paid API? Both Teams Were Sure. Both Were Wrong.">
+<meta property="og:description" content="Two teams. Two cities. The same month last year. In São Paulo, a health-tech team made the call in one meeting. &quot;We&#x27;ll use the best paid API. Why would we host anything?&quot; They shipped a…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/b-day36-open-vs-paid-model/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/b-day36-open-vs-paid-model/B-day36-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../problem-and-solution/">Problem and Solution</a><span>/</span><a href="../problem-and-solution/#running-ai-in-production">Running AI in production</a></nav>
+  <div class="eyebrow">Problem and Solution · 18 Dec 2026</div>
+  <h1>Open Model or Paid API? Both Teams Were Sure. Both Were Wrong.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="B-day36-1-cover-poster.jpg" alt="Cover: Open Model or Paid API? Both Teams Were Sure. Both Were Wrong." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>Two teams. Two cities. The same month last year.</p>
+<p>In São Paulo, a health-tech team made the call in one meeting. "We'll use the best paid API. Why would we host anything?" They shipped a patient-support assistant in six weeks. The demo was beautiful.</p>
+<p>In Toronto, an insurance team made the opposite call, just as fast. "Our data never leaves our building." They downloaded an open-weight model, rented GPUs and started building.</p>
+<p>Both were sure. Both were wrong.</p>
+<p>Eight months later, the São Paulo team was rebuilding. Their biggest client, a hospital group, wrote a new clause into the renewal: patient data processed only in approved locations, with a list of every place it goes. And the monthly bill had grown faster than the number of patients using the assistant.</p>
+<p>The Toronto team was rebuilding too. They'd spent four months on drivers, memory limits, autoscaling and a 2 AM pager. The model was fine on simple questions and weak on the contract wording that mattered. And the business users? They'd quietly started pasting contracts into a public chatbot, because the in-house one was slow.</p>
+<p>Two teams. Two rebuilds. Two leaders who had to stand in front of their boards and explain why.</p>
+<p><em>(Both teams are illustrative, built from patterns I keep seeing. The rebuilds aren't rare.)</em></p>
+<p><strong>The problem: a belief, not a decision</strong></p>
+<p>Neither team chose a model. They chose a side.</p>
+<p>One side says paid APIs are better, so use them for everything. The other says open models are safer and cheaper, so host everything yourself. Both are partly true. Both turn into a trap the moment you apply them to every use case at once.</p>
+<p>Here's my contrarian claim: <strong>"open or paid?" is the wrong question. The right question is "for which job?", and the answer is usually both.</strong></p>
+<p><strong>What's actually true in late 2026</strong></p>
+<p>The options are wider than most debates admit.</p>
+<p>→ Open-weight models are now serious contenders. Meta's Llama, Mistral, Alibaba's Qwen, DeepSeek, Google's Gemma, and since August 2025, OpenAI's own gpt-oss-120b and gpt-oss-20b, released under the Apache 2.0 license.</p>
+<p>→ "Open" doesn't have to mean "self-hosted". Amazon Bedrock added 18 fully managed open-weight models in a single batch in December 2025. Microsoft offered gpt-oss on Azure AI Foundry from launch day, and Google's Vertex AI serves open models as managed APIs too.</p>
+<p>→ You can still run them yourself: Ollama for a laptop test, vLLM to serve them on your own GPUs.</p>
+<p>→ "Open" licenses differ. Apache 2.0 for gpt-oss, Qwen3 and the Mistral 3 family, MIT for DeepSeek-R1, and Meta's own community license for Llama, with conditions you should read before you ship.</p>
+<p>So there aren't two options. There are at least four: a paid API, an open model managed by your cloud, an open model you run yourself, and a mix behind one gateway.</p>
+<p><strong>The solution: five questions, asked per use case</strong></p>
+<p>Before anyone picks a side, ask these five questions about one use case at a time. Not about "our AI strategy". About this job.</p>
+<figure><img src="B-day36-2-in-article-five-axis-scorecard.jpg" alt="Caption: Five axes, three ways to run a model. Illustrative scores. The hybrid looks strongest, and it&#x27;s also the one with the most moving parts." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: Five axes, three ways to run a model. Illustrative scores. The hybrid looks strongest, and it&#x27;s also the one with the most moving parts.</figcaption></figure>
+
+<ol>
+<li>
+<p><strong>Data sensitivity.</strong> Where is this data allowed to go, by law and by contract? In Brazil, the LGPD has rules on sending personal data abroad, and the data protection authority issued detailed transfer rules in August 2024. Your client contracts may be stricter than the law.</p>
+</li>
+<li>
+<p><strong>Cost at volume.</strong> How many calls a month, a year from now? At low volume a paid API is almost always cheaper than GPUs you have to keep busy. At high, steady volume the math can flip. Do it with your own numbers, not anyone's chart, including mine.</p>
+</li>
+<li>
+<p><strong>Quality needed.</strong> What does a wrong answer cost here? Test the candidates on 200 of your own real examples. Leaderboards tell you about the leaderboard.</p>
+</li>
+<li>
+<p><strong>Control and latency.</strong> Do you need to pin one model version for years for audit? Run offline? Answer in under 200 milliseconds? Those push toward models you control.</p>
+</li>
+<li>
+<p><strong>Team skills.</strong> Who's on call at 2 AM when the GPU node dies? If the honest answer is "nobody", self-hosting is a hope, not a plan.</p>
+</li>
+</ol>
+<figure><img src="B-day36-3-in-article-five-questions-path.jpg" alt="Caption: Answer the five questions for one use case. If four or five lean the same way, go that way. If they split, run both behind one gateway." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: Answer the five questions for one use case. If four or five lean the same way, go that way. If they split, run both behind one gateway.</figcaption></figure>
+
+<p><strong>What it looks like in practice</strong></p>
+<p>Take three common use cases through the questions.</p>
+<p>→ Customer chat on public product questions. The data can leave, quality and tone matter, the team is small. Paid API.</p>
+<p>→ Contract review on confidential client documents. The data can't leave your boundary, the version has to be pinned for audit, and an open model passed your 200-clause test. An open model you control, either self-hosted or managed inside your own cloud account and region.</p>
+<p>→ An internal code assistant. Huge volume of small completions that need to be instant, plus a few hard refactors a day that need the strongest model you can get. Both, behind one gateway: a small open model for the fast, frequent work and a paid API for the hard cases.</p>
+<figure><img src="B-day36-4-in-article-three-use-cases.gif" alt="Caption: Three use cases drop through the same five questions and land in three different places. Illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)" width="1000" height="625" loading="lazy" decoding="async"><figcaption>Caption: Three use cases drop through the same five questions and land in three different places. Illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)</figcaption></figure>
+
+<p>The gateway is the quiet hero here. One front door for every model call: routing, logging, cost limits, fallbacks, and a way to swap the model behind it without rewriting the apps in front of it. Open-source LiteLLM, Azure API Management's AI gateway features and Cloudflare AI Gateway all do versions of this.</p>
+<p>I've been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I've watched this exact argument play out with databases, with operating systems and with cloud. The teams that won never picked a religion. They picked a front door that let them change their mind.</p>
+<p>Pick a side, just for fun: <strong>if you had to bet your 2027 budget on one, open or paid?</strong> Then read the next section before you answer.</p>
+<p><strong>The hard parts</strong></p>
+<p>→ Your own test set takes weeks to build. Two hundred real examples with right answers, checked by people who know the work. Most teams skip this and then argue from benchmarks.</p>
+<p>→ Models change every few months. The model you picked in June is old by December. A gateway makes switching cheap, but you still have to rerun your tests every time.</p>
+<p>→ Self-hosting has costs nobody puts in the slide: GPUs sitting idle at night, upgrades, security patches, and the people who know how to do all of it.</p>
+<p>→ Paid APIs have costs nobody puts in the slide either: price changes, model retirement dates, rate limits on launch day, and a contract your lawyers have to read.</p>
+<p>→ Hybrid isn't free. Two kinds of models means two sets of tests, two ways to fail, and a gateway that now needs an owner.</p>
+<p>→ "Open" doesn't mean "safe". If you log every prompt to a shared bucket, your self-hosted model leaks just as well as anyone's API.</p>
+<p>And the honest one: I don't know where prices and quality go next year. Nobody does. That's exactly why the decision should be cheap to change.</p>
+<p><strong>Who should act, and the opportunity</strong></p>
+<p>→ CTOs and heads of AI: stop the "open vs paid" debate at the strategy level. Make the five questions a one-page form for every new use case.</p>
+<p>→ Platform teams: put a gateway in front of every model call before the second model arrives, not after the tenth.</p>
+<p>→ Risk and legal: give the platform team a clear data map. Which data classes can go where. That's question 1 answered for everyone.</p>
+<p>A new role is taking shape around that gateway. Some companies call it an AgentOps Engineer: the person who runs AI models and agents in production the way SREs run services. They own the routing rules, the test sets, the cost limits and the fallbacks. The titles are still settling.</p>
+<p>There's real work to be paid for here:<br>
+→ Model bake-offs on a client's own data, with a written recommendation per use case<br>
+→ Gateway setup and routing policy, done once and done properly<br>
+→ Managed open-model hosting inside a client's own region, for companies that need control but don't want the 2 AM pager<br>
+→ Evaluation sets as a product, per industry: 200 real cases with checked answers<br>
+→ AgentOps as a service for companies too small to hire one</p>
+<p>The model is a component, not a religion.</p>
+<hr>
+<p>Tag the person in your team who was completely sure. Ask them which of the five questions they answered first.</p>
+<p><strong>Your turn</strong><br>
+<strong>Which question did your team skip: data, cost, quality, control or skills?</strong></p>
+</div>
+<div class="tags"><span>#GenerativeAI</span><span>#OpenSourceAI</span><span>#LLM</span><span>#AIStrategy</span><span>#AIGateway</span><span>#AgentOps</span><span>#CTO</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../b-day35-ai-policy-pdf/"><span>&#8592; Previous</span>Your AI Policy Is a PDF. Your AI Agent Has Never Read It.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>

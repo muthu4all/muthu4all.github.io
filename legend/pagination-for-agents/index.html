@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pagination · The Legend · Architecture Atlas</title>
+<meta name="description" content="Tell the agent there is more, and make it fetch the rest or say what it skipped.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/pagination-for-agents/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Pagination · The Legend · Architecture Atlas">
+<meta property="og:description" content="Tell the agent there is more, and make it fetch the rest or say what it skipped.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/pagination-for-agents/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#keep-it-correct">Keep it correct</a></div>
+  <h1>Pagination</h1>
+  <p class="lg-tags"><span class="lg-badge lg-worse">Worse with agents</span><span class="lg-depth" title="One screen: the failure, the owner, the symptoms and a review question.">Card</span></p>
+  <p class="lede">Tell the agent there is more, and make it fetch the rest or say what it skipped.</p>
+  <section class="card-section"><h2>Classic</h2><p>A long list comes back one page at a time, with a page number or cursor saying where the next page starts, so neither side moves millions of rows at once.</p></section><section class="card-section"><h2>Agent</h2><p>Unless the response says plainly there's more, a first page reads like the whole answer to an agent; the tool should fetch the rest in code, or return a count or has-more flag the answer must carry.</p></section><section class="card-section"><h2>Failure moment</h2><p>100 of 412 records made it into the reply. Norrvik Telecom's privacy agent in Stockholm was answering a customer in Lisbon who had asked for every record held about her. The search tool returned its first page, a cursor and a success code; the agent never asked for page two, and its letter said "this is everything we hold." The test fixture had 40 records and the dashboard counted letters sent, not records found; the gap surfaced when her lawyer asked about her 2023 billing disputes. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>The privacy lead, or the data protection officer where there is one, signs off on what "everything" means for each kind of request and won't accept a search tool that can't say whether it returned all of it.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>The agent's answer stops at a round number: 20, 50, 100.</li>
+<li>The source system finds more than the agent reported.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../context-window-limits/">Context window limits</a>: the model can't hold everything at once; pagination is the API sending part of a list on purpose.</li>
+<li><a href="../recall-vs-precision/">Recall vs precision</a>: how many of the relevant items a search finds, and how much noise came with them; pagination can drop results the search already found.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>When a tool returns part of a list, how does the answer show it's partial, and what makes the agent fetch the rest?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li>Designed for Agents · D20 · posts 12 Jan</li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Keep it correct</h2><ul><li><a href="../cache-invalidation/">Cache invalidation strategies</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../idempotency/">Idempotency and data locality</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../rag-pattern/">RAG and retrieval</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../verifier-gate/">Verifier Gate (generator and verifier)</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../compaction-note/">Compaction Note</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../sub-agent-isolation/">Sub-agents for context isolation</a><span class="lg-badge lg-different">Different with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reasoning models and effort per task · The Legend · Architecture Atlas</title>
+<meta name="description" content="Reasoning effort is a per-task dial on cost and latency, set by evals rather than once for the whole app.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/reasoning-effort/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Reasoning models and effort per task · The Legend · Architecture Atlas">
+<meta property="og:description" content="Reasoning effort is a per-task dial on cost and latency, set by evals rather than once for the whole app.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/reasoning-effort/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#keep-it-running">Keep it running</a></div>
+  <h1>Reasoning models and effort per task</h1>
+  <p class="lg-tags"><span class="lg-badge lg-different">Different with agents</span><span class="lg-depth" title="One screen: the failure, the owner, the symptoms and a review question.">Card</span></p>
+  <p class="lede">Reasoning effort is a per-task dial on cost and latency, set by evals rather than once for the whole app.</p>
+  <section class="card-section"><h2>Classic</h2><p>Reasoning models spend extra tokens thinking before they answer, and most providers let you set how much, as an effort or thinking level, trading cost and waiting time for depth.</p></section><section class="card-section"><h2>Agent</h2><p>Because an agent's calls range from trivial to hard, effort belongs to each kind of task, set at the lowest level that passes that task's evals and pinned in the release like the prompt and the model.</p></section><section class="card-section"><h2>Failure moment</h2><p>38 seconds to answer "When does the library close?" Quillmoor College's study assistant in Edinburgh ran every question at the highest effort, because that had won the demo on calculus proofs. Students stopped waiting, and by week three the term's model budget was gone, so IT switched the whole app to the lowest level. The weekly eval set held only short-answer questions, so the drop first showed up in a tutor's marking: the same wrong method in 40 homework sets. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>Each kind of task gets its effort setting signed off by an AI evaluation engineer (the title is still settling) after a sweep, measured against the course lead's idea of a good worked solution.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>Easy questions take as long as hard ones.</li>
+<li>Hard tasks get worse right after a cost cut.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../token-budget/">Token budget per request</a>: a hard cap on what one request may spend; effort asks the model to reason more or less within it.</li>
+<li><a href="../model-settings/">Temperature and sampling settings</a>: how random the model's word choices are; effort is how much it reasons first.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>For each kind of task your agent handles, which effort level does it use, and which eval says that's enough?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/agent-motifs/cheapest-capable-router/">Cheapest-Capable Router, Agent Motif M7</a></li>
+<li>Designed for Agents · D36 · posts 28 Jan</li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Keep it running</h2><ul><li><a href="../small-vs-large-models/">Small vs large models</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../model-gateway/">Model gateway</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../cheap-model-routing/">Routing easy work to cheaper models</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../fallback-models/">Fallback models and providers</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../tracing-prompt-logs/">Tracing and prompt logs</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../graceful-degradation/">Graceful degradation</a><span class="lg-badge lg-different">Different with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

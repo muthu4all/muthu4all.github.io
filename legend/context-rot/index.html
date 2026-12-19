@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Context rot · The Legend · Architecture Atlas</title>
+<meta name="description" content="Accuracy falls as the input grows, even well inside the context window.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/context-rot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Context rot · The Legend · Architecture Atlas">
+<meta property="og:description" content="Accuracy falls as the input grows, even well inside the context window.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/context-rot/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#keep-it-correct">Keep it correct</a></div>
+  <h1>Context rot</h1>
+  <p class="lg-tags"><span class="lg-badge lg-worse">Worse with agents</span><span class="lg-depth" title="One screen: the failure, the owner, the symptoms and a review question.">Card</span></p>
+  <p class="lede">Accuracy falls as the input grows, even well inside the context window.</p>
+  <section class="card-section"><h2>Classic</h2><p>A program finds a field in a 2,000-page file as accurately as in a two-page one; length costs it time, not correctness.</p></section><section class="card-section"><h2>Agent</h2><p>Chroma's Context Rot study (Jul 2025) found that LLM performance gets less reliable as input length grows, even on simple tasks, so an agent that keeps appending tool output and notes slips as its session goes on, well before it reaches the context window's limit.</p></section><section class="card-section"><h2>Failure moment</h2><p>A hospital in Leeds gave its discharge-summary agent every note from a patient's stay. For a four-day stay that worked. For one 38-day stay, inside the model's window, the summary listed as current an anticoagulant stopped on day 12 after a bleed, and the family doctor continued it on repeat. The pilot dashboard showed one accuracy average across all discharges, and long stays were 3% of them but carried most of the medication changes. A community pharmacist caught it at the next repeat. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>The hospital's clinical safety officer signs off the longest input the agent may summarize in one pass, and the rule that the medication list comes from the prescribing system, never from the notes.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>Answers get worse as a chat or an agent run gets longer.</li>
+<li>Facts from the middle of a long input go missing.</li>
+<li>Long cases fail more often than short ones in the same eval.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../context-window-limits/">Context window limits</a>: the hard cap where input gets cut off; context rot starts far below it.</li>
+<li><a href="../long-context-vs-rag/">Long context vs retrieval</a>: the design choice; context rot is one of the costs on the long-context side.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>How does your agent score on your longest real inputs, not your typical ones?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/agent-motifs/system-words/#context-rot">System words for AI agents: context rot</a></li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Keep it correct</h2><ul><li><a href="../context-window-limits/">Context window limits</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../context-engineering/">Context engineering (the context stack)</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../structured-outputs/">Structured outputs and schemas</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../query-rewriting/">Query rewriting and decomposition</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../citation-grounding/">Citation grounding</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../index-freshness/">Index freshness, edits and deletes</a><span class="lg-badge lg-worse">Worse with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

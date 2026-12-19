@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Write-heavy and event-driven · The Legend · Architecture Atlas</title>
+<meta name="description" content="Agents write like firehoses; absorb writes with logs and queues.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/write-heavy-event-driven/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Write-heavy and event-driven · The Legend · Architecture Atlas">
+<meta property="og:description" content="Agents write like firehoses; absorb writes with logs and queues.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/write-heavy-event-driven/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#keep-it-flowing">Keep it flowing</a></div>
+  <h1>Write-heavy and event-driven</h1>
+  <p class="lg-tags"><span class="lg-badge lg-worse">Worse with agents</span><span class="lg-depth" title="One screen: the failure, the owner, the symptoms and a review question.">Card</span></p>
+  <p class="lede">Agents write like firehoses; absorb writes with logs and queues.</p>
+  <section class="card-section"><h2>Classic</h2><p>Write-heavy systems put an append-only log or a queue in front of the database, so writers append quickly and consumers apply the changes at a pace the database can take.</p></section><section class="card-section"><h2>Agent</h2><p>Agents write far more often than people do, and a queue only absorbs bursts: if they write faster than consumers apply, on average, the backlog grows all day while every database chart stays green.</p></section><section class="card-section"><h2>Failure moment</h2><p>"Shift taken" was what 1,100 riders saw on their phones one Friday evening. A grocery-delivery platform in Jakarta had its scheduling agents send every shift offer, hold and release through a queue, to protect an old database. On busy days the agents wrote about twice as fast as the consumer could apply, and from midday the backlog grew until, by 18:00, it was five hours deep. The app read the table, so released shifts still showed as taken, and riders lost the evening's best-paid slots. The alerts watched the database, calm because the queue was doing its job, and nothing watched the age of the oldest message. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>The platform's data engineer pages on consumer lag in minutes and sizes consumers for the agents' sustained rate; the rider operations lead decides which writes, such as a released shift, go first.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>The queue grows all day and drains only overnight.</li>
+<li>People see a state that changed hours ago.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../message-queues/">Message queues</a>: the broker that holds the writes; this card is sizing the consumers for the agents' sustained write rate, not just their bursts.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>How old is the oldest unapplied write right now, and who gets paged when it passes ten minutes?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/agent-motifs/pressure-valve/">Pressure Valve, Agent Motif M15: the next step, when consumers can't catch up</a></li>
+<li>Designed for Agents · D11 · posts 3 Jan</li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Keep it flowing</h2><ul><li><a href="../rate-limiting/">Rate limiting</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../message-queues/">Message queues</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../read-heavy/">Read-heavy workloads</a><span class="lg-badge lg-same">Same with agents</span></li><li><a href="../realtime-fanout/">Real-time fan-out</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../events-notifications/">Events and notifications</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../crawling-ingestion/">Crawling and ingestion</a><span class="lg-badge lg-different">Different with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tool design for agents · The Legend · Architecture Atlas</title>
+<meta name="description" content="Few, sharp, well-named tools whose errors say what to do next and whose output is short and paged.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/tool-design/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Tool design for agents · The Legend · Architecture Atlas">
+<meta property="og:description" content="Few, sharp, well-named tools whose errors say what to do next and whose output is short and paged.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/tool-design/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#keep-it-correct">Keep it correct</a></div>
+  <h1>Tool design for agents</h1>
+  <p class="lg-tags"><span class="lg-badge lg-different">Different with agents</span><span class="lg-depth" title="A full explainer with a diagram, hard parts, tools and sources.">Page</span></p>
+  <p class="lede">Few, sharp, well-named tools whose errors say what to do next and whose output is short and paged.</p>
+  <section class="card-section"><h2>Classic</h2><p>A good API offers a small set of clear operations with typed inputs, pages long results, returns errors a developer can act on and says which calls are safe to retry; a risky change gets a dry run first, the way a deploy tool shows its plan before it applies anything.</p></section><section class="card-section"><h2>Agent</h2><p>The model chooses tools by reading their names, descriptions, results and errors at every step, so tools have to be few, named for the job, short in what they return and clear in how they fail, and each action has to declare whether it is undoable, compensable or irreversible, so code (not the model) decides what needs a dry run and a person's yes.</p></section><section class="card-section"><h2>Failure moment</h2><p>1,240 students got two emails four minutes apart: "Exam canceled: Thermodynamics II", then "New exam: Thermodynamics II, Thursday." A technical university in Kraków had given its scheduling agent the calendar system's raw endpoints, so moving an exam meant <code>delete_event</code>, then <code>create_event</code>. The approval policy classed <code>delete_event</code> as undoable, because the calendar kept deleted events for 30 days and one call restored them, so no person was asked. The record could be restored; the cancellation emails it triggered could not. By the next morning the student union had 300 messages, and the faculty office spent two days telling students the exam had never been canceled. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>The registrar decides which actions count as irreversible, and the rule is simple: anything that tells students, staff or the outside world. A forward deployed engineer, an engineer embedded with the university's team (the title is still settling), turns that list into tool contracts, and no tool reaches the agent without a class.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>One business action takes the agent three or four tool calls.</li>
+<li>Tool results fill the context with raw records the agent never uses.</li>
+<li>Errors come back as codes or stack traces, and the agent retries the same call.</li>
+<li>"Undo" works in the database, but people outside already heard about the change.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../reversibility-class/">Reversibility class of every action</a>: the labels and how they drive approvals; this page is about building tools that carry them.</li>
+<li><a href="../tool-search/">Tool selection at scale</a>: which tools to show the model when there are hundreds; tool design makes each one worth showing.</li>
+<li><a href="../idempotency/">Idempotency and data locality</a>: makes a retry safe to repeat; it doesn't make an action undoable.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>For each tool your agent can call, what is the first thing it changes that you can't take back, and who outside the system hears about it?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/agent-motifs/plan-checkpoint/">Plan Checkpoint, Agent Motif M13</a>: the plan marks which steps can be undone and puts the ones that can't at the end.</li>
+<li><a href="https://muthu4all.github.io/proven-autonomy/architecture/#envelope">Proven Autonomy: the envelope</a>, where reversibility is one of the hard limits on what an agent may do at each level.</li>
+<li>Designed for Agents · D48 · posts 9 Feb</li>
+</ul></section><section class="card-section"><h2>Diagram</h2><figure class="lg-diagram"><svg viewBox="0 0 520 604" role="img" aria-labelledby="dtd-t"><title id="dtd-t">The agent proposes move_exam. The tool answers with a dry run: what would change and who would be told. Then the action's class decides: undoable actions run and are logged; compensable ones run with their undo step written first; irreversible ones, such as an email to 1,240 students, wait for a person's yes.</title><defs><marker id="dtd-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="dtd-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="dtd-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="dtd-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><rect x="8" y="16" width="196" height="120" rx="12" class="n-ai"/><text x="106.0" y="61" text-anchor="middle" class="ta" font-size="28" font-weight="650">Agent</text><text x="106.0" y="88" text-anchor="middle" class="t2" font-size="21">proposes</text><text x="106.0" y="115" text-anchor="middle" class="t2" font-size="21">move_exam</text><line x1="206" y1="76" x2="246" y2="76" class="e-ai" marker-end="url(#dtd-a)"/><rect x="250" y="16" width="262" height="120" rx="12" class="n-guard"/><text x="381.0" y="61" text-anchor="middle" class="tt" font-size="28" font-weight="650">Dry run</text><text x="381.0" y="88" text-anchor="middle" class="t2" font-size="21">what would change,</text><text x="381.0" y="115" text-anchor="middle" class="t2" font-size="21">who would be told</text><text x="10" y="188" text-anchor="start" class="t" font-size="26" font-weight="700">Then the class decides</text><rect x="8" y="212" width="196" height="92" rx="12" class="n-guard"/><text x="106.0" y="267" text-anchor="middle" class="tt" font-size="25" font-weight="650">Undoable</text><line x1="206" y1="258" x2="238" y2="258" class="e-g" marker-end="url(#dtd-g)"/><text x="250" y="266" text-anchor="start" class="t" font-size="22" font-weight="600">runs and is logged</text><rect x="8" y="324" width="196" height="92" rx="12" class="n-guard"/><text x="106.0" y="379" text-anchor="middle" class="tt" font-size="25" font-weight="650">Compensable</text><line x1="206" y1="370" x2="238" y2="370" class="e-g" marker-end="url(#dtd-g)"/><text x="250" y="364" text-anchor="start" class="t" font-size="22" font-weight="600">runs, with its undo</text><text x="250" y="394" text-anchor="start" class="t" font-size="22" font-weight="600">step written first</text><rect x="8" y="436" width="196" height="92" rx="12" class="n-guard"/><text x="106.0" y="491" text-anchor="middle" class="tr" font-size="25" font-weight="650">Irreversible</text><line x1="206" y1="482" x2="238" y2="482" class="e-g" marker-end="url(#dtd-g)"/><text x="250" y="490" text-anchor="start" class="t" font-size="22" font-weight="600">waits for a person's yes</text><text x="10" y="586" text-anchor="start" class="t2" font-size="20" font-weight="500">Example of irreversible: an email to 1,240 students.</text></svg></figure>
+
+<p><em>One call, three doors. The agent (amber) proposes a call, the tool answers with a dry run, and the action's class decides what happens next. Teal is the control: the dry run, and the class on every action (Undoable, Compensable or Irreversible). Red marks Irreversible, the one class that waits for a person's yes. Illustrative.</em></p>
+<p>What a well-made tool carries:</p>
+<ol>
+<li><strong>A name for the job, not for the endpoint.</strong> <code>move_exam(exam_id, new_slot)</code>, not <code>delete_event</code> plus <code>create_event</code>. Anthropic's guide to writing tools for agents makes the same point: build a few tools for the workflows that matter, and fold steps together, for example a <code>schedule_event</code> that finds a free slot and books it.</li>
+<li><strong>Few of them.</strong> OpenAI's function-calling guide suggests aiming for fewer than 20 functions available at the start of a turn, as a soft suggestion. Every description is reread at every step.</li>
+<li><strong>Short, paged output.</strong> Return the fields the agent needs and a cursor for the rest. Anthropic says Claude Code caps a tool response at 25,000 tokens by default.</li>
+<li><strong>Errors that teach.</strong> "Room C-114 is booked Thursday 9:00 to 11:00; free rooms: C-210, C-305" gets a better second try than "409 Conflict". The MCP specification draws the same line: a tool that fails reports the failure in its result, with feedback the model can use to correct itself, rather than as a protocol error.</li>
+<li><strong>A dry run.</strong> With <code>dry_run</code>, the tool returns exactly what would change and who would be told, and changes nothing (<a href="../dry-run-plan-apply/">Dry run and plan-then-apply</a> is the pattern on its own). For an irreversible action, the dry run comes first, every time.</li>
+<li><strong>A reversibility class, set by the widest side effect.</strong> Undoable: one call restores the exact earlier state, and nobody outside noticed. Compensable: a second action makes it right, but both are visible, like a refund for a charge or a correction notice. Irreversible: sent, published, paid out or destroyed. Undoable actions run and are logged. Compensable ones run with their compensating step written down first. Irreversible ones show their dry run to a person and wait for a yes. In his 2015 letter to Amazon shareholders, Jeff Bezos split decisions into one-way and two-way doors; irreversible actions are the one-way doors, and the compensable class is the middle ground between them.</li>
+</ol>
+<p>The MCP specification (revision 2026-07-28) lets a tool carry four behavior hints, readOnlyHint, destructiveHint, idempotentHint and openWorldHint, and says they are only hints: clients should never make tool use decisions based on hints from untrusted servers. They're a useful first guess. The class that drives approvals belongs in your own gateway's policy, written by your team.</p></section><section class="card-section"><h2>Hard parts</h2><ul>
+<li>A tool that does five things needs its own tests and logs, and if it fails halfway the agent can't fix the middle. Make it all-or-nothing inside, or give it its own compensation.</li>
+<li>A dry run that takes a different code path from the real run will lie. Kubernetes' server-side dry run exists for this reason: the request goes through the same checks as a real one and isn't saved.</li>
+<li>The world moves between the dry run and the run. The real call should carry the dry run's id and fail if what it was going to change has changed since.</li>
+<li>Classes depend on context. Deleting a draft is undoable; deleting the only copy is irreversible. Class the action together with its context, and default to irreversible when you can't tell.</li>
+<li>Too many approvals teach people to click yes without reading. Keep the person's yes for irreversible actions and sample the rest.</li>
+<li>Legacy systems rarely have a dry run. You may have to build the preview from a read-only copy, and say plainly how close it is to the real thing.</li>
+</ul></section><section class="card-section"><h2>Tools</h2><ul>
+<li>Model Context Protocol tool definitions: input and output schemas, plus the behavior hints above.</li>
+<li>OpenAI function calling with strict mode, so the arguments the model writes always match the schema.</li>
+<li>Anthropic's guide to writing tools for agents, including how to evaluate and improve tool descriptions with an agent.</li>
+<li>Terraform's plan and Kubernetes' server-side dry run: the long-standing models for "show me before you change it".</li>
+<li>Workflow engines such as Temporal or AWS Step Functions, which can run compensation steps when a later step fails.</li>
+</ul></section><section class="card-section"><h2>Sources</h2><ul>
+<li>H. Garcia-Molina and K. Salem, <a href="https://www.cs.princeton.edu/research/techreps/598">Sagas</a>, Princeton technical report TR-070-87, January 1987; published at ACM SIGMOD 1987. The original description of compensating transactions.</li>
+<li>J. P. Bezos, <a href="https://www.sec.gov/Archives/edgar/data/1018724/000119312516530910/d168744dex991.htm">2015 letter to Amazon shareholders</a>, filed with the SEC in April 2016.</li>
+<li>Kubernetes, <a href="https://kubernetes.io/blog/2019/01/14/apiserver-dry-run-and-kubectl-diff/">APIServer dry-run and kubectl diff</a>, January 2019.</li>
+<li>OpenAI documentation, <a href="https://developers.openai.com/api/docs/guides/function-calling">Function calling</a> and <a href="https://developers.openai.com/api/docs/guides/structured-outputs">Structured model outputs</a>, including strict mode.</li>
+<li>Anthropic, <a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing effective tools for agents, with agents</a>, 11 Sep 2025.</li>
+<li>Model Context Protocol specification, revision 2026-07-28: <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">Tools</a> and the <a href="https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations">ToolAnnotations schema</a>.</li>
+<li>AWS Prescriptive Guidance, <a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html">Saga orchestration pattern</a>, with Step Functions as the orchestrator.</li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Keep it correct</h2><ul><li><a href="../verifier-gate/">Verifier Gate (generator and verifier)</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../compaction-note/">Compaction Note</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../sub-agent-isolation/">Sub-agents for context isolation</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../tool-search/">Tool selection at scale</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../code-mode/">Code mode</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../function-calling-reliability/">Function-calling reliability</a><span class="lg-badge lg-worse">Worse with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recall vs precision (retrieval metrics) · The Legend · Architecture Atlas</title>
+<meta name="description" content="Recall asks whether the right passage was found; precision asks how much noise came with it.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/recall-vs-precision/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Recall vs precision (retrieval metrics) · The Legend · Architecture Atlas">
+<meta property="og:description" content="Recall asks whether the right passage was found; precision asks how much noise came with it.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/recall-vs-precision/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#keep-it-learning">Keep it learning</a></div>
+  <h1>Recall vs precision (retrieval metrics)</h1>
+  <p class="lg-tags"><span class="lg-badge lg-different">Different with agents</span><span class="lg-depth" title="One screen: the failure, the owner, the symptoms and a review question.">Card</span></p>
+  <p class="lede">Recall asks whether the right passage was found; precision asks how much noise came with it.</p>
+  <section class="card-section"><h2>Classic</h2><p>In search, recall is the share of all the relevant passages that came back, and precision is the share of what came back that is relevant; "at k" counts only the top k results.</p></section><section class="card-section"><h2>Agent</h2><p>What the search missed, the agent can't see: low recall reads as a complete answer, and low precision spends tokens and slips in passages that contradict the right one.</p></section><section class="card-section"><h2>Failure moment</h2><p>Strathlund Group's maintenance assistant at its plant in Gdańsk was asked how to lock out press line 3 before a die change. The answer needed three passages: the general procedure, the site addendum and a bulletin about a hydraulic accumulator that holds pressure after power-off. The top five held the procedure and four superseded revisions of it, so the bulletin missed the cut. The eval reported 96% "recall at 5", but it passed a question if any one right passage came back, which is a hit rate; on questions needing every passage, recall was about 60%. A fitter saw the ram creep before his hands were in the die. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>The plant's health and safety manager signs off a list of safety questions, each with every passage it needs, and a search change ships only if recall on that list stays at 100%.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>The right document exists but isn't in the results.</li>
+<li>Results are full of near-duplicates or old versions.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../faithfulness/">Faithfulness and groundedness</a>: whether the answer sticks to what was retrieved; recall and precision judge the retrieval.</li>
+<li><a href="../reranking/">Reranking</a>: raises precision in the top few; it can't recover a passage the first search never found.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>Does your retrieval eval pass a question when one right passage comes back, or only when all of them do?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/writing/a-day17-advanced-rag/">Architecture of the Day, Day 17: Clause 14 doesn't exist</a></li>
+<li>Designed for Agents · D47 · posts 8 Feb</li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Keep it learning</h2><ul><li><a href="../error-analysis/">Error analysis on real traces</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../golden-datasets/">Golden datasets grown from failures</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../llm-as-judge/">Model-as-judge, calibrated against people</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../evals-release-gate/">Evals as the release gate</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../offline-vs-online-evals/">Offline vs online evals</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../prompt-regression-tests/">Regression tests on every prompt change</a><span class="lg-badge lg-worse">Worse with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

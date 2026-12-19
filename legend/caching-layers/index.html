@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caching, layer by layer · The Legend · Architecture Atlas</title>
+<meta name="description" content="Decide per piece of data which layer may cache it and for how long.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/caching-layers/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Caching, layer by layer · The Legend · Architecture Atlas">
+<meta property="og:description" content="Decide per piece of data which layer may cache it and for how long.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/caching-layers/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#keep-it-running">Keep it running</a></div>
+  <h1>Caching, layer by layer</h1>
+  <p class="lg-tags"><span class="lg-badge lg-different">Different with agents</span><span class="lg-depth" title="One screen: the failure, the owner, the symptoms and a review question.">Card</span></p>
+  <p class="lede">Decide per piece of data which layer may cache it and for how long.</p>
+  <section class="card-section"><h2>Classic</h2><p>Data can be cached in the browser, a CDN, a shared cache such as Redis or Memcached, and the application itself, and each layer needs its own rule for what it keeps and for how long.</p></section><section class="card-section"><h2>Agent</h2><p>An agent adds layers of its own, such as tool-result caches and a search index, and acts on whatever copy it gets, so a change has to reach every layer that might hold the old value.</p></section><section class="card-section"><h2>Failure moment</h2><p>Ashwick Health Network moved its weekend vaccination clinic in Sydney to a new wing across town and updated the website within minutes. But the CDN served the old page for a day, the booking agent's tool cache held the old address for 24 hours, and its search index still had last month's leaflet. About 60 patients turned up at a locked door. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>The team that owns each piece of data sets how long each layer may keep it; the platform team and the agent's owner enforce it in their layers.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>People see old data after an update.</li>
+<li>The agent repeats something corrected days ago.</li>
+<li>Clearing one cache doesn't help, because another layer still holds the old copy.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../cache-invalidation/">Cache invalidation</a>: how one cache learns its copy is stale; this card decides which layers may hold it at all.</li>
+<li><a href="../every-cache-map/">Every cache in one AI request</a>: the caches one request passes through; this card sets the rule per piece of data.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>For this piece of data, which layers may cache it, for how long, and what clears all of them when it changes?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/agent-motifs/stale-data-guard/">Stale-Data Guard, Agent Motif M11</a></li>
+<li>Designed for Agents · D07 · posts 30 Dec</li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Keep it running</h2><ul><li><a href="../fallback-models/">Fallback models and providers</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../tracing-prompt-logs/">Tracing and prompt logs</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../graceful-degradation/">Graceful degradation</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../fault-tolerance/">Fault tolerance patterns</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../production-debugging/">A memory spike at 2 AM (debugging checklist)</a><span class="lg-badge lg-better">Better with agents</span></li><li><a href="../slo-error-budgets/">SLIs, SLOs and error budgets for agents</a><span class="lg-badge lg-different">Different with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

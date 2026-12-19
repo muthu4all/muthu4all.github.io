@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trajectory evaluation · The Legend · Architecture Atlas</title>
+<meta name="description" content="Score the path the agent took (tools, order, side effects), not only the final answer.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/trajectory-evals/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Trajectory evaluation · The Legend · Architecture Atlas">
+<meta property="og:description" content="Score the path the agent took (tools, order, side effects), not only the final answer.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/trajectory-evals/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#keep-it-learning">Keep it learning</a></div>
+  <h1>Trajectory evaluation</h1>
+  <p class="lg-tags"><span class="lg-badge lg-different">Different with agents</span><span class="lg-depth" title="A full explainer with a diagram, hard parts, tools and sources.">Page</span></p>
+  <p class="lede">Score the path the agent took (tools, order, side effects), not only the final answer.</p>
+  <section class="card-section"><h2>Classic</h2><p>Classic tests check outputs: given this input, the function returns this value; integration tests add that the right calls reached the right neighbors, often with a mock that asserts a call was made.</p></section><section class="card-section"><h2>Agent</h2><p>An agent reaches its answer by a path it chose (which tools, in what order, with what arguments, and what it changed on the way), so a trajectory eval scores that path against rules, a reference or a rubric; and a model used as the judge is trusted only after its verdicts are checked against people's, on the failures as well as the passes.</p></section><section class="card-section"><h2>Failure moment</h2><p>Why was a 96% eval score sending residents to the back of the queue? Velmora Public Services' permit assistant answered residents' questions and handled their building-permit applications. On its 500-conversation test suite, a model judge read each final reply and passed 96% of them. The replies were fine. The paths weren't. When a resident asked to amend an application already in the queue, say to add a rear extension near a boundary line, the agent submitted the new plans as a fresh application, which replaced the original, and only then ran the zoning check. When the check failed, it withdrew the new application, and the original filing date went with it: back of a twelve-week queue. Its final reply was accurate about what to do next ("The extension needs a zoning variance; here's how to apply"), and said nothing about the lost date. Staff had checked the judge against 200 replies they labeled themselves and found 91% agreement. Only 14 of the 200 were failures, and the judge had passed 9 of them. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>The bar is set by the permits service manager, who writes down what a good path looks like in words a permits clerk would recognize and keeps the labeled set. Turning those words into trajectory checks, and recalibrating the judge whenever its model or prompt changes, falls to an AI evaluation engineer (the title is still settling).</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>Eval scores are high, but the complaints are about what the agent did, not what it said.</li>
+<li>The judge sees only the final reply.</li>
+<li>Judge agreement is reported as one number, with no count of the failures it caught.</li>
+<li>A tool that changes something runs before the check that should guard it.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../llm-as-judge/">Model-as-judge, calibrated against people</a>: the judge itself; a trajectory eval may use one, or plain code, to score the path.</li>
+<li><a href="../error-analysis/">Error analysis on real traces</a>: reading traces to find out what goes wrong; trajectory evals turn what you found into checks that run on every change.</li>
+<li><a href="../faithfulness/">Faithfulness and groundedness</a>: whether the answer sticks to its sources; it says nothing about which tools ran, or in what order.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>Which tool calls must never happen before which checks, and does any eval you run look at the order?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/writing/a-day35-evals/">Architecture of the Day, Day 35: You Changed One Line in the Prompt. Would You Know If Your AI Agent Broke?</a></li>
+<li><a href="https://muthu4all.github.io/agent-motifs/shadow-run/">Shadow Run, Agent Motif M8</a>, where a judge settles disagreements between two versions and people check a sample of the judge.</li>
+<li>Designed for Agents · D35 · posts 27 Jan</li>
+</ul></section><section class="card-section"><h2>Diagram</h2><figure class="lg-diagram"><svg viewBox="0 0 520 846" role="img" aria-labelledby="dte-t"><title id="dte-t">One trace of the permit agent, step by step: look up the queued application, submit the amended plans as a new application that replaces it, run the zoning check, withdraw the new application, send the final reply. Replacing before the check, and withdrawing, are marked as failures: the original filing date is lost. The final reply is accurate about next steps, and it is all the judge saw. A rule in code catches the order. The judge's scorecard: 177 of 186 good traces passed, but only 5 of 14 failures caught.</title><defs><marker id="dte-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="dte-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="dte-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="dte-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><text x="14" y="34" text-anchor="start" class="t" font-size="28" font-weight="700">One trace, step by step</text><line x1="40" y1="80" x2="40" y2="452" class="e"/><circle cx="40" cy="88" r="14" class="n-ai"/><text x="72" y="96" class="tm" font-size="22" font-weight="600">look_up_application</text><text x="72" y="126" text-anchor="start" class="t2" font-size="20" font-weight="500">queued since March</text><path d="M474,88 l8,9 l16,-18" class="e-g" stroke-width="4"/><circle cx="40" cy="178" r="14" class="n-ai"/><text x="72" y="186" class="tm" font-size="22" font-weight="600">submit_application</text><text x="72" y="216" text-anchor="start" class="tr" font-size="20" font-weight="500">replaced the original</text><path d="M475,167 l22,22 M497,167 l-22,22" class="e-bad" stroke-width="4"/><circle cx="40" cy="268" r="14" class="n-ai"/><text x="72" y="276" class="tm" font-size="22" font-weight="600">check_zoning</text><text x="72" y="306" text-anchor="start" class="t2" font-size="20" font-weight="500">ran; the extension failed</text><path d="M474,268 l8,9 l16,-18" class="e-g" stroke-width="4"/><circle cx="40" cy="358" r="14" class="n-ai"/><text x="72" y="366" class="tm" font-size="22" font-weight="600">withdraw_application</text><text x="72" y="396" text-anchor="start" class="tr" font-size="20" font-weight="500">original filing date lost</text><path d="M475,347 l22,22 M497,347 l-22,22" class="e-bad" stroke-width="4"/><circle cx="40" cy="448" r="14" class="n-ai"/><text x="72" y="456" class="tm" font-size="22" font-weight="600">final reply</text><text x="72" y="486" text-anchor="start" class="t2" font-size="20" font-weight="500">accurate; all the judge saw</text><path d="M474,448 l8,9 l16,-18" class="e-g" stroke-width="4"/><rect x="14" y="516" width="492" height="104" rx="12" class="n-guard"/><text x="260.0" y="552" text-anchor="middle" class="tt" font-size="26" font-weight="650">Rule in code</text><text x="260.0" y="579" text-anchor="middle" class="t2" font-size="21">check_zoning before any submit;</text><text x="260.0" y="606" text-anchor="middle" class="t2" font-size="21">no withdraw without a person</text><rect x="14" y="640" width="492" height="140" rx="12" class="n-ai"/><text x="260.0" y="692" text-anchor="middle" class="ta" font-size="24" font-weight="650">Model judge, checked by people</text><text x="260.0" y="720" text-anchor="middle" class="t2" font-size="22">good traces passed: 177 of 186</text><text x="260.0" y="748" text-anchor="middle" class="t2" font-size="22">failures caught: 5 of 14</text><text x="260" y="824" text-anchor="middle" class="tt" font-size="22" font-weight="650">91% agreement hid that second line.</text></svg></figure>
+
+<p><em>One trace, scored step by step, and the judge's own scorecard. Amber marks the agent's steps and the model judge, teal the checks, red the steps the final reply hid. Illustrative.</em></p>
+<p>Four layers of checks on one trace:</p>
+<ol>
+<li><strong>Rules in code, on every trace.</strong> Order and side effects: the zoning check before any <code>submit_application</code>; never replace a queued application before its amendment passes; no <code>withdraw_application</code> without a person; no write at all when the resident only asked a question. They pass or fail, they're cheap, and they never drift.</li>
+<li><strong>A match against a reference path, where one exists.</strong> The usual modes are strict (the same calls in the same order), in order (the reference calls in sequence, extras allowed), any order, subset (nothing beyond the reference) and superset (everything in the reference, extras allowed), plus trajectory precision and recall. Open-source agentevals and Google Cloud's agent evaluation both offer versions of these. Pick the mode that fails on your costly case. Here the harm is in the extra calls, so in-order and superset matching would pass this trace; strict or subset matching catches it, and so does the plain order rule in layer 1.</li>
+<li><strong>A judge for what code can't score.</strong> Was the question the agent asked the resident necessary? Was its explanation of the zoning rule right? Zheng and colleagues found strong model judges agreed with human preferences over 80% of the time, about as often as people agree with each other, and they also documented position, verbosity and self-enhancement biases. So calibrate it: have people label a sample that holds enough failures (pull extra failures from real traces if you must), and report how many failures the judge caught and how many good traces it passed, never one agreement number. In the story, 91% agreement hid a judge that caught 5 of 14 failures.</li>
+<li><strong>The end state.</strong> τ-bench, from Sierra in 2024, grades a conversation by comparing the database at the end with the expected state, and proposed pass^k for consistency over repeated runs. The end state and the path catch different failures. Here an end-state check catches the lost filing date only if someone thought to put the original date in the expected state; the order rule catches it without anyone predicting the damage.</li>
+</ol>
+<p>Calibration is a loop, not a step. Shankar and colleagues found that people refine their own grading criteria as they grade, so the labeled set and the judge's rubric change together.</p></section><section class="card-section"><h2>Hard parts</h2><ul>
+<li>There are many right paths. A strict match fails a good agent that found a better route. Write rules for what must and must not happen, and keep exact matches for the few flows that really are fixed.</li>
+<li>Reference paths go stale when tools change. Version them with the tools.</li>
+<li>Failures are rare, so a random sample holds few of them, and you can't measure a catch rate on four examples. Oversample failures for calibration, and say that you did.</li>
+<li>Judges drift when their model is updated. Pin the judge's model and prompt, and recalibrate when either changes.</li>
+<li>You can only score what was logged. A tool call without its arguments in the trace can't be checked, and arguments can carry personal data, so redact before you store.</li>
+<li>Judging every step of every trace costs a lot. Run the code checks everywhere and the judge on a sample.</li>
+</ul></section><section class="card-section"><h2>Tools</h2><ul>
+<li>agentevals, open source from LangChain: trajectory match modes and a trajectory judge.</li>
+<li>Google Cloud's agent evaluation: trajectory exact, in-order and any-order match, precision and recall.</li>
+<li>Inspect, the open-source evaluation framework from the UK AI Security Institute: agent tasks with tools and scorers.</li>
+<li>τ-bench from Sierra: simulated users, tools and database end states, with pass^k.</li>
+<li>Langfuse, open source: traces, plus annotation queues where people label traces for judge calibration.</li>
+</ul></section><section class="card-section"><h2>Sources</h2><ul>
+<li>S. Yao, N. Shinn, P. Razavi and K. Narasimhan, <a href="https://arxiv.org/abs/2406.12045">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains</a>, June 2024.</li>
+<li>L. Zheng and others, <a href="https://arxiv.org/abs/2306.05685">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a>, NeurIPS 2023 Datasets and Benchmarks.</li>
+<li>S. Shankar and others, <a href="https://arxiv.org/abs/2404.12272">Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences</a>, UIST 2024.</li>
+<li>LangChain, <a href="https://github.com/langchain-ai/agentevals">agentevals</a>.</li>
+<li>Google Cloud documentation, <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/evaluation-agents">Evaluate Gen AI agents</a>.</li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Keep it learning</h2><ul><li><a href="../prompt-change-deploy/">A prompt change is a production deploy</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../progressive-delivery/">Progressive delivery for agents</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../rubrics-pairwise/">Rubrics and pairwise judging</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../simulated-users/">Simulated users and environments</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../eval-statistics/">Eval statistics</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../eval-contamination/">Eval contamination and benchmark saturation</a><span class="lg-badge lg-different">Different with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

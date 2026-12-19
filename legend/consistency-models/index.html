@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Consistency models · The Legend · Architecture Atlas</title>
+<meta name="description" content="How fresh and how ordered a read is guaranteed to be, from strict to eventual.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/consistency-models/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Consistency models · The Legend · Architecture Atlas">
+<meta property="og:description" content="How fresh and how ordered a read is guaranteed to be, from strict to eventual.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/consistency-models/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#keep-the-record-true">Keep the record true</a></div>
+  <h1>Consistency models</h1>
+  <p class="lg-tags"><span class="lg-badge lg-different">Different with agents</span><span class="lg-depth" title="One screen: the failure, the owner, the symptoms and a review question.">Card</span></p>
+  <p class="lede">How fresh and how ordered a read is guaranteed to be, from strict to eventual.</p>
+  <section class="card-section"><h2>Classic</h2><p>A consistency model says how fresh and how ordered a read is guaranteed to be, from strong (every read sees the latest completed write), through session guarantees such as read-your-writes, to eventual (copies agree once updates stop).</p></section><section class="card-section"><h2>Agent</h2><p>A read used to end on a screen; an agent's read ends in an action, so each tool should say which guarantee its answer carries, and actions that can't be undone should need the strong kind.</p></section><section class="card-section"><h2>Failure moment</h2><p>Which copy of the truth was the warehouse agent reading? At Brisemont Group, the quality team in Berlin put a batch of infant formula on hold after a lab result. The warehouse agent in Singapore read an eventually consistent copy that hadn't caught up, saw "released", and shipped 40 pallets. The agent didn't know its read carried no promise of freshness. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>The warehouse operations lead signs off on which actions need a strong read; the data platform team owns each store's guarantee and labels the tools that read from it.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>Two screens show different numbers for the same thing.</li>
+<li>The agent acted on data that was seconds or minutes old.</li>
+<li>A change made in one region hasn't reached the agent in another.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../cap-pacelc/">CAP and PACELC</a>: the trade-off you face; the consistency model is the promise you end up giving each read.</li>
+<li><a href="../isolation-levels/">Isolation levels</a>: what concurrent transactions see of each other's work; consistency models are about how recent and in what order single reads and writes appear, which bites hardest when there are copies.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>For each tool the agent calls, which guarantee does its read give, and is that strong enough for the action that follows?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/agent-motifs/stale-data-guard/">Stale-Data Guard, Agent Motif M11</a></li>
+<li>Designed for Agents · D16 · posts 8 Jan</li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Keep the record true</h2><ul><li><a href="../cap-pacelc/">CAP and PACELC</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../replication/">Replication and replica lag</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../eventual-consistency-fixes/">Fixes for eventual consistency (read-your-writes, monotonic reads)</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../distributed-transactions/">Distributed transactions and sagas</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../consensus-leases/">Leader election, leases and fencing</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../workflow-orchestration/">Workflow and job orchestration</a><span class="lg-badge lg-different">Different with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

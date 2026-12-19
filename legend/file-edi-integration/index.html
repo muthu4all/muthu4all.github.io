@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>File transfer and EDI (the 2 AM file) · The Legend · Architecture Atlas</title>
+<meta name="description" content="Partners still send files and EDI or ISO 20022 messages on a schedule, and the agent has to be awake for them.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/file-edi-integration/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="File transfer and EDI (the 2 AM file) · The Legend · Architecture Atlas">
+<meta property="og:description" content="Partners still send files and EDI or ISO 20022 messages on a schedule, and the agent has to be awake for them.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/file-edi-integration/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#is-the-old-system-ready">Is the old system ready?</a></div>
+  <h1>File transfer and EDI (the 2 AM file)</h1>
+  <p class="lg-tags"><span class="lg-badge lg-different">Different with agents</span><span class="lg-depth" title="One screen: the failure, the owner, the symptoms and a review question.">Card</span></p>
+  <p class="lede">Partners still send files and EDI or ISO 20022 messages on a schedule, and the agent has to be awake for them.</p>
+  <section class="card-section"><h2>Classic</h2><p>Partners still exchange scheduled files and EDI messages, such as X12 orders or ISO 20022 payment files, checked against control totals and answered in stages: an acknowledgment that it parsed, then a status report on whether it was accepted.</p></section><section class="card-section"><h2>Agent</h2><p>Files and replies arrive at 2 AM whether anyone is awake or not; an agent can watch for them and tell people what each reply really says, while the checks decide and the agent never edits or resends a file, at most restarting a stuck job within a ceiling and with no replays.</p></section><section class="card-section"><h2>Failure moment</h2><p>Strathlund Group's payroll file for its plant in Monterrey went to the bank at 1:00 on payday morning, and by 1:20 the bank's status report said ACTC, accepted technical validation: the file had passed the bank's checks, which isn't payment. The HR assistant agent read "accepted" as paid and from 6:00 told early-shift workers "your pay is confirmed." At 7:40 a second report rejected 60 payments over bank details changed in a new payroll system. Sixty families who'd been told the money was there found out at the cash machine. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>The payroll manager owns the night playbook: which bank replies wake whom, and what the agent may tell workers at each status; an integration architect maps every status code to words the agent may use.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>The agent says "confirmed" when the partner has only acknowledged the file.</li>
+<li>A partner's later reply sits unread until office hours.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../batch-vs-realtime/">Batch vs real-time inference</a>: when your own model work runs; partners' files arrive when they arrive.</li>
+<li><a href="../webhooks/">Webhooks</a>: the partner calls you when something happens; with files, you have to notice that something arrived, or didn't.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>Which partner files and bank replies arrive while nobody is awake, and what may the agent do about each one?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/proven-autonomy/industries/logistics/">Proven Autonomy in logistics: an EDI job restart with a ceiling</a></li>
+<li>Designed for Agents · D42 · posts 3 Feb</li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Is the old system ready?</h2><ul><li><a href="../scatter-gather/">Splitter, aggregator and scatter-gather</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../process-manager/">Process manager: orchestration vs choreography</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../wire-tap-control-bus/">Wire tap and control bus</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../esb-safest-door/">The integration bus as the agent&#x27;s safest door</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../strangler-fig/">Strangler fig, one agent-sized slice at a time</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../branch-by-abstraction/">Branch by abstraction</a><span class="lg-badge lg-same">Same with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

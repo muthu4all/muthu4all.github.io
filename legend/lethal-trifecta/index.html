@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The lethal trifecta · The Legend · Architecture Atlas</title>
+<meta name="description" content="Private data, untrusted input and a way to send data out: remove one leg.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/lethal-trifecta/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="The lethal trifecta · The Legend · Architecture Atlas">
+<meta property="og:description" content="Private data, untrusted input and a way to send data out: remove one leg.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/lethal-trifecta/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#keep-it-contained">Keep it contained</a></div>
+  <h1>The lethal trifecta</h1>
+  <p class="lg-tags"><span class="lg-badge lg-worse">Worse with agents</span><span class="lg-depth" title="One screen: the failure, the owner, the symptoms and a review question.">Card</span></p>
+  <p class="lede">Private data, untrusted input and a way to send data out: remove one leg.</p>
+  <section class="card-section"><h2>Classic</h2><p>Ordinary apps read untrusted input, hold private data and send data out all the time, and code, not the input, decides what goes where.</p></section><section class="card-section"><h2>Agent</h2><p>Simon Willison named the lethal trifecta (private data, untrusted content, external communication) on 16 Jun 2025; when one agent holds all three, a sentence planted in something it reads can send your data out, and the dependable fix is to take one leg away.</p></section><section class="card-section"><h2>Failure moment</h2><p>Where did the clients' bank details go, if the assistant never sent an email? A three-person bookkeeping practice in Wellington let its assistant read the shared inbox and the client files, in a chat window that displayed images. A "supplier" email carried white text telling the assistant to add an image whose web address held every client's bank details. The bookkeeper asked for an inbox summary, the window fetched the image, and the details reached a stranger's server inside the request. The setup checklist asked whether the assistant could send email; it couldn't, so the box was ticked. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>The practice's partner signs a one-line note per assistant, kept by the IT contractor who set it up, saying which legs it holds; none may hold all three, and outside images count as a way out.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>One assistant reads outside email or web pages and also your private files.</li>
+<li>Its answers show images or links at addresses it chose.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../exfiltration-links/">Exfiltration through rendered links and images</a>: one of the ways out; the trifecta is the whole combination.</li>
+<li><a href="../least-privilege-creds/">Least-privilege tools, short-lived credentials</a>: narrows what each tool can do; the trifecta asks whether one agent should hold all three legs.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>Which of your agents can read a stranger's words, see private data and reach the outside world, all in one session?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/agent-motifs/system-words/#lethal-trifecta">System words for AI agents: lethal trifecta</a></li>
+<li><a href="https://muthu4all.github.io/agent-motifs/quarantined-reading/">Quarantined Reading, Agent Motif M5</a></li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Keep it contained</h2><ul><li><a href="../sandboxed-execution/">Sandboxed code execution</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../token-budget/">Token budget per request</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../prompt-injection-defense/">Prompt injection defense</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../least-privilege-creds/">Least-privilege tools, short-lived credentials</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../pii-redaction/">Personal-data redaction before prompts, logs and training</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../private-chats-to-public-content/">Public articles built from private chats</a><span class="lg-badge lg-worse">Worse with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

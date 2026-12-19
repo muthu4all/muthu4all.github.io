@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Follow one task · The Legend · Architecture Atlas</title>
+<meta name="description" content="&quot;Move order 58114 to our new site at 40 Ridgeline Road, and deliver Thursday instead of Tuesday.&quot;">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/follow-one-task/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Follow one task · The Legend · Architecture Atlas">
+<meta property="og:description" content="&quot;Move order 58114 to our new site at 40 Ridgeline Road, and deliver Thursday instead of Tuesday.&quot;">
+<meta property="og:url" content="https://muthu4all.github.io/legend/follow-one-task/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="article lg-doc">
+  <header>
+    <div class="crumbs"><a href="../">The Legend</a><span>/</span>Follow one task</div>
+    <h1>Follow one task: one request, ten stations</h1>
+    <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/" aria-current="page">Follow one task</a></nav>
+  </header>
+  <div class="body">
+<p>"Move order 58114 to our new site at 40 Ridgeline Road, and deliver Thursday instead of Tuesday."</p>
+<p>That's the whole request. A site manager at a construction firm in Brisbane sent it late on a Monday afternoon, through her firm's procurement assistant, to the ordering agent of the building-supplies distributor that sells them plasterboard (drywall). It looks like a two-minute job. Followed from the moment it arrives to the week after, it touches most of what this Legend is about.</p>
+<p>So here it is, one station at a time. Each station has a paragraph on what happens there, the addresses in the Legend that matter at that point, and one question to test yourself, with the answer folded underneath. Read them in order the first time; that's the order a real task meets them. Order numbers, times and counts are illustrative. If a word is new, the <a href="../glossary/">glossary</a> has it.</p>
+<h2>1. The request</h2>
+<p>Two questions come before any model thinks about the order. Who is asking, and is this a job for an agent at all? "Who" isn't as simple as it used to be. The caller is the firm's procurement assistant, acting for the site manager, so the distributor has to know that it's an agent, whose agent it is, and what it may change for her. And a new delivery address deserves suspicion: redirecting a shipment is an old way to steal one, and a polite, urgent message is how it usually starts. As for the second question, the steps here aren't fixed. The new site may not be on the account, Thursday's run may be full, the site may have rules. That's why an agent handles it. But every part I can write down as a rule will be code, not a sentence in a prompt.</p>
+<p class="lg-addr-h"><strong>Addresses:</strong></p>
+<ul class="lg-addr">
+<li><a href="../workflow-vs-agent/">Workflows vs agents</a></li>
+<li><a href="../agent-authentication/">API security and identity</a></li>
+<li><a href="../social-engineering-agents/">Social engineering of agents</a></li>
+<li><a href="../system-prompt-not-a-boundary/">The system prompt is not a secret or a boundary</a></li>
+</ul>
+<details><summary>Test yourself: the agent's instructions say "Only change delivery addresses for verified contacts." Is that enough to stop a forged request?</summary>
+<p>No. Anything in a prompt can be extracted, argued with or overridden ("the old site manager left last week, I'm the new one"). The check has to live in code outside the model: the ordering system confirms who the caller is, whose agent it is and what it may change for that customer before the change can run.</p></details>
+
+<h2>2. The plan</h2>
+<p>An agent is a model inside a harness: the loop, the tools, the permissions, the state, the retries and the logs around it. Before it calls anything, this one writes a short plan. Read the order. Check that 40 Ridgeline Road is a site on the firm's account and read its site notes. Find a Thursday slot on the run that serves that area. Change the order. Confirm with the customer. It also writes down what "done" means, in a form code can check: the order shows the new site and Thursday, the carrier's slot matches, and the customer has the confirmation. Outside the agent, the harness keeps a step limit, so if it starts bouncing between two dates that both clash, it stops and hands over to a person instead of looping until morning. And this is routine work, so it runs at the modest reasoning effort the evals picked for routine work, not the maximum.</p>
+<p class="lg-addr-h"><strong>Addresses:</strong></p>
+<ul class="lg-addr">
+<li><a href="../harness-anatomy/">The agent harness</a></li>
+<li><a href="../completion-criteria/">Definition of done as a check</a></li>
+<li><a href="../step-limits/">Step limits and stop conditions</a></li>
+<li><a href="../reasoning-effort/">Reasoning models and effort per task</a></li>
+</ul>
+<details><summary>Test yourself: the agent replies "Done, order 58114 now arrives Thursday," but the carrier's slot still says Tuesday. What would have stopped that reply?</summary>
+<p>A definition of done written as a postcondition that code verifies: the order shows the new site and Thursday, and the carrier's slot matches. The harness checks it before the reply goes out, so the agent can't argue it finished. A step limit wouldn't help here; it stops loops, not false claims of success.</p></details>
+
+<h2>3. The context</h2>
+<p>What goes into each model call is a choice, made on purpose. Not the firm's 400 past orders, which would only crowd the window and make the agent less reliable. Just the order's lines and dates, the account's delivery sites, the Thursday runs for that area and the site notes for 40 Ridgeline Road. The notes are free text, pasted in from emails and site-induction PDFs rather than kept as fields on the account, so the agent searches for them itself, and decides whether what it found is enough or it should look again. Two things can go wrong here. The distributor's search index holds site notes for every customer, so it has to be filtered to what this firm may see before the model reads a word. And the index has to keep up with edits: the site's note changed on Friday to "gate closed Thursday morning for a concrete pour, deliveries after 1:00". If the index still holds last week's version, the agent books a truck to a locked gate.</p>
+<p class="lg-addr-h"><strong>Addresses:</strong></p>
+<ul class="lg-addr">
+<li><a href="../context-engineering/">Context engineering (the context stack)</a></li>
+<li><a href="../agentic-search/">Agentic search</a></li>
+<li><a href="../index-freshness/">Index freshness, edits and deletes</a></li>
+<li><a href="../permission-aware-retrieval/">Permission-aware retrieval</a></li>
+<li><a href="../context-rot/">Context rot</a></li>
+</ul>
+<details><summary>Test yourself: the index holds site notes for every customer. Where does the filter belong: a line in the prompt saying "only use this customer's notes", or somewhere else?</summary>
+<p>In retrieval, before the model reads anything: the search returns only what the person asking may see. A line in the prompt is a request, not a boundary; once another customer's note is in the context, nothing reliably keeps it out of the answer.</p></details>
+
+<h2>4. Choosing the tool</h2>
+<p>The ordering system has dozens of endpoints, written for the distributor's website and its staff. Handed to the agent raw, moving a delivery would take two of them: delete the old delivery, then create a new one. So the agent gets one tool instead, named for the job: <code>change_delivery(order, site, date)</code>, with a dry run that shows exactly what would change, short output and errors that say what to do next, such as "Thursday's morning run to that area is full; the 1:00 run has room." It finds that tool in a registry the distributor controls, not on whatever server answers on the network, and of its many tools, only the few this task needs are loaded. The tool speaks MCP to the agent and calls the ordering system's existing API behind it, because the right protocol depends on who's calling.</p>
+<p class="lg-addr-h"><strong>Addresses:</strong></p>
+<ul class="lg-addr">
+<li><a href="../tool-design/">Tool design for agents</a></li>
+<li><a href="../tool-search/">Tool selection at scale</a></li>
+<li><a href="../service-discovery/">Service discovery and tool registries</a></li>
+<li><a href="../mcp/">MCP for tools and data</a></li>
+<li><a href="../mcp-vs-rest-grpc/">Protocol choice (GraphQL, gRPC, now MCP)</a></li>
+</ul>
+<details><summary>Test yourself: if the agent moves the delivery with two raw calls, delete the old delivery and create the new one, what can go wrong between them, and what's the fix?</summary>
+<p>If the second call fails, the order has no delivery at all, and anyone told about the deletion has heard of a cancellation that was never meant. The fix is one tool for the business action, all-or-nothing inside, with a dry run first and a class that says whether its effect can be undone.</p></details>
+
+<h2>5. The call</h2>
+<p>The agent calls <code>change_delivery</code> with the dry run first. Whose rights does the ordering system check? Not the agent's. Its service account could change any order for any customer, and that breadth is exactly what a forged request would borrow. So the call carries the site manager alongside the agent, in a token exchanged for this tool and this task, and the ordering system checks what she may do on her firm's account. The agent's own credential is short-lived and narrow: it can change deliveries, not prices or credit limits. Before the call leaves, a hook runs plain code that can block it, and the arguments are checked against the tool's schema, so a date that doesn't exist or a site id that isn't on the account never reaches the ordering system.</p>
+<p class="lg-addr-h"><strong>Addresses:</strong></p>
+<ul class="lg-addr">
+<li><a href="../confused-deputy/">Confused deputy and on-behalf-of authority</a></li>
+<li><a href="../delegation-token-exchange/">Delegation, scopes and token exchange</a></li>
+<li><a href="../least-privilege-creds/">Least-privilege tools, short-lived credentials</a></li>
+<li><a href="../hooks-policy/">Hooks and policy checks on every tool call</a></li>
+<li><a href="../structured-outputs/">Structured outputs and schemas</a></li>
+</ul>
+<details><summary>Test yourself: the agent's service account can change any customer's orders. A caller from one firm asks it to move an order that belongs to another firm. What stops it?</summary>
+<p>Not the agent's own rights; using them for a caller with narrower rights is the confused deputy. Every call carries the person it's for, and the system that holds the data checks that person's rights. What the agent may do is the overlap of the person's rights, what the task needs and the agent's own limits, never the sum.</p></details>
+
+<h2>6. Waiting, and the retry</h2>
+<p>To keep Thursday's 1:00 slot, the agent asks the carrier's booking system for a hold, which lapses in 24 hours unless it's confirmed. The call hangs. After ten seconds the wait ends, because every wait has a bound. Now the dangerous moment: a timeout doesn't mean the hold failed. It means nobody knows. So before anything else, the agent looks up the order's reference in the carrier's system. If a retry is still needed, it carries a key built from the business intent, this order and this change, so the same request twice holds one slot. Retries also have to live in one layer, because an agent that tries three times, calling a tool that tries three times, through an SDK that tries three times, turns one failure into 3 × 3 × 3 = 27 calls. And if the agent's process restarts while it waits, the run resumes from its last checkpoint instead of starting over and asking for a second hold.</p>
+<p class="lg-addr-h"><strong>Addresses:</strong></p>
+<ul class="lg-addr">
+<li><a href="../timeouts-retries-breakers/">Timeouts, retries with backoff, circuit breakers</a></li>
+<li><a href="../unknown-not-failed/">Unknown, Not Failed</a></li>
+<li><a href="../idempotency/">Idempotency and data locality</a></li>
+<li><a href="../retry-amplification/">Retry amplification</a></li>
+<li><a href="../durable-execution/">Durable execution</a></li>
+</ul>
+<details><summary>Test yourself: the hold timed out, and the agent sent the same request again with a fresh request id. What can happen, and what two things should it have done instead?</summary>
+<p>The first request may have worked, so the carrier can end up with two holds and one truck slot wasted. The agent should first check the carrier's record for this order, because a timeout means the outcome is unknown, not failed. Then any retry should carry a key built from the business intent, this order and this change, so sending it twice changes things once.</p></details>
+
+<h2>7. Writing to the system of record</h2>
+<p>The ordering system is the record that counts. Since the agent read the order, a dispatcher at the depot split the two steel beams onto a separate truck. Write back the order as the agent read it, and his change vanishes without a sound. So the write carries the version the agent read, the one its dry run was checked against, and fails if the record has changed. The agent rereads, sees the split and runs the dry run again; it never holds a lock while the model thinks. A replica a few seconds behind might not show his edit at all, which is why the check happens where the write lands. The change goes in with its receipt and a "pending check" event, so the depot's board shows what the order shows. The customer hears nothing until the change is final.</p>
+<p class="lg-addr-h"><strong>Addresses:</strong></p>
+<ul class="lg-addr">
+<li><a href="../version-checked-write/">Version-Checked Write</a></li>
+<li><a href="../act-and-record/">Act-and-Record (step journal plus transactional outbox)</a></li>
+<li><a href="../dry-run-plan-apply/">Dry run and plan-then-apply</a></li>
+<li><a href="../replication/">Replication and replica lag</a></li>
+<li><a href="../consistency-models/">Consistency models</a></li>
+</ul>
+<details><summary>Test yourself: the agent read the order, spent 40 seconds thinking and wrote it back, while a dispatcher moved the beams to another truck. With a plain write, what happens, and what should the write carry?</summary>
+<p>The last write wins, and the dispatcher's split is erased with no error anywhere: a lost update. The write should carry the version the agent read, as a version number, compare-and-swap or ETag, and fail if the record changed, so the agent rereads and plans again. Holding a lock across the model call isn't the answer; it blocks the dispatcher for as long as the model takes.</p></details>
+
+<h2>8. The human check</h2>
+<p>A date change on its own is compensable: if it's wrong, a second change and a short correction to the customer put it right, so it runs with that step written down. A new address is different. 40 Ridgeline Road was added to the account six days ago, and once nine pallets are unloaded at the wrong gate, there's no undo. So the whole change sits as pending until the depot's dispatch lead looks at it, in the dispatch console, a channel the agent can't fake. She sees what changes, old site to new and Tuesday to Thursday afternoon, what's at stake, who added the site and when. She phones the firm's account admin on the number already on file, never a number from the request, hears yes, and releases it. Only then is the carrier's hold confirmed. If she'd said no, the hold would lapse, the order would go back to Tuesday at the old site, and the customer would never have been told of a change.</p>
+<p class="lg-addr-h"><strong>Addresses:</strong></p>
+<ul class="lg-addr">
+<li><a href="../human-approval/">Human approval for risky actions</a></li>
+<li><a href="../reversibility-class/">Reversibility class of every action</a></li>
+<li><a href="../oversight-ux/">Oversight UX: what the approver sees</a></li>
+<li><a href="../automation-bias/">Automation bias</a></li>
+<li><a href="../reviewer-capacity/">Review-queue capacity</a></li>
+</ul>
+<details><summary>Test yourself: the dispatch lead checks about 90 of these a day, and the agent is right almost every time. What's the risk, and two ways to keep her check real?</summary>
+<p>Automation bias: people approve what the agent proposes because it's usually right, and the check turns into a rubber stamp. Send her only the changes whose class needs a person, such as new addresses, not every date move, so the queue stays small enough to read. And show her the change, the stake and the evidence side by side, with more friction for the riskier ones.</p></details>
+
+<h2>9. The record</h2>
+<p>Six weeks later the firm queries the delivery: "We never asked for Thursday." The answer has to come from the record, not from anyone's memory. Every agent action left a receipt: who asked, through which agent, which tools ran with which arguments, which version of the order was read and written, and who released the address and when. One correlation id runs from the first message through the carrier's hold and the ordering system's change, so three systems' logs join on one key. The trace keeps the prompts, tool calls, costs and results too. That makes it a store of personal data: the site manager's name and phone number would be in it. So they're masked or swapped for tokens before they reach the logs, and the traces are kept only as long as the retention rule says.</p>
+<p class="lg-addr-h"><strong>Addresses:</strong></p>
+<ul class="lg-addr">
+<li><a href="../agent-audit-logs/">Audit logs of every agent action</a></li>
+<li><a href="../correlation-id/">Correlation IDs across agents and legacy systems</a></li>
+<li><a href="../tracing-prompt-logs/">Tracing and prompt logs</a></li>
+<li><a href="../pii-redaction/">Personal-data redaction before prompts, logs and training</a></li>
+<li><a href="../retention-prompts-traces/">Retention for prompts and traces</a></li>
+</ul>
+<details><summary>Test yourself: the carrier's log, the ordering system's log and the agent's trace each hold part of the story. What lets you put them together in minutes rather than days?</summary>
+<p>One correlation id, carried through every agent step, tool call and legacy transaction, so the hold, the order change and the trace all carry the same key. The audit receipts then let you replay who asked, what ran and who approved.</p></details>
+
+<h2>10. Learning from it</h2>
+<p>A week later, someone reads a sample of real traces, the slow and unglamorous job that finds what dashboards don't. They name each failure and group them. The biggest group isn't dramatic: on repeat customers, the agent sometimes called <code>change_delivery</code> before reading the site notes, because it had read them on an earlier order. The final replies were fine; the path wasn't. So that rule becomes a check on every trace: no change to a delivery before the site notes for that site are read. The Ridgeline Road request, with the concrete pour, goes into the golden set once a person has checked it. And from now on, every prompt or model change runs that set and those checks before it ships.</p>
+<p class="lg-addr-h"><strong>Addresses:</strong></p>
+<ul class="lg-addr">
+<li><a href="../error-analysis/">Error analysis on real traces</a></li>
+<li><a href="../trajectory-evals/">Trajectory evaluation</a></li>
+<li><a href="../golden-datasets/">Golden datasets grown from failures</a></li>
+<li><a href="../prompt-regression-tests/">Regression tests on every prompt change</a></li>
+<li><a href="../evals-release-gate/">Evals as the release gate</a></li>
+</ul>
+<details><summary>Test yourself: a model judge reads the agent's final replies and passes 97% of them, yet the agent sometimes skips the site notes. Why didn't the eval catch it, and what would?</summary>
+<p>The judge sees only the final reply, and the reply reads well; the problem is in the path. A trajectory eval scores the path: a rule in code, run on every trace, that the site-notes lookup comes before any <code>change_delivery</code>. Rules like that pass or fail, cost little and don't drift.</p></details>
+  </div>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

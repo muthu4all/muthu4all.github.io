@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RAG cost from stuffed context · The Legend · Architecture Atlas</title>
+<meta name="description" content="Send fewer, better-ordered passages instead of everything that matched.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/evidence-packing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="RAG cost from stuffed context · The Legend · Architecture Atlas">
+<meta property="og:description" content="Send fewer, better-ordered passages instead of everything that matched.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/evidence-packing/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#keep-it-correct">Keep it correct</a></div>
+  <h1>RAG cost from stuffed context</h1>
+  <p class="lg-tags"><span class="lg-badge lg-worse">Worse with agents</span><span class="lg-depth" title="One screen: the failure, the owner, the symptoms and a review question.">Card</span></p>
+  <p class="lede">Send fewer, better-ordered passages instead of everything that matched.</p>
+  <section class="card-section"><h2>Classic</h2><p>Retrieval-augmented generation puts the passages a search found into the prompt, and how many go in, in what order and with which labels is a design choice, not a default.</p></section><section class="card-section"><h2>Agent</h2><p>An agent resends that context on every step of its loop, so stuffed passages can multiply the bill, and in a long, crowded prompt the one passage that decides the answer is easy to miss.</p></section><section class="card-section"><h2>Failure moment</h2><p>Why did the tenant assistant keep quoting last year's rule? A housing association in Glasgow sent every passage above a similarity score into the prompt, up to 60 per question, in score order. After April's change to the hardship fund's income limit, the current rule usually landed around position 30, and last year's, still on file and worded almost the same, near the top; a 2023 study by Liu and colleagues found models use the middle of a long input far worse than its start or end. The eval checked only that the right passage was retrieved, and it always was. About 300 families were told they earned too much, and each answer cost nine times the pilot's estimate. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>A context engineer (who decides what goes into the model's prompt; the title is still settling) sets a passage budget per kind of question and puts the current rule first, dated; the housing services manager signs the rules that must always win.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>Most of the prompt is passages the answer never uses.</li>
+<li>The right passage was retrieved, and the answer still ignored it.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../reranking/">Reranking</a>: sorts candidates by fit; packing decides how many go in, in what order and with which labels.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>How many passages does your agent send on each step, and does your eval check that the answer used the right one, not only that it was retrieved?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/writing/a-day17-advanced-rag/">Architecture of the Day, Day 17: retrieve 20, rerank to 3</a></li>
+<li>Designed for Agents · D47 · posts 8 Feb</li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Keep it correct</h2><ul><li><a href="../agentic-search/">Agentic search</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../agent-memory/">Agent memory</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../semantic-caching/">Semantic caching</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../input-bigger-than-window/">Code review on input bigger than the window</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../every-cache-map/">Every cache in one AI request</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../cache-invalidation/">Cache invalidation strategies</a><span class="lg-badge lg-worse">Worse with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

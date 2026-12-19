@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contention and reservations · The Legend · Architecture Atlas</title>
+<meta name="description" content="Many buyers want one seat: hold it briefly, confirm atomically, release on expiry.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/contention-reservations/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Contention and reservations · The Legend · Architecture Atlas">
+<meta property="og:description" content="Many buyers want one seat: hold it briefly, confirm atomically, release on expiry.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/contention-reservations/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#keep-the-record-true">Keep the record true</a></div>
+  <h1>Contention and reservations</h1>
+  <p class="lg-tags"><span class="lg-badge lg-worse">Worse with agents</span><span class="lg-depth" title="One screen: the failure, the owner, the symptoms and a review question.">Card</span></p>
+  <p class="lede">Many buyers want one seat: hold it briefly, confirm atomically, release on expiry.</p>
+  <section class="card-section"><h2>Classic</h2><p>When many buyers want one seat, room or slot, you hold it briefly for one buyer, confirm in one atomic step that fails if someone else got there first, and release the hold when it expires.</p></section><section class="card-section"><h2>Agent</h2><p>Agents compete at machine speed for people who aren't watching, so the confirm must re-check the system of record and no agent may hoard holds while it shops around.</p></section><section class="card-section"><h2>Failure moment</h2><p>At 9:00 summer bookings opened at a lakeside cabin park near Vancouver, and a family's AI travel agent was ready. In the same second, another family booked cabin 12 on the website. The agent's availability check read a copy that hadn't caught up, and its booking wrote "cabin 12, ours" without checking the cabin was still free. Two confirmations, one cabin, and a family of five from São Paulo found out at check-in. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>The inventory product owner sets how long a hold lasts and how many one agent may keep; the booking engineers make the confirm atomic.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>Two buyers, one seat: double bookings and overbooking.</li>
+<li>Seats or rooms sit held while nobody is buying them.</li>
+<li>Confirmations sent for a unit that was already sold.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../version-checked-write/">Version-Checked Write</a>: a write fails if the record changed since it was read; a reservation adds a timed hold on top.</li>
+<li><a href="../idempotency/">Idempotency</a>: stops one buyer booking twice; contention is two buyers wanting one thing.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>Where is the single atomic step that sells the last unit, and what releases a hold when the agent that took it goes quiet?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/agent-motifs/stale-data-guard/">Stale-Data Guard, Agent Motif M11</a></li>
+<li>Designed for Agents · D12 · posts 4 Jan</li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Keep the record true</h2><ul><li><a href="../consensus-leases/">Leader election, leases and fencing</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../workflow-orchestration/">Workflow and job orchestration</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../transactional-financial/">Transactional and financial</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../realtime-collaboration/">Real-time collaboration</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../version-checked-write/">Version-Checked Write</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../act-and-record/">Act-and-Record (step journal plus transactional outbox)</a><span class="lg-badge lg-different">Different with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

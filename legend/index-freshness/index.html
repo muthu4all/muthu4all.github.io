@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Index freshness, edits and deletes · The Legend · Architecture Atlas</title>
+<meta name="description" content="An index must learn about edits and deletes as fast as the agent acts on it.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/index-freshness/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Index freshness, edits and deletes · The Legend · Architecture Atlas">
+<meta property="og:description" content="An index must learn about edits and deletes as fast as the agent acts on it.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/index-freshness/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#keep-it-correct">Keep it correct</a></div>
+  <h1>Index freshness, edits and deletes</h1>
+  <p class="lg-tags"><span class="lg-badge lg-worse">Worse with agents</span><span class="lg-depth" title="One screen: the failure, the owner, the symptoms and a review question.">Card</span></p>
+  <p class="lede">An index must learn about edits and deletes as fast as the agent acts on it.</p>
+  <section class="card-section"><h2>Classic</h2><p>A search index is a copy, kept current by re-crawls or change feeds, and an edit or a delete reaches it only if something sends it there.</p></section><section class="card-section"><h2>Agent</h2><p>A deleted or replaced document keeps speaking through the agent, with full confidence, until its chunks are gone from the index.</p></section><section class="card-section"><h2>Failure moment</h2><p>3 weeks after an HR draft was deleted, the assistant was still quoting it. At Brisemont Group's distribution center near Lyon, a draft restructuring FAQ ("night-shift roles are planned to end in March") landed in a shared folder by mistake and was removed within the hour, after the index sync had picked it up. The sync added and updated files but never looked for ones that had gone, and its dashboard said "0 errors", because a missing file isn't one. Night-shift workers asking about overtime got the draft quoted back. Two had taken other jobs by the time HR found out. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>The HR director approves every folder the assistant may read, and a nightly job owned by the knowledge platform team removes each chunk whose document no longer exists.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>The agent cites a document that no longer opens.</li>
+<li>An edited policy comes back in both its old and new wording.</li>
+<li>The sync reports success while the index only ever grows.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../cache-invalidation/">Cache invalidation strategies</a>: telling a cache an answer is stale; an index also has to learn that a document is gone.</li>
+<li><a href="../embedding-migrations/">Embedding versions and re-embedding</a>: rebuilding vectors when the embedding model changes; freshness is about the documents changing.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>When a document is deleted at the source, how long until your agent stops quoting it?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/writing/a-day16-rag/">Architecture of the Day, Day 16: the old price list</a></li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Keep it correct</h2><ul><li><a href="../context-rot/">Context rot</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../query-rewriting/">Query rewriting and decomposition</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../citation-grounding/">Citation grounding</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../agentic-search/">Agentic search</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../agent-memory/">Agent memory</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../semantic-caching/">Semantic caching</a><span class="lg-badge lg-worse">Worse with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Positions · The Legend · Architecture Atlas</title>
+<meta name="description" content="Here&#x27;s where I stand on three questions the Atlas answered in more than one way. I built the Atlas piece by piece, in daily articles, open frameworks and motifs, and in three places it didn&#x27;t agree…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/positions/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Positions · The Legend · Architecture Atlas">
+<meta property="og:description" content="Here&#x27;s where I stand on three questions the Atlas answered in more than one way. I built the Atlas piece by piece, in daily articles, open frameworks and motifs, and in three places it didn&#x27;t agree…">
+<meta property="og:url" content="https://muthu4all.github.io/legend/positions/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="article lg-doc">
+  <header>
+    <div class="crumbs"><a href="../">The Legend</a><span>/</span>Positions</div>
+    <h1>Where I stand: three Atlas positions</h1>
+    <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/" aria-current="page">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+  </header>
+  <div class="body">
+<p>Here's where I stand on three questions the Atlas answered in more than one way. I built the Atlas piece by piece, in daily articles, open frameworks and motifs, and in three places it didn't agree with itself. When I put the pieces side by side, I picked one answer for each. This page says what the Atlas said before, what it says now and why. From here on, the Atlas follows these.</p>
+<h2>1. How many agents to start with</h2>
+<p><strong>The position:</strong> start with one agent plus skills, and split off a new agent only at a trust, data or ownership boundary.</p>
+<p><strong>What the Atlas said before.</strong> <a href="https://muthu4all.github.io/writing/a-day04-microservices/">Day 4</a> said don't build one super-agent, build one per domain: a Refunds agent, an Orders agent, a Logistics agent. <a href="https://muthu4all.github.io/writing/a-day21-single-agent/">Day 21</a> said most teams start too big, and that one agent doing one job is the unit everything else is built from. Designed for Agents, D28, goes further: start with one agent and good tools, and split only along a boundary you can name.</p>
+<p>So Day 4 pointed one way and Day 21 and D28 pointed the other. A reader could fairly ask which one I meant.</p>
+<p><strong>What it says now.</strong> One agent first. When it needs to do more, give it a <a href="../agent-skills/">skill</a>: packaged instructions and scripts it loads only when a task needs them. Split off a second agent only when one of three things is true:</p>
+<ol>
+<li><strong>Trust.</strong> It needs permissions the first agent mustn't have. The agent that moves money shouldn't be the one chatting with customers.</li>
+<li><strong>Data.</strong> It needs data the first agent mustn't see.</li>
+<li><strong>Ownership.</strong> A different team answers for it.</li>
+</ol>
+<p>Day 4 isn't wrong so much as early. Business domains often are ownership boundaries, and then they're a good place to split. But "it's a different domain" isn't the reason on its own. "A different team answers for it" is.</p>
+<p>D28 also names parallel work and a cheaper model for a narrow job. I'd give those to the one agent first, as a sub-task or a skill that calls a smaller model, before they earn an agent of their own.</p>
+<p>Every hand-off between agents loses something. If I can't name the boundary, I don't pay that cost.</p>
+<p><strong>Decided:</strong> 18 Dec 2026.</p>
+<h2>2. LIFT A4 and Proven Autonomy L5</h2>
+<p><strong>The position:</strong> a mandate is a written limit, so L4 and L5 both sit inside LIFT A4. They differ in review cadence and evidence, not in kind.</p>
+<p><strong>What the Atlas said before.</strong> <a href="https://muthu4all.github.io/lift-standard/standard/taxonomy/">LIFT</a> says AI never acts without written limits: "There is no level above A4." <a href="https://muthu4all.github.io/proven-autonomy/architecture/">Proven Autonomy</a> has six levels, and its top one, L5, is "full autonomy inside a mandate". Read side by side, L5 looked like a level above A4, and LIFT says there isn't one.</p>
+<p><strong>What it says now.</strong> It doesn't. An L5 agent still acts inside a mandate, and a <a href="../mandate/">mandate</a> is a written limit: value caps, tools, data, hours, enforced outside the agent. That's what LIFT means by written limits. So L4 and L5 both sit inside A4. What changes between them is how often a person looks and how much evidence it took to get there: in Proven Autonomy's illustrative defaults, L4 keeps a 2% sample and a monthly review, and L5 keeps 0.5%, never zero, after a much longer track record.</p>
+<p>The five scales in the Atlas measure different things, so I'm not merging them into one ruler. The <a href="../crosswalk/">scale cross-walk</a> shows which scale answers which question, and how they bound each other.</p>
+<p>"Full autonomy" was the wrong phrase. Nothing in the Atlas runs without written limits.</p>
+<p><strong>Decided:</strong> 18 Dec 2026.</p>
+<h2>3. Replay, erasure and legal hold</h2>
+<p><strong>The position:</strong> personal data is erasable, the hashed receipt stays, and legal hold overrides both for named matters.</p>
+<p><strong>What the Atlas said before.</strong> <a href="https://muthu4all.github.io/agent-motifs/replayable-receipt/">M9 Replayable Receipt</a> keeps a tamper-evident record of every agent action so you can replay a decision months later. It already suggested one workable shape: keep personal fields in a separate store and only their hashes in the receipt. Proven Autonomy's ledger is append-only, and corrections are new events, never edits. M9 offered the hashed shape as one option, not a rule, and nothing in the Atlas said what wins when a person asks to be forgotten and a court case needs the same records kept.</p>
+<p><strong>What it says now.</strong></p>
+<ol>
+<li><strong>Personal data is erasable.</strong> It lives apart from the receipt, and an erasure request removes it there and everywhere it was copied: caches, indexes, memory, logs. See <a href="../erasure-propagation/">erasure</a>.</li>
+<li><strong>The hashed receipt stays.</strong> It keeps personal fields as keyed hashes, whose key is destroyed at erasure, so it still proves what the agent did, with which rule and which versions, without saying to whom.</li>
+<li><strong>Legal hold overrides both for named matters.</strong> While a named matter is open, such as a lawsuit or an investigation, the records it covers are kept: personal data isn't erased and receipts aren't deleted at the end of their retention, until the hold is lifted. A hold names its matter. It isn't a reason to keep everything forever. See <a href="../records-legal-hold/">legal hold</a>.</li>
+</ol>
+<p>Erasure rights and their exceptions differ by country, and I'm not a lawyer. Agree the details with your data protection officer and counsel. The rule above is the shape I design for: <a href="../receipts-erasure-hold/">receipts, erasure and legal hold</a>.</p>
+<p><strong>Decided:</strong> 18 Dec 2026.</p>
+  </div>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

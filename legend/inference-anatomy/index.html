@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LLM serving and inference · The Legend · Architecture Atlas</title>
+<meta name="description" content="How a model turns a prompt into tokens, and why long inputs and outputs cost what they do.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/inference-anatomy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="LLM serving and inference · The Legend · Architecture Atlas">
+<meta property="og:description" content="How a model turns a prompt into tokens, and why long inputs and outputs cost what they do.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/inference-anatomy/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#know-the-material">Know the material</a></div>
+  <h1>LLM serving and inference</h1>
+  <p class="lg-tags"><span class="lg-badge lg-different">Different with agents</span><span class="lg-depth" title="One screen: the failure, the owner, the symptoms and a review question.">Card</span></p>
+  <p class="lede">How a model turns a prompt into tokens, and why long inputs and outputs cost what they do.</p>
+  <section class="card-section"><h2>Classic</h2><p>A served model works in two phases: prefill reads the whole prompt in parallel and stores attention keys and values in a KV cache; decode then writes the answer one token at a time from that cache, which is why output is slower per token and usually priced higher than input.</p></section><section class="card-section"><h2>Agent</h2><p>Every agent step resends a growing context, so prefill climbs with each tool call unless a repeated prefix is cached, and every token written, reasoning and unread JSON included, adds straight to the wait.</p></section><section class="card-section"><h2>Failure moment</h2><p>Why did cutting the prompt by three-quarters barely move the wait? Lindhavn Air's rebooking agent in Oslo took 22 seconds a reply on a snowstorm night, with 600 travelers queuing. The team trimmed its 8,000-token prompt to 2,000 and saved under two seconds. The time was in the output: each reply carried a 900-token "explanation" field an old app had asked for and no screen displayed. The dashboard showed one token total per call, input and output added together, so the slow side never stood out. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>The platform engineer who runs the model gateway splits every trace into input, cached input and output tokens, and gives each step a latency budget the airline's disruption manager has agreed to.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>Replies get slower as a conversation or agent run goes on.</li>
+<li>Long answers are slow even when the prompt is short.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../time-to-first-token/">Time to first token</a>: mostly queueing and prefill; the rest of the wait is decode.</li>
+<li><a href="../prompt-caching/">Prompt caching</a>: skips prefill for a repeated prefix; it does nothing for output.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>In your slowest agent step, how much of the wait is reading the prompt, and how much is writing the answer?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/agent-motifs/system-words/#prompt-cache">System words for AI agents: prompt cache hit rate</a></li>
+<li>Designed for Agents · D46 · posts 7 Feb</li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Know the material</h2><ul><li><a href="../geo-location/">Geo and location</a><span class="lg-badge lg-same">Same with agents</span></li><li><a href="../storage-primitives/">Distributed storage primitives</a><span class="lg-badge lg-same">Same with agents</span></li><li><a href="../counting-top-k/">Counting and top-K</a><span class="lg-badge lg-same">Same with agents</span></li><li><a href="../request-journey/">What happens when you open a photo</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../search-internals/">How search works (inverted index)</a><span class="lg-badge lg-same">Same with agents</span></li><li><a href="../first-principles-design/">Design from first principles</a><span class="lg-badge lg-same">Same with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

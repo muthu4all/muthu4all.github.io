@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Context engineering (the context stack) · The Legend · Architecture Atlas</title>
+<meta name="description" content="Context engineering decides which instructions, tools, evidence and history enter each call, in what order and within what budget.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/context-engineering/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Context engineering (the context stack) · The Legend · Architecture Atlas">
+<meta property="og:description" content="Context engineering decides which instructions, tools, evidence and history enter each call, in what order and within what budget.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/context-engineering/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#keep-it-correct">Keep it correct</a></div>
+  <h1>Context engineering (the context stack)</h1>
+  <p class="lg-tags"><span class="lg-badge lg-different">Different with agents</span><span class="lg-depth" title="A full explainer with a diagram, hard parts, tools and sources.">Page</span></p>
+  <p class="lede">Context engineering decides which instructions, tools, evidence and history enter each call, in what order and within what budget.</p>
+  <section class="card-section"><h2>Classic</h2><p>In ordinary software each call gets exactly the inputs it needs, and a long job keeps its state in a database or a checkpoint, not in one growing log that it rereads at every step.</p></section><section class="card-section"><h2>Agent</h2><p>An agent rereads its whole context window at every step, so someone has to decide what goes into each call (instructions, tools, evidence, history), in what order and within what budget; and when a long task is compacted into a summary, the goal, the constraints and the approvals must come through it word for word.</p></section><section class="card-section"><h2>Failure moment</h2><p>A recruiting firm in Toronto ran one long agent session to screen 80 applicants for an operations-manager role and send each one their next step. At the start, the recruiter typed one exception: two applicants had applied in confidence, so nobody was to contact their current employers before an offer. Around the 45th applicant the session reached its limit and was compacted. The summary kept the job, "screen the 80 applicants and send next steps, including reference requests", and lost the exception. The agent sent reference requests to both current employers. The recruiter's spot check compared outgoing emails with the do-not-contact flags in the applicant tracking system, and those flags were blank, because the request lived only in the chat. The next morning one of the two was asked into her manager's office. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>What no summary may drop is the head of recruiting's call: confidential applications, consent a candidate withdrew, limits a client set. Getting that list through every compaction is work for a context engineer, someone who designs what goes into each model call (the title is still settling), who keeps the list outside the history and reruns a planted-exception test whenever the summarizer changes.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>The agent follows an instruction early in a long session and ignores it later.</li>
+<li>Answers get worse as a task runs, though nothing else changed.</li>
+<li>The session summary reads well but is missing an exception someone typed at the start.</li>
+<li>Each step costs more than the last, because every step rereads old tool output.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../context-rot/">Context rot</a>: the model gets less reliable as its input grows; context engineering is what you do about it.</li>
+<li><a href="../compaction-note/">Compaction Note</a>: the one rule for compaction, that the goal, constraints and approvals are written down and never dropped; this page is the whole stack around that rule.</li>
+<li><a href="../agent-memory/">Agent memory</a>: what carries over from one session to the next; context engineering decides what is in front of the model in this call.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>If your agent's longest task were compacted halfway through, which instruction would you least like to lose, and where is it written down outside the chat?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/agent-motifs/context-pack/">Context Pack, Agent Motif M12</a>: one shared, versioned pack that every assistant on a team loads.</li>
+<li><a href="https://muthu4all.github.io/agent-motifs/system-words/#context-rot">System words for AI agents: context rot</a></li>
+</ul></section><section class="card-section"><h2>Diagram</h2><figure class="lg-diagram"><svg viewBox="0 0 520 860" role="img" aria-labelledby="dce-t"><title id="dce-t">One call's context as a stack: instructions, tools, the pinned note, evidence and history, inside a token budget. Compaction rewrites the history but never the pinned note. The model reads all of it at every step.</title><defs><marker id="dce-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="dce-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="dce-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="dce-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><text x="14" y="34" text-anchor="start" class="t" font-size="28" font-weight="700">One call's context</text><rect x="10" y="52" width="432" height="528" rx="16" class="n-src e-dash"/><rect x="24" y="66" width="404" height="92" rx="12" class="n-sys"/><text x="226.0" y="109" text-anchor="middle" class="t" font-size="28" font-weight="650">Instructions</text><text x="226.0" y="137" text-anchor="middle" class="t2" font-size="22">short, stable, cached</text><rect x="24" y="168" width="404" height="92" rx="12" class="n-sys"/><text x="226.0" y="211" text-anchor="middle" class="t" font-size="28" font-weight="650">Tools</text><text x="226.0" y="239" text-anchor="middle" class="t2" font-size="22">only what this task needs</text><rect x="24" y="270" width="404" height="92" rx="12" class="n-guard"/><text x="226.0" y="313" text-anchor="middle" class="tt" font-size="28" font-weight="650">Pinned note</text><text x="226.0" y="341" text-anchor="middle" class="t2" font-size="22">goal, limits, exceptions</text><rect x="24" y="372" width="404" height="92" rx="12" class="n-sys"/><text x="226.0" y="415" text-anchor="middle" class="t" font-size="28" font-weight="650">Evidence</text><text x="226.0" y="443" text-anchor="middle" class="t2" font-size="22">fetched when a step needs it</text><rect x="24" y="474" width="404" height="92" rx="12" class="n-ai"/><text x="226.0" y="517" text-anchor="middle" class="ta" font-size="28" font-weight="650">History</text><text x="226.0" y="545" text-anchor="middle" class="t2" font-size="22">old turns become a summary</text><line x1="470" y1="66" x2="470" y2="566" class="e-ai"/><line x1="458" y1="66" x2="482" y2="66" class="e-ai"/><line x1="458" y1="566" x2="482" y2="566" class="e-ai"/><text transform="translate(500,316) rotate(90)" text-anchor="middle" class="ta" font-size="22" font-weight="650">token budget</text><line x1="226" y1="582" x2="226" y2="618" class="e-ai" marker-end="url(#dce-a)"/><circle cx="226" cy="694" r="78" class="n-ai"/><text x="226" y="684" text-anchor="middle" class="ta" font-size="26" font-weight="700">Model</text><text x="226" y="716" text-anchor="middle" class="t2" font-size="20">rereads it</text><text x="226" y="740" text-anchor="middle" class="t2" font-size="20">every step</text><text x="260" y="812" text-anchor="middle" class="tt" font-size="22" font-weight="650">Compaction rewrites the history,</text><text x="260" y="842" text-anchor="middle" class="tt" font-size="22" font-weight="650">never the pinned note.</text></svg></figure>
+
+<p><em>One call's context, from the top. Gray is what you write or fetch for the call, amber is what the agent produced itself, and teal is the control: the pinned note that compaction may not touch. Illustrative.</em></p>
+<p>How I'd build each layer:</p>
+<ol>
+<li><strong>Instructions.</strong> Short and stable, at the top. A stable top also lets prompt caching work, because a prompt cache reuses only the unchanged beginning of a prompt.</li>
+<li><strong>Tools.</strong> Only the tools this task needs. Every tool description is reread at every step.</li>
+<li><strong>The pinned note.</strong> The goal, the constraints, the exceptions and the approvals, written as data and reloaded on every call. Compaction may rewrite the history; it never writes this note.</li>
+<li><strong>Evidence.</strong> Fetched when a step needs it, cut to what that step needs. Keep record ids and file paths in the context rather than whole documents, so the agent can fetch them again.</li>
+<li><strong>History.</strong> Recent turns as they were, older turns summarized, and old tool results cleared first. OpenAI's Responses API and Google's Agent Development Kit both compact once a threshold is crossed, replacing older context with something shorter; ADK can keep a set number of recent events as they were. Anthropic calls clearing old tool results one of the safest, lightest forms of compaction.</li>
+</ol>
+<p>Where things sit matters too. Liu and colleagues found that models use information at the start or the end of a long input better than information in the middle, so the pinned note goes at the top or right next to the latest turn, never buried in the history.</p></section><section class="card-section"><h2>Hard parts</h2><ul>
+<li>A summary is written by a model, so it can drop or soften a constraint without telling anyone. That's why the pinned note sits outside the summary instead of inside it.</li>
+<li>Exceptions arrive in passing: "oh, and two of them applied in confidence." Someone has to turn a remark into a pinned item. The agent can propose one; a person confirms it. An exception like that also belongs in the system of record, where the recruiter's spot check would have seen it.</li>
+<li>The pinned note grows until it is the problem. Cap it, and move anything long into a system the agent reads when it needs to.</li>
+<li>A bigger window doesn't remove the job. Chroma's Context Rot study (Jul 2025) found that LLM performance gets less reliable as input length grows, even on simple tasks. Room for a million tokens isn't attention for a million tokens.</li>
+<li>Caching and freshness pull against each other. Everything below the first changed line is a cache miss, so order the stack from the most stable part to the least.</li>
+<li>Sub-agents can keep a long search out of the main context and hand back a short summary. I split agents only at a trust, data or ownership boundary, so I try a tool that returns a short summary first.</li>
+<li>Context failures don't show up in averages. Test long sessions on purpose: plant a constraint in the first turn, run past a compaction, and check that it still holds at the end.</li>
+</ul></section><section class="card-section"><h2>Tools</h2><ul>
+<li>Anthropic's Claude API: server-side compaction for long conversations, and context editing that clears old tool results past a threshold.</li>
+<li>OpenAI's Responses API: compaction, either inside a request once a threshold is crossed or through a separate compact endpoint.</li>
+<li>Google's Agent Development Kit (ADK): event compaction, which summarizes older events and keeps the most recent ones as they were.</li>
+<li>LangChain: a summarization middleware for agents that compresses older messages and keeps the recent ones.</li>
+<li>A project file that every session loads, such as AGENTS.md: the cheapest place to pin what must never be forgotten.</li>
+</ul></section><section class="card-section"><h2>Sources</h2><ul>
+<li>N. F. Liu and others, <a href="https://aclanthology.org/2024.tacl-1.9/">Lost in the Middle: How Language Models Use Long Contexts</a>, Transactions of the ACL 12, 2024.</li>
+<li>K. Hong, A. Troynikov and J. Huber, <a href="https://www.trychroma.com/research/context-rot">Context Rot: How Increasing Input Tokens Impacts LLM Performance</a>, Chroma, July 2025.</li>
+<li>Anthropic, <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>, 29 Sep 2025.</li>
+<li>Vendor documentation: OpenAI, <a href="https://developers.openai.com/api/docs/guides/compaction">Compaction</a>; Google ADK, <a href="https://adk.dev/context/compaction/">Context compaction</a>; Claude, <a href="https://platform.claude.com/docs/en/build-with-claude/compaction">Compaction overview</a> and <a href="https://platform.claude.com/docs/en/build-with-claude/context-editing">Context editing</a>.</li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Keep it correct</h2><ul><li><a href="../context-window-limits/">Context window limits</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../structured-outputs/">Structured outputs and schemas</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../context-rot/">Context rot</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../query-rewriting/">Query rewriting and decomposition</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../citation-grounding/">Citation grounding</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../index-freshness/">Index freshness, edits and deletes</a><span class="lg-badge lg-worse">Worse with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

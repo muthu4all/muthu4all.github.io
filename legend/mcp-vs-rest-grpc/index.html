@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Protocol choice (GraphQL, gRPC, now MCP) · The Legend · Architecture Atlas</title>
+<meta name="description" content="Pick the protocol by who calls it: people&#x27;s apps, services or agents.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/mcp-vs-rest-grpc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Protocol choice (GraphQL, gRPC, now MCP) · The Legend · Architecture Atlas">
+<meta property="og:description" content="Pick the protocol by who calls it: people&#x27;s apps, services or agents.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/mcp-vs-rest-grpc/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#is-the-old-system-ready">Is the old system ready?</a></div>
+  <h1>Protocol choice (GraphQL, gRPC, now MCP)</h1>
+  <p class="lg-tags"><span class="lg-badge lg-different">Different with agents</span><span class="lg-depth" title="One screen: the failure, the owner, the symptoms and a review question.">Card</span></p>
+  <p class="lede">Pick the protocol by who calls it: people&#x27;s apps, services or agents.</p>
+  <section class="card-section"><h2>Classic</h2><p>REST exposes resources over HTTP to almost any client, GraphQL lets an app ask for exactly the fields it needs, and gRPC gives services fast calls typed by a schema, so the protocol follows the caller.</p></section><section class="card-section"><h2>Agent</h2><p>An agent knows only the schema, the descriptions and the errors, so it usually needs a few task-shaped tools, often exposed through MCP, in front of the existing APIs instead of raw access to them.</p></section><section class="card-section"><h2>Failure moment</h2><p>"Just point the agent at the GraphQL API; it can ask for anything." That was the plan at Corvalle Bank when a partner's AI agent needed monthly summaries for small-business customers. The agent asked for nearly every field the schema exposed: 14 months of transactions, payee names and notes, to answer "how was this month?" All of it was within its permissions, and far more than the task needed, now sitting in another company's prompt. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>The API product owner decides which caller gets which door, with the security team approving what an agent-facing tool may return.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>The agent can't read your API: terse names, empty errors, no descriptions.</li>
+<li>Agent calls return far more data than the task needed.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../mcp/">MCP for tools and data</a>: the protocol itself; this card is about when to use it and what stays behind it.</li>
+<li><a href="../api-for-agent-callers/">API design process</a>: making any API readable for agents; this card picks the protocol per caller.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>Who calls this interface, people's apps, other services or agents, and does each get the door built for it?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/lift-standard/standard/architecture/">LIFT reference architecture</a></li>
+<li><a href="https://muthu4all.github.io/load-bearing/scanner/">lb-scan, the Load-Bearing scanner</a></li>
+<li>Designed for Agents · D20 · posts 12 Jan</li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Is the old system ready?</h2><ul><li><a href="../microservices-tradeoff/">Microservices as a trade-off</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../modular-monolith/">Modular monolith and when to extract</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../api-for-agent-callers/">API design process</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../content-based-router-llm/">A model as content-based router</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../canonical-data-model/">Message translator and canonical data model</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../scatter-gather/">Splitter, aggregator and scatter-gather</a><span class="lg-badge lg-different">Different with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

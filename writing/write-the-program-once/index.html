@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stop Calling the LLM. Ask It to Write the Program Once.</title>
+<meta name="description" content="A Tuesday morning in Berlin. The claims operations lead at a mid-size insurer is looking at two home claims on her screen. Same policy plan. Same kind of damage. Same region. Filed a day apart. The…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/write-the-program-once/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Stop Calling the LLM. Ask It to Write the Program Once.">
+<meta property="og:description" content="A Tuesday morning in Berlin. The claims operations lead at a mid-size insurer is looking at two home claims on her screen. Same policy plan. Same kind of damage. Same region. Filed a day apart. The…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/write-the-program-once/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/write-the-program-once/C42-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#the-compile-once-enterprise">The Compile-Once Enterprise</a></nav>
+  <div class="eyebrow">Essay · 18 Dec 2026</div>
+  <h1>Stop Calling the LLM. Ask It to Write the Program Once.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="C42-1-cover-poster.jpg" alt="Cover: Stop Calling the LLM. Ask It to Write the Program Once." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>A Tuesday morning in Berlin. The claims operations lead at a mid-size insurer is looking at two home claims on her screen. Same policy plan. Same kind of damage. Same region. Filed a day apart.</p>
+<p>The AI assistant worked out the deductible for both. One says $500. The other says $250.</p>
+<p>The deductible rule hasn't changed since 2019. It's a table and three exceptions. A junior analyst could do it on paper.</p>
+<p>But every time a claim comes in, the assistant sends the policy wording, the claim and a long prompt to a large language model, and asks it to work the deductible out from scratch. Forty thousand times a month. At about $0.02 a call, that's $800 a month, for one calculation. <em>(The insurer, the people and every figure here are illustrative.)</em></p>
+<p>The $800 isn't what got her attention. The two different answers did.</p>
+<p>"Why are we asking a model the same question 40,000 times," she asked, "when the answer never changes?"</p>
+<p>That's the right question. Here's my answer.</p>
+<p><strong>If you ask the same question 40,000 times a month, you don't need an answer. You need a program.</strong></p>
+<p>This is part 3 of 7 in the Compile-Once series, an idea I've been working on. In one line: the LLM builds, code runs. Company data sits in bounded Data Spheres reached through contracts. A model works only in the Forge, at build time, writing small tested programs called Capsules. Those run as plain code with zero model calls, get shared in a Capsule Exchange, and get combined into Constellations for bigger jobs.</p>
+<p>Today is about the Forge: the one place the model is allowed to work.</p>
+<p><strong>Two places AI can work</strong></p>
+<p>Run-time AI is what most companies have built. Every request goes to a model. The model reads, thinks and answers, every single time. You pay every time, you wait every time, and you hope the answer matches yesterday's.</p>
+<p>Build-time AI works differently. The model shows up when something changes: a new rule, a new report, a new data field. It writes a small program and the tests for it. People check it. Then the program runs, millions of times, with no model in the path.</p>
+<p>Here's my contrarian bit: <strong>most of your AI calls aren't questions. They're the same calculation in different clothes.</strong></p>
+<p>"What's the deductible?" "Is this claim over the limit?" "Which repairer is nearest?" "Has this invoice been paid already?" These have one right answer from known data. A model can find it. A program finds it every time, in milliseconds, for almost nothing.</p>
+<p><strong>What happens inside the Forge</strong></p>
+<p>Think of a restaurant kitchen pass. Nothing reaches the customer until it has gone down the line and the head chef has looked at the plate.</p>
+<figure><img src="C42-2-in-article-forge-kitchen-pass.jpg" alt="Caption: The Forge as a kitchen pass. The AI steps are in amber, the checks in gray and the people in white. Nothing reaches the Capsule Exchange until the owner signs." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: The Forge as a kitchen pass. The AI steps are in amber, the checks in gray and the people in white. Nothing reaches the Capsule Exchange until the owner signs.</figcaption></figure>
+
+<ol>
+<li>
+<p><strong>A request in plain words.</strong> "Work out the deductible for a home claim from the policy plan, the claim type and the region." It's made against one Data Sphere, here the Policy sphere.</p>
+</li>
+<li>
+<p><strong>A spec.</strong> Someone sits with the claims team and writes down the inputs, the outputs, twenty real examples, the three exceptions, and the one thing that must never happen (a deductible larger than the claim).</p>
+</li>
+<li>
+<p><strong>Generated code.</strong> A coding agent reads the Policy sphere's contract and writes a small program. In this case, about 120 lines.</p>
+</li>
+<li>
+<p><strong>Tests.</strong> A second agent writes the tests from the spec, not from the code, so the code doesn't grade its own homework. Golden cases from fifty past claims. Edge cases: zero damage, a claim over the limit, the flood exception. Permission cases: the program must not touch payment or customer data.</p>
+</li>
+<li>
+<p><strong>A sandbox.</strong> The tests run in a locked box with no network and no production data. If anything fails, the agent fixes the code and the tests run again.</p>
+</li>
+<li>
+<p><strong>An access check.</strong> The program's data access is compared with the sphere's contract. It may read the fields it declared, and nothing else.</p>
+</li>
+<li>
+<p><strong>The owner signs.</strong> A named person in claims operations reads a short summary and the test results, and approves. The Capsule ships with a manifest that says, in one line, <em>runtime model calls: none</em>.</p>
+</li>
+</ol>
+<p>That's where AI agents earn their keep in this design. They don't sit in the middle of every claim. They sit in the Forge, writing, testing and fixing, and then they get out of the way.</p>
+<p>When the deductible table changes next spring, nobody edits the code by hand. The owner asks the Forge for version 1.1. The old tests run again, new ones get added, and version 1.0 stays ready to roll back.</p>
+<p><strong>The arithmetic (illustrative, and I mean it)</strong></p>
+<p>Let's scale the Berlin example to a million calls a month. Every number below is illustrative. Real prices depend on the model, the prompt size and the contract, and they keep falling.</p>
+<p><strong>Option A: call the model every time.</strong><br>
+→ 1,000,000 calls × $0.02 = about $20,000 a month<br>
+→ Energy: Google reported in August 2025 that a median Gemini Apps text prompt used about 0.24 Wh. Long prompts with policy wording will use more. Call it 0.3 Wh, and a million calls is about 300 kWh a month.<br>
+→ And the same question can still get two answers.</p>
+<p><strong>Option B: write the program once.</strong><br>
+→ One Forge build: a few hundred model calls while it writes, tests and fixes. Call it $50, plus half a day of the owner's time.<br>
+→ 1,000,000 runs of plain code at a few milliseconds each: under $5 of compute, and well under 1 kWh.<br>
+→ Rebuild four times a year when the rules change.<br>
+→ The same input gives the same answer. Every time.</p>
+<figure><img src="C42-3-in-article-cost-energy-chart.jpg" alt="Caption: A month at a million calls, both ways. All figures are illustrative; your numbers will differ. The shape usually doesn&#x27;t." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: A month at a million calls, both ways. All figures are illustrative; your numbers will differ. The shape usually doesn&#x27;t.</figcaption></figure>
+
+<p>Here's the honest part. Model prices drop every year, so the cost argument gets weaker every year. The other argument doesn't move at all. A program gives the same answer to the same question. A model, asked from scratch, might not.</p>
+<figure><img src="C42-4-in-article-month-of-counters.gif" alt="Caption: One month, two counters. &quot;Calling the LLM&quot; climbs every day. &quot;Compiled once&quot; has one build and then stays flat. Illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)" width="1000" height="625" loading="lazy" decoding="async"><figcaption>Caption: One month, two counters. &quot;Calling the LLM&quot; climbs every day. &quot;Compiled once&quot; has one build and then stays flat. Illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)</figcaption></figure>
+
+<p>Pick a side: <strong>should an LLM ever calculate money at run time? Yes or no?</strong></p>
+<p><strong>Not every capsule is pure code</strong></p>
+<p>Some jobs need perception, not reasoning. A scanned claim form has to be read before any rule can run on it.</p>
+<p>So the Forge writes glue code around a small, local model. For reading text from scans, that could be an open-source OCR engine such as Tesseract or PaddleOCR. The model's version is pinned. It's tested on 200 sample scans like everything else. It's declared in the manifest. And it never calls out to a big general-purpose model.</p>
+<p>A small model inside a sealed box is still a sealed box.</p>
+<p><strong>The person who writes the spec</strong></p>
+<p>The hardest step on the pass isn't the code. It's step 2.</p>
+<p>The three exceptions in the deductible rule live in one person's head in claims. Someone has to get them out and onto paper before any agent writes a line.</p>
+<p>That's the job of a forward deployed engineer, or FDE. Palantir made the title famous in the early 2010s for engineers who sit with the customer instead of behind a ticket queue, and AI companies are hiring them now. In a Compile-Once setup, the FDE sits with the business, turns "you know, the usual deductible thing" into a Forge spec, and stays for the review. The titles are still settling. The work isn't.</p>
+<p><strong>The hard parts</strong></p>
+<p>→ Deterministic isn't the same as correct. If the golden cases miss the flood exception, the program is wrong, the same way, every time. Tests are only as good as the examples behind them.</p>
+<p>→ The build isn't free. Review time, tests to maintain, rebuilds when rules change. For a question asked 30 times a month, just call the model.</p>
+<p>→ Rubber-stamp approval. If owners approve without reading the tests, you've moved the risk, not removed it. Keep the review small and specific.</p>
+<p>→ Model creep. Someone adds a model call to a capsule "just for this one edge case". Then another. Declare it, test it, or send the case to a person.</p>
+<p>→ Contracts drift. When the policy system adds a field or renames one, every capsule bound to that sphere has to be rebuilt and retested before the change goes live.</p>
+<p>→ Some questions really are open. "Why is this customer angry?" has no table. Send it to a model on purpose, with a person accountable for what happens next.</p>
+<p>I'm not sure where the line between "program" and "model" will sit in five years. I suspect it'll move toward programs for routine work, and toward models for everything messy. But I'd bet on that line existing.</p>
+<p><strong>Tools to try</strong></p>
+<p>For the Forge's writing step, any good coding agent works: Anthropic's Claude Code, OpenAI's Codex (which runs each task in its own cloud sandbox), Google's open-source Gemini CLI, or Kiro from AWS, which is built around specs (requirements, design, tasks) before code. Wire the request → code → test → fix loop together with LangGraph or your CI pipeline. Use Open Policy Agent for the access check, containers for the sandbox, and Tesseract or PaddleOCR when a capsule has to read scans.</p>
+<p>None of them is the Forge on its own. The Forge is the discipline: spec, tests, sandbox, access check, owner.</p>
+<p><strong>The opportunity</strong></p>
+<p>Look at last month's AI gateway logs at any large company. I'd expect a big share of calls to be the same few questions asked over and over. Every one of those is a candidate to compile.</p>
+<p>Who pays? COOs and CFOs watching per-call AI bills grow with volume. Risk and audit teams who'd rather review a program than a prompt. Insurers, banks, telcos and hospitals, anyone with high-volume routine decisions.</p>
+<p>What gets built:<br>
+→ Repeated-prompt audits: mine gateway logs, find the questions asked 10,000 times, rank them by cost and risk<br>
+→ Forge platforms: spec, generate, test, sandbox, access check and owner sign-off as one governed pipeline<br>
+→ Capsule test suites: golden, edge and permission cases as a product, per industry<br>
+→ FDE services: people who sit with claims, finance or operations and turn tribal knowledge into Forge specs</p>
+<p>The model is brilliant at writing programs. Let it write them. Then let the programs do the work.</p>
+<p>This is part 3 of 7 in the Compile-Once series. Tomorrow: Why Does Every New Report Still Need a Ticket?</p>
+<hr>
+<p>Tag the person who signs off your AI bill every month. They'll want to see the arithmetic.</p>
+<p><strong>Your turn</strong><br>
+<strong>What would you compile first: a calculation, a lookup or a check?</strong></p>
+</div>
+<div class="tags"><span>#CompileOnce</span><span>#AgenticAI</span><span>#AIArchitecture</span><span>#GenerativeAI</span><span>#LLMOps</span><span>#EnterpriseAI</span><span>#InsurTech</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../data-spheres/"><span>&#8592; Previous</span>Your Data Isn&#x27;t a Lake. It&#x27;s a Set of Spheres With Contracts.</a><a class="next" href="../pilot-saved-400-hours/"><span>Next &#8594;</span>Your AI Pilot Saved 400 Hours. Your Budget Didn&#x27;t Move.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>

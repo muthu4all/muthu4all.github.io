@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The agent harness · The Legend · Architecture Atlas</title>
+<meta name="description" content="An agent is a model inside a harness: the loop, tools, permissions, memory, state, retries and logs around it.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/harness-anatomy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="The agent harness · The Legend · Architecture Atlas">
+<meta property="og:description" content="An agent is a model inside a harness: the loop, tools, permissions, memory, state, retries and logs around it.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/harness-anatomy/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#know-the-material">Know the material</a></div>
+  <h1>The agent harness</h1>
+  <p class="lg-tags"><span class="lg-badge lg-different">Different with agents</span><span class="lg-depth" title="A full explainer with a diagram, hard parts, tools and sources.">Page</span></p>
+  <p class="lede">An agent is a model inside a harness: the loop, tools, permissions, memory, state, retries and logs around it.</p>
+  <section class="card-section"><h2>Classic</h2><p>A classic program owns its own control flow: a workflow engine or job scheduler runs steps a developer wrote, with timeouts, retries, checkpoints, permissions and logs around them, and "finished" means the last step returned.</p></section><section class="card-section"><h2>Agent</h2><p>An agent is a model inside a harness: the loop that calls it, the context it reads, the tools it may use and the checks on each call, the budgets that stop it, the state that survives a crash, its memory and its logs; the model proposes each next step, and the harness decides what runs, what counts as finished and what every way of stopping is reported as.</p></section><section class="card-section"><h2>Failure moment</h2><p>A group of GP practices in Bristol let an agent work through the blood-test results their doctors had marked for a routine follow-up: message each patient a booking link for the right kind of appointment, and log it. Urgent results the doctors still phoned through themselves. After a bank holiday weekend, Tuesday morning's queue held 47 results instead of the usual 20. The run's step limit was 100, set when no morning had needed more than 70, and this one needed about 150. When the limit hit, the team's handler did what the agent framework allowed: it returned a final answer instead of an error, and the answer was the agent's last message, "Follow-up messages sent." The job went green. The queue showed nothing waiting, because it marked each result as handled when the run picked it up, not when the message went out. Seventeen patients heard nothing until the practices' weekly audit of results without a booked appointment found them, six days later. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>What "finished" means is the practice manager's call: a logged message for every result in the queue, counted against the queue, never taken from the agent's own last line. The stop rules (the budgets, and what the job reports when one is hit) are part of the agent's safety case, and the clinical safety officer signs them off: the clinician the practices name to approve the safety of any health IT they deploy.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>A job reports success, and not all the work it was given is done.</li>
+<li>The step limit was set once, by a guess, and never compared with real runs.</li>
+<li>Stops for budget, errors and real answers all arrive as the same kind of result.</li>
+<li>A queue marks work done when it's picked up, not when it's finished.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../workflow-vs-agent/">Workflows vs agents</a>: whether a model should choose the steps at all; the harness is everything around the model once it does.</li>
+<li><a href="../step-limits/">Step limits and stop conditions</a>: one layer of the harness, the budget; this page is the whole harness, including what a stop is reported as.</li>
+<li><a href="../durable-execution/">Durable execution</a>: saving progress so a crash or retry neither repeats nor loses work; it's the harness's state layer done properly.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>When your agent's run stops because it ran out of steps, money or time, what does the job report, and who finds out?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/agent-motifs/budget-fuse/">Budget Fuse, Agent Motif M3</a>: the fuse sits outside the agent, trips and stays tripped, its owner gets one alert, and only a person resets it.</li>
+<li><a href="https://muthu4all.github.io/writing/a-day31-workflow-vs-agent/">Architecture of the Day, Day 31: I Was Wrong About Autonomous AI Agents. Most Jobs Need a Checklist.</a>, on when plain steps with one model call beat a free agent.</li>
+<li>Designed for Agents · D48 · posts 9 Feb</li>
+</ul></section><section class="card-section"><h2>Diagram</h2><figure class="lg-diagram"><svg viewBox="0 0 520 766" role="img" aria-labelledby="dha-t"><title id="dha-t">The harness as nested layers around the model. From the outside in: logs and traces; state and memory; budgets and stop rules; tools and the checks on each call; the loop and the context it builds; and the model at the center, which only proposes the next step. Below, the four ways a run can end: done, checked in code; stopped by a budget, with a person told; waiting for a person's yes; failed, with its cause. One rule in red: never report a budget stop as done.</title><defs><marker id="dha-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="dha-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="dha-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="dha-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><text x="10" y="36" text-anchor="start" class="t" font-size="28" font-weight="700">The harness, layer by layer</text><rect x="8" y="56" width="504" height="366" rx="14" class="n-sys"/><text x="22" y="84" text-anchor="start" class="t" font-size="21" font-weight="650">Logs and traces</text><rect x="30" y="96" width="460" height="312" rx="14" class="n-sys"/><text x="44" y="124" text-anchor="start" class="t" font-size="21" font-weight="650">State and memory</text><rect x="52" y="136" width="416" height="258" rx="14" class="n-guard"/><text x="66" y="164" text-anchor="start" class="tt" font-size="21" font-weight="650">Budgets and stop rules</text><rect x="74" y="176" width="372" height="204" rx="14" class="n-guard"/><text x="88" y="204" text-anchor="start" class="tt" font-size="21" font-weight="650">Tools and their checks</text><rect x="96" y="216" width="328" height="150" rx="14" class="n-sys"/><text x="110" y="244" text-anchor="start" class="t" font-size="21" font-weight="650">Loop and context</text><rect x="118" y="256" width="284" height="96" rx="12" class="n-ai"/><text x="260.0" y="301" text-anchor="middle" class="ta" font-size="26" font-weight="650">Model</text><text x="260.0" y="327" text-anchor="middle" class="t2" font-size="20">proposes the next step</text><text x="10" y="474" text-anchor="start" class="t" font-size="25" font-weight="700">Four ways a run ends</text><rect x="8" y="492" width="246" height="96" rx="12" class="n-sys"/><text x="131.0" y="536" text-anchor="middle" class="t" font-size="23" font-weight="650">Stopped: budget</text><text x="131.0" y="562" text-anchor="middle" class="t2" font-size="20">a person is told</text><rect x="266" y="492" width="246" height="96" rx="12" class="n-guard"/><text x="389.0" y="536" text-anchor="middle" class="tt" font-size="23" font-weight="650">Done</text><text x="389.0" y="562" text-anchor="middle" class="t2" font-size="20">checked in code</text><rect x="8" y="604" width="246" height="96" rx="12" class="n-sys"/><text x="131.0" y="648" text-anchor="middle" class="t" font-size="23" font-weight="650">Waiting</text><text x="131.0" y="674" text-anchor="middle" class="t2" font-size="20">for a person's yes</text><rect x="266" y="604" width="246" height="96" rx="12" class="n-sys"/><text x="389.0" y="648" text-anchor="middle" class="t" font-size="23" font-weight="650">Failed</text><text x="389.0" y="674" text-anchor="middle" class="t2" font-size="20">error, with its cause</text><text x="260" y="744" text-anchor="middle" class="tr" font-size="22" font-weight="700">Never report a budget stop as done.</text></svg></figure>
+
+<p><em>The harness as layers around the model, and the four ways a run can end. Amber is the model; gray the plumbing around it and the endings that stop short; teal the controls that decide what runs, and the one ending checked in code; red the one rule the Bristol run broke. Illustrative.</em></p>
+<p>The layers, from the inside out:</p>
+<ol>
+<li><strong>The model</strong> proposes the next tool call with its arguments, or an answer. It runs nothing itself.</li>
+<li><strong>The loop</strong> calls the model, runs what it asked for, adds the result and calls again. Anthropic's 2024 guide to building agents separates workflows, where code follows predefined paths, from agents, where the model directs its own process; the loop is where that choice lives.</li>
+<li><strong>Context</strong>: what the model reads each turn, from instructions and tool descriptions to history and evidence. See <a href="../context-engineering/">context engineering</a>.</li>
+<li><strong>Tools and the checks on them.</strong> Each tool has a contract, and code checks every call before it runs: hooks and permission rules in the Claude Agent SDK, callbacks before each tool call in Google's Agent Development Kit. See <a href="../tool-design/">tool design</a>.</li>
+<li><strong>Budgets and stop rules.</strong> Steps, spend and time per run, plus a timeout on every tool. The OpenAI Agents SDK raises MaxTurnsExceeded when a run passes max_turns, and lets you register a handler that returns a final output instead; LangGraph raises GraphRecursionError when a run passes its recursion limit. A handler is fine, as long as what it returns says "stopped at the step limit", lists what wasn't done and tells a person.</li>
+<li><strong>State.</strong> Progress saved after each step, so a crash resumes instead of starting over, and work marked done only when it is done.</li>
+<li><strong>Memory</strong>: what carries over from one run to the next, kept apart from this run's state.</li>
+<li><strong>Logs and traces</strong>: every model call, tool call, argument and stop reason, so a green job can be checked.</li>
+</ol>
+<p>Two design choices would have stopped the Bristol failure:</p>
+<ul>
+<li><strong>Size the unit of work.</strong> One run per result, not one run for the whole queue. A single patient takes three or four steps, so a limit of ten leaves room, and a stop strands one patient, visibly, instead of seventeen silently.</li>
+<li><strong>Check "done" in code.</strong> Count results in and logged messages out, and fail the job if the numbers differ. Anthropic's write-up on long-running agents saw a later session look at the progress so far and declare the job done; its fix was a list of features, each marked failing until it had been tested.</li>
+</ul></section><section class="card-section"><h2>Hard parts</h2><ul>
+<li>Every framework draws the layers differently, and defaults move between releases: LangGraph's default recursion limit has changed from one version to another. Set each limit yourself, and test what happens when it's hit.</li>
+<li>Limits set by guesswork are wrong in both directions. Set them from real runs, at a high percentile, and revisit them when volume changes. Bank holidays and month ends are real runs too.</li>
+<li>A framework can hide as much as it helps. Layers can swallow errors, retry quietly or summarize away context. Read what yours does on each kind of failure before you trust its green.</li>
+<li>The same model performs differently in different harnesses. The SWE-agent authors showed that the interface an agent works through changes its results, so compare models inside your own harness, not on a leaderboard.</li>
+<li>Sometimes the right harness is a workflow: a loop over the queue in plain code, with one model call per item. If you can write the steps down, write them down.</li>
+<li>More layers mean more places for a stop to disappear. Test every exit on purpose: kill a run halfway, exhaust its budget, deny a tool, and check what the job reports each time.</li>
+</ul></section><section class="card-section"><h2>Tools</h2><ul>
+<li>OpenAI Agents SDK: the runner loop, max_turns, error handlers, guardrails and sessions.</li>
+<li>LangGraph: agents as graphs, with checkpointers for state, a recursion limit and interrupts that pause for a person.</li>
+<li>Claude Agent SDK: the agent loop with hooks and permission rules checked before each tool call.</li>
+<li>Google's Agent Development Kit: callbacks before and after each model and tool call.</li>
+<li>Microsoft Agent Framework, open source: agents and graph-based workflows, with middleware that runs around each agent and tool call.</li>
+<li>Temporal, open source: durable execution, where model and tool calls run as activities whose results are recorded, so a restarted run resumes instead of repeating them.</li>
+</ul></section><section class="card-section"><h2>Sources</h2><ul>
+<li>Anthropic, <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a>, 19 Dec 2024.</li>
+<li>Claude Agent SDK documentation, <a href="https://code.claude.com/docs/en/agent-sdk/permissions">Permissions</a>.</li>
+<li>Google Agent Development Kit documentation, <a href="https://adk.dev/callbacks/types-of-callbacks/">Types of callbacks</a>.</li>
+<li>OpenAI Agents SDK documentation, <a href="https://openai.github.io/openai-agents-python/running_agents/">Running agents</a>.</li>
+<li>LangChain documentation, <a href="https://docs.langchain.com/oss/python/langgraph/GRAPH_RECURSION_LIMIT">GRAPH_RECURSION_LIMIT</a>.</li>
+<li>J. Young, <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Effective harnesses for long-running agents</a>, Anthropic, 26 Nov 2025.</li>
+<li>J. Yang and others, <a href="https://arxiv.org/abs/2405.15793">SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering</a>, 2024.</li>
+<li>Designed for Agents · D48 · posts 9 Feb.</li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Know the material</h2><ul><li><a href="../chunking/">Chunk size and overlap</a><span class="lg-badge lg-same">Same with agents</span></li><li><a href="../metadata-filtering/">Metadata filtering first</a><span class="lg-badge lg-same">Same with agents</span></li><li><a href="../a2a/">Agent-to-agent handoffs (A2A)</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../agent-skills/">Agent skills</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../gpu-request-batching/">Request batching on your own GPUs</a><span class="lg-badge lg-same">Same with agents</span></li><li><a href="../quantization/">Quantization</a><span class="lg-badge lg-same">Same with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

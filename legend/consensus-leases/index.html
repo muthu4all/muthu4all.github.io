@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leader election, leases and fencing · The Legend · Architecture Atlas</title>
+<meta name="description" content="Only one worker may lead or own a task, and a fencing token stops a stale one from writing.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/consensus-leases/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Leader election, leases and fencing · The Legend · Architecture Atlas">
+<meta property="og:description" content="Only one worker may lead or own a task, and a fencing token stops a stale one from writing.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/consensus-leases/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#keep-the-record-true">Keep the record true</a></div>
+  <h1>Leader election, leases and fencing</h1>
+  <p class="lg-tags"><span class="lg-badge lg-worse">Worse with agents</span><span class="lg-depth" title="One screen: the failure, the owner, the symptoms and a review question.">Card</span></p>
+  <p class="lede">Only one worker may lead or own a task, and a fencing token stops a stale one from writing.</p>
+  <section class="card-section"><h2>Classic</h2><p>A small cluster picks one leader only when a majority agrees, as Raft and Paxos do, grants time-limited leases, and gives each new holder a higher number, a fencing token, so a resource can refuse a stale holder's writes.</p></section><section class="card-section"><h2>Agent</h2><p>Every model call is a pause of seconds or minutes, so an agent can lose its lease mid-thought and act anyway; leadership belongs outside the agents, and every action carries the token to a gate that checks it.</p></section><section class="card-section"><h2>Failure moment</h2><p>At 6:10 in the evening rush, Kestova Group's route agent in Johannesburg was waiting on a slow model call. Fifty seconds passed with no heartbeat, its lease ran out, and a standby copy took over and sent new routes. Then the first copy's answer arrived, and nothing downstream checked who led. Eleven drivers got two plans, and some customers' parcels went to the wrong end of town. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>The platform team runs the consensus service (etcd, ZooKeeper, Consul, or Kubernetes Lease objects backed by etcd); an AI agent manager, where the role exists, decides which copies may lead and who can force a step-down.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>Two workers did the same task, or sent conflicting instructions.</li>
+<li>A worker wrote after losing its lock.</li>
+<li>Failovers line up with slow model calls, not crashes.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../fenced-lease/">Fenced Lease</a>: the pattern that applies this to agent tasks; this card is the machinery underneath.</li>
+<li><a href="../quorum/">Quorum</a>: the majority rule itself; leader election uses it to pick exactly one leader.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>If an agent copy pauses longer than its lease, what stops its late actions from reaching drivers, customers or partners?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/agent-motifs/system-words/">System words for AI agents</a></li>
+<li>Designed for Agents · D17 · posts 9 Jan</li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Keep the record true</h2><ul><li><a href="../consistency-models/">Consistency models</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../eventual-consistency-fixes/">Fixes for eventual consistency (read-your-writes, monotonic reads)</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../distributed-transactions/">Distributed transactions and sagas</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../workflow-orchestration/">Workflow and job orchestration</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../transactional-financial/">Transactional and financial</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../contention-reservations/">Contention and reservations</a><span class="lg-badge lg-worse">Worse with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Token and cost metrics with alerts · The Legend · Architecture Atlas</title>
+<meta name="description" content="Cost per feature, customer and model, with alerts before the bill surprises anyone.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/cost-metrics-alerts/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Token and cost metrics with alerts · The Legend · Architecture Atlas">
+<meta property="og:description" content="Cost per feature, customer and model, with alerts before the bill surprises anyone.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/cost-metrics-alerts/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#is-it-worth-paying-for">Is it worth paying for?</a></div>
+  <h1>Token and cost metrics with alerts</h1>
+  <p class="lg-tags"><span class="lg-badge lg-worse">Worse with agents</span><span class="lg-depth" title="One screen: the failure, the owner, the symptoms and a review question.">Card</span></p>
+  <p class="lede">Cost per feature, customer and model, with alerts before the bill surprises anyone.</p>
+  <section class="card-section"><h2>Classic</h2><p>Cost metrics tag every model call with the customer, the feature and the model behind it, and alerts fire on how fast spend is rising, not only on the month's total.</p></section><section class="card-section"><h2>Agent</h2><p>Agents spend while nobody is typing, and a runaway shows up as one customer or feature far above its own normal day, which a company-wide total smooths into growth.</p></section><section class="card-section"><h2>Failure moment</h2><p>Which customer spent the month's model budget in 19 days? A project-management software company in Bengaluru ran an AI assistant in 2,400 customer workspaces, behind a monthly cap on its model gateway. One customer's integration called the summary feature in a loop, 40 times a minute, day and night. The dashboard showed spend by model, where the loop looked like growth, and the one alert fired at 80% of the monthly total, into a finance mailbox read at month-end. On day 19 the cap tripped, and the assistant went dark for every customer for 31 hours. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>The product's FinOps lead sets a cost budget per customer and per feature, and cost alerts page whoever is on call, never a shared mailbox.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>The bill splits by model, but not by customer or feature.</li>
+<li>One shared cap stops everyone when a single customer runs away.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../token-budget/">Token budget per request</a>: limits one request; this card watches running spend by customer and feature.</li>
+<li><a href="../cost-per-user/">Cost per query and per user</a>: the unit cost of serving one customer, a planning number; this card watches it live.</li>
+<li><a href="../chargeback/">Showback and chargeback</a>: bills the cost to whoever caused it once the month closes; alerts work while it's still happening.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>Could you name, within the hour, the customer and the feature behind today's spend, and who gets paged when one of them doubles?</p></section><section class="card-section"><h2>Who signs</h2><p>The CFO signs the cap and the per-customer budgets; the head of product signs what a customer sees when theirs runs out.</p></section><section class="card-section"><h2>Cost at 100x</h2><p>Tagging calls is cheap, but a customer used as a metric label creates new time series for every customer, so keep the customer in the logs and roll it up hourly.</p></section><section class="card-section"><h2>Way back</h2><p>An alert changes no answers and switches off in a minute; a per-customer throttle needs a support script and an override before it goes live.</p></section><section class="card-section"><h2>Rule it touches</h2><p>Customer contracts: on a flat plan heavy use is your cost, and on usage pricing these same tags become the customer's invoice.</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/writing/a-day37-cost/">Architecture of the Day, Day 37: which agent is worth what it costs?</a></li>
+<li><a href="https://muthu4all.github.io/agent-motifs/budget-fuse/">Budget Fuse, Agent Motif M3</a></li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Is it worth paying for?</h2><ul><li><a href="../batch-vs-realtime/">Batch vs real-time inference</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../prompt-caching/">Prompt caching</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../cost-per-user/">Cost per query and per user</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../abuse-economics/">Free-tier abuse</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../napkin-math/">Back-of-the-envelope estimation</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../self-host-vs-api/">Self-host or API?</a><span class="lg-badge lg-different">Different with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

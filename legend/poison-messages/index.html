@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Poison messages and dead-letter replay · The Legend · Architecture Atlas</title>
+<meta name="description" content="An injected document is a poison message, and replaying the dead-letter queue under a newer model changes outcomes.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/poison-messages/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Poison messages and dead-letter replay · The Legend · Architecture Atlas">
+<meta property="og:description" content="An injected document is a poison message, and replaying the dead-letter queue under a newer model changes outcomes.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/poison-messages/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#keep-it-flowing">Keep it flowing</a></div>
+  <h1>Poison messages and dead-letter replay</h1>
+  <p class="lg-tags"><span class="lg-badge lg-worse">Worse with agents</span><span class="lg-depth" title="One screen: the failure, the owner, the symptoms and a review question.">Card</span></p>
+  <p class="lede">An injected document is a poison message, and replaying the dead-letter queue under a newer model changes outcomes.</p>
+  <section class="card-section"><h2>Classic</h2><p>A poison message fails every time it's processed, so after a set number of attempts the queue sets it aside in a dead-letter queue, for someone to fix and replay, or drop.</p></section><section class="card-section"><h2>Agent</h2><p>For an agent, the item that hurts most may not fail at all: an injected comment can steer it and look like success, and no dead-letter queue catches that, while a dead letter replayed weeks later runs under whatever model and prompt are current.</p></section><section class="card-section"><h2>Failure moment</h2><p>"Replay the dead letters; it's only plumbing." In the Montreal newsroom of Tavenor Media Group, a model outage had pushed 2,300 reader comments into the moderation agent's dead-letter queue, beside one whose hidden text had sent the agent into a loop. Two weeks later the replay ran under a newer model and a looser prompt, approved most of them in one burst, and obeyed the poisoned one: it pinned it above a news story. Replay was a button in the queue console with no review step, because until then it had only ever re-sent the same work. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>Any replay under a new model or prompt needs the comments editor's sign-off, after a shadow run shows what it would do.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>One message keeps retrying, and the token bill climbs.</li>
+<li>Replayed messages end differently than they would have the first time.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../memory-rag-poisoning/">Memory and retrieval poisoning</a>: bad content planted where the agent reads it again and again; a poison message is one queued item.</li>
+<li><a href="../retry-amplification/">Retry amplification</a>: retries at every layer multiplying load; a poison message is one item retrying can't fix.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>Before a dead-letter replay, which model, prompt and rules will it run under, and who agreed?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/agent-motifs/quarantined-reading/">Quarantined Reading, Agent Motif M5</a></li>
+<li><a href="https://muthu4all.github.io/agent-motifs/shadow-run/">Shadow Run, Agent Motif M8</a></li>
+<li>Designed for Agents · D21 · posts 13 Jan</li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Keep it flowing</h2><ul><li><a href="../autoscaling/">Autoscaling with cold starts and GPU lag</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../long-streams-proxies/">Long streams through proxies</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../push-vs-poll/">Push vs poll for agent listeners</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../stampede-coalescing/">Cache stampede and request coalescing</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../negative-caching/">Negative caching and expiry jitter</a><span class="lg-badge lg-same">Same with agents</span></li><li><a href="../partition-key-ordering/">Partition keys and per-key ordering</a><span class="lg-badge lg-same">Same with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>

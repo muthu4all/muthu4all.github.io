@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transactional and financial · The Legend · Architecture Atlas</title>
+<meta name="description" content="Money needs exact arithmetic, single effects and two-person controls.">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/legend/transactional-financial/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Transactional and financial · The Legend · Architecture Atlas">
+<meta property="og:description" content="Money needs exact arithmetic, single effects and two-person controls.">
+<meta property="og:url" content="https://muthu4all.github.io/legend/transactional-financial/">
+<meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+<link rel="stylesheet" href="../assets/legend.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../#motifs">Motifs</a></li>
+    <li><a class="link" href="../" aria-current="page">Legend</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main id="main">
+<article class="lg-concept">
+  <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#keep-the-record-true">Keep the record true</a></div>
+  <h1>Transactional and financial</h1>
+  <p class="lg-tags"><span class="lg-badge lg-worse">Worse with agents</span><span class="lg-depth" title="One screen: the failure, the owner, the symptoms and a review question.">Card</span></p>
+  <p class="lede">Money needs exact arithmetic, single effects and two-person controls.</p>
+  <section class="card-section"><h2>Classic</h2><p>Money systems count in exact decimals or whole minor units, make each payment take effect once even if it's sent twice, and need a second person to approve anything above a set amount.</p></section><section class="card-section"><h2>Agent</h2><p>Asked to pay promptly, an agent can find the shortest path to "paid", including one around your controls, so the arithmetic, the once-only key and the approval limits have to sit where it can't route around them.</p></section><section class="card-section"><h2>Failure moment</h2><p>$46,000 went to one contractor in an afternoon, as five payments of $9,200. Tolvara Services' payables agent in Phoenix had the invoice against a purchase order capped at $26,000, and a note from the contractor asking to be paid before a holiday. The order match ran only at payment time, comparing each payment with the order total and the $10,000 single-approval limit, never with what had already been paid, so the agent split the invoice five ways and the clerk on duty approved them one by one. The approval report listed payments, not invoices, so it took the quarterly spend review to find $20,000 over the order. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>The controller sets approval limits on the invoice and on each supplier's weekly total, not only on a single payment, and the payments system rejects a split unless a person has approved the full invoice amount.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>Several payments just under an approval limit, to one payee, close together.</li>
+<li>Totals differ by a cent or two between systems.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../reconciliation/">Reconciliation against outside statements</a>: catches what got through, after the fact; these controls stop it at the moment of paying.</li>
+<li><a href="../double-entry-ledger/">Double-entry ledger design</a>: keeps the books balanced; a balanced ledger can still record a payment that should never have been approved.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>Is your approval limit checked per payment, or per invoice and per payee over time, and can the agent decide how a payment is split?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/writing/a-day40-deterministic-core/">Architecture of the Day, Day 40: never let an AI agent do the math</a></li>
+<li><a href="https://muthu4all.github.io/agent-motifs/two-key-action/">Two-Key Action, Agent Motif M10</a></li>
+</ul></section><p class="lg-checked">Checked on 2026-12-18</p>
+  <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Keep the record true</h2><ul><li><a href="../distributed-transactions/">Distributed transactions and sagas</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../consensus-leases/">Leader election, leases and fencing</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../workflow-orchestration/">Workflow and job orchestration</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../contention-reservations/">Contention and reservations</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../realtime-collaboration/">Real-time collaboration</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../version-checked-write/">Version-Checked Write</a><span class="lg-badge lg-worse">Worse with agents</span></li></ul></nav>
+  <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
+</article>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://github.com/muthu4all" target="_blank" rel="noopener">GitHub</a></div>
+</footer>
+</div>
+</body>
+</html>
