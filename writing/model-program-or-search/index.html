@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Model, Program or Search? A 30-Second Test Before Every AI Call.</title>
+<meta name="description" content="A Tuesday afternoon in an insurer&#x27;s call center. A customer in Houston has water in her basement after three days of rain. She wants to know one thing: is she covered? The rep on the call, three…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/model-program-or-search/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Model, Program or Search? A 30-Second Test Before Every AI Call.">
+<meta property="og:description" content="A Tuesday afternoon in an insurer&#x27;s call center. A customer in Houston has water in her basement after three days of rain. She wants to know one thing: is she covered? The rep on the call, three…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/model-program-or-search/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/model-program-or-search/C45-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#the-compile-once-enterprise">The Compile-Once Enterprise</a></nav>
+  <div class="eyebrow">Essay · 21 Dec 2026</div>
+  <h1>Model, Program or Search? A 30-Second Test Before Every AI Call.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="C45-1-cover-poster.jpg" alt="Cover: Model, Program or Search? A 30-Second Test Before Every AI Call." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>A Tuesday afternoon in an insurer's call center. A customer in Houston has water in her basement after three days of rain. She wants to know one thing: is she covered?</p>
+<p>The rep on the call, three weeks into the job, types into the new AI assistant: "What's our flood exclusion wording?"</p>
+<p>The answer comes back in two seconds, calm and confident. "Flood damage, including water that backs up through drains, isn't covered under this policy."</p>
+<p>The rep reads it out. The customer thanks her and hangs up. She doesn't file a claim.</p>
+<p>Except her policy has an endorsement. Water that backs up through a drain or a sewer is added back, up to $10,000. The exclusion clause says "flood" and "surface water". The endorsement, two pages later, says the rest. The assistant blended both into one tidy sentence, and the sentence was wrong.</p>
+<p>A plain search would have put the two real paragraphs on the screen, with page numbers. The rep would have read them out, word for word.</p>
+<p><em>(The insurer, the customer and the figures are illustrative. The pattern isn't. In the US, FEMA keeps reminding people that most homeowners policies don't cover flood, which is exactly why the wording around it matters so much.)</em></p>
+<p><strong>Part 6 of 7 in the Compile-Once series</strong></p>
+<p>All week I've been writing about an idea I've been working on: the Compile-Once Enterprise. The LLM builds; code runs. Today is the smallest piece of it, and maybe the most useful. Before any AI call, ask one question: does this request need a model at all?</p>
+<p><strong>My uncomfortable claim</strong></p>
+<p>Most of the questions people send to an AI assistant at work don't need a model to answer them.</p>
+<p>They need a program, because the answer follows rules from known data. Or they need search, because the answer is a passage that already exists in a document. Only a slice of them, the truly open questions, needs a model.</p>
+<p>We've been sending all three to the model because the chat box is the only door we built.</p>
+<p><strong>The 30-second test</strong></p>
+<p>Three questions, in this order. Stop at the first yes.</p>
+<figure><img src="C45-2-in-article-three-lane-router.jpg" alt="Caption: The 30-second test as a router: three questions, three lanes, five everyday requests sorted. Amber marks where AI does the work; gray marks the systems you already have." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: The 30-second test as a router: three questions, three lanes, five everyday requests sorted. Amber marks where AI does the work; gray marks the systems you already have.</figcaption></figure>
+
+<ol>
+<li>
+<p>Same answer every time? → Program.<br>
+"What's the deductible on policy 4471?" "Which open claims over $50,000 have no adjuster notes?" "Is this customer eligible for the loyalty discount?" These follow rules over known data. Two people asking the same question should get the same answer, today and next March. That's a program's job. In the Compile-Once picture it's a capsule: a small, tested program the model wrote once, at build time, that runs with zero model calls.</p>
+</li>
+<li>
+<p>Exact words matter? → Search.<br>
+"What's our flood exclusion wording?" "What does clause 14.2 of the reinsurance treaty say?" "What did we promise in the 2024 service agreement?" The answer already exists. Somebody wrote it, a lawyer approved it, a regulator may have read it. Don't rewrite it. Find it, show it, link to the page.</p>
+</li>
+<li>
+<p>Truly open question? → Model.<br>
+"Explain this customer's complaint to me in plain words." "Draft a kind reply to a family whose claim we've declined." "What patterns do you see in last month's complaints?" There's no fixed answer. The language is messy and judgment is involved. That's what models are wonderful at. Send it there on purpose, with a person accountable for what goes out.</p>
+</li>
+</ol>
+<p>Thirty seconds. Most of the time you'll know in five.</p>
+<p><strong>Why search often beats a smart paraphrase</strong></p>
+<p>The popular fix for "the chatbot makes things up" is RAG, retrieval-augmented generation. The name comes from a 2020 paper by Patrick Lewis and colleagues at Facebook AI Research, UCL and NYU: retrieve the right passages, then let the model write the answer from them.</p>
+<p>It's a good idea and it often helps. But look at the last step. Even with the right passage in front of it, the model still writes a new sentence. When the reader needs the exact words, a new sentence is the problem, not the fix.</p>
+<p>There's already a ruling about this. In February 2024, British Columbia's Civil Resolution Tribunal decided Moffatt v. Air Canada. The airline's chatbot told a grieving customer he could buy his ticket now and claim the bereavement discount afterward, within 90 days. The bereavement page the chatbot linked to said the policy didn't apply once travel was completed. The tribunal held the airline responsible for what its chatbot said and ordered it to pay about C$812. The real policy was one click away. The paraphrase was what the customer read.</p>
+<p>So here's my rule for the search lane: if a lawyer, an auditor or a customer could later hold up the original document and say "that's not what it says", show them the original.</p>
+<p>Search tools are good at this now. Hybrid search combines keyword matching with meaning-based vectors, so "flood exclusion" finds the clause even when the policy says "surface water". Some model APIs can return the exact passages they used as citations, so you can put the source next to any summary. Use that. But for wording questions, lead with the source and let the summary follow. Not the other way around.</p>
+<p>The exact clause is the premium answer. The paraphrase is the cheap one.</p>
+<p><strong>Route the open questions to a model, on purpose</strong></p>
+<p>None of this is anti-model. I use models every day, and I think AI agents will do a large share of knowledge work in the next few years.</p>
+<p>The point is to give a model the work only a model can do, and to know you've done it. When a request lands in the model lane, three things should be true:<br>
+→ Someone chose that lane deliberately, not by default.<br>
+→ A person is accountable for what goes out.<br>
+→ The answer is labeled as generated, so nobody mistakes it for policy.</p>
+<p>And here's the twist I like most. The model lane feeds the program lane. When the same "open" question comes in 400 times a month in the same shape, it isn't open anymore. Hand it to the Forge, the build-time workshop in the Compile-Once picture, and let the model write a tested program for it, once. That's where AI agents earn their keep in this design: they build and maintain the programs, and the programs run.</p>
+<figure><img src="C45-4-in-article-requests-sorting.gif" alt="Caption: Eight everyday requests at an insurer, sorted by the 30-second test. Most land in program, then search; a few go to the model, on purpose. The counts are illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)" width="1000" height="633" loading="lazy" decoding="async"><figcaption>Caption: Eight everyday requests at an insurer, sorted by the 30-second test. Most land in program, then search; a few go to the model, on purpose. The counts are illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)</figcaption></figure>
+
+<p>In the insurer I keep using as my example, my guess (and it's only a guess, illustrative) is that more than half the questions staff ask an assistant in a day are program questions, a good share are search questions, and maybe one in six is truly open. Your mix will be different. Count it before you believe me.</p>
+<p><strong>The three routes, side by side</strong></p>
+<figure><img src="C45-3-in-article-three-route-cards.jpg" alt="Caption: Cost, speed, main risk and owner for each route. Save it for the next time someone says &quot;let&#x27;s just put a chatbot on it&quot;." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: Cost, speed, main risk and owner for each route. Save it for the next time someone says &quot;let&#x27;s just put a chatbot on it&quot;.</figcaption></figure>
+
+<p>→ Program: cheap and fast at run time, the same answer every time, easy to audit. The risk is a wrong rule copied a million times, so it needs tests and a named owner.<br>
+→ Search: cheap, quotable, honest about where the answer came from. The risk is stale or duplicate documents, so it needs a document owner and a "last reviewed" date.<br>
+→ Model: flexible and fluent, and the only route for real judgment and language work. The risk is a confident wrong answer, so it needs an accountable person and a clear label.</p>
+<p><strong>The hard parts</strong></p>
+<p>The test needs a router, and routers make mistakes. If the router is itself a model, it can send a wording question straight to the paraphrase lane. Start with simple rules, plus a "show me the source" button people can press.</p>
+<p>Some requests are mixed. "Is this water damage covered, and how do I explain it to the customer?" That's search, then a program, then a model drafting the words. Fine. Split it, and keep each step in its lane.</p>
+<p>Search is only as good as the library. Three versions of the same policy in three folders, and search will happily find all three. Somebody has to own the documents.</p>
+<p>People like the chat box. A list of passages feels less magical than a fluent paragraph. You'll have to design the screen so the exact clause looks like the best answer, because it is.</p>
+<p>And open questions still need a model. Some programs even wrap a small local model, for reading a scanned form, say. This isn't "no AI". It's AI where it earns its place.</p>
+<p>I'm honestly not sure where these lines will sit in five years. Models will get better at quoting exactly. Until a court, a regulator or your own customers accept a paraphrase as the clause, I'd show the clause.</p>
+<p><strong>The person who owns the lanes</strong></p>
+<p>A new job is forming around this. Some companies call it a Context Engineer: the person who decides what an AI system gets to see, which sources it may quote, what it must never paraphrase, and when it hands off to a program or a person. The term caught on in mid-2025, and the titles are still settling.</p>
+<p>In practice, the Context Engineer owns the routing table. Which questions are program questions. Which documents are "quote only". Which questions go to a model, on purpose, and who answers for them.</p>
+<p><strong>The opportunity</strong></p>
+<p>Every company that put a chatbot in front of its documents in the last two years will need to sort its traffic. Someone will be paid to do it:<br>
+→ Request audits: take a month of real assistant logs and sort them into program, search and model. Most companies have never looked.<br>
+→ "Quote-only" search over policies, contracts and procedures, with page links and review dates, for insurers, banks, hospitals and law firms.<br>
+→ Program factories that turn the most frequent repeat questions into tested programs, built once by a model and owned by a person.<br>
+→ A routing layer in front of every AI call that picks the lane and logs why.<br>
+→ The Context Engineer, hired in-house or brought in as a consultant, to own the routing table.</p>
+<p><strong>Tools to try</strong></p>
+<p>For search: Elasticsearch or OpenSearch, Azure AI Search with hybrid queries, Amazon Kendra, or Google's Agent Search (formerly Vertex AI Search). For showing the source inside a model answer: the citations feature in Anthropic's Claude API, or the file search tool in OpenAI's Responses API. For routing: a LangGraph graph with conditional edges, or honestly, a few plain if-statements before the model call. For programs: any capable model as a coding assistant at build time, plus your normal test suite.</p>
+<p>No single vendor owns this. The test works on any stack.</p>
+<hr>
+<p>Tag the person on your team who still keeps the real policy PDF open in a second tab, just in case. They've been running this test for years.</p>
+<p>Tomorrow: Who Owns 1,140 Programs Nobody Typed?</p>
+<p><strong>Your turn</strong><br>
+<strong>When someone asks your AI assistant for the exact wording of a policy, should it quote or paraphrase?</strong></p>
+</div>
+<div class="tags"><span>#AgenticAI</span><span>#AIArchitecture</span><span>#EnterpriseAI</span><span>#ContextEngineering</span><span>#RAG</span><span>#Insurance</span><span>#CompileOnce</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../constellations-3-8-seconds/"><span>&#8592; Previous</span>Six Small Programs. Five Data Sources. 3.8 Seconds. Zero Model Calls.</a><a class="next" href="../hand-written-network/"><span>Next &#8594;</span>An AI Wrote a Neural Network by Hand. 25 Numbers. 10 Million Games. Zero Crashes.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>An AI Wrote a Neural Network by Hand. 25 Numbers. 10 Million Games. Zero Crashes.</title>
+<meta name="description" content="Somewhere in a warehouse in Rotterdam there&#x27;s a rule that decides which parcels get pushed off a conveyor. Somebody wrote it years ago. It says roughly: if the parcel is heavier than this and the…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/hand-written-network/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="An AI Wrote a Neural Network by Hand. 25 Numbers. 10 Million Games. Zero Crashes.">
+<meta property="og:description" content="Somewhere in a warehouse in Rotterdam there&#x27;s a rule that decides which parcels get pushed off a conveyor. Somebody wrote it years ago. It says roughly: if the parcel is heavier than this and the…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/hand-written-network/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/hand-written-network/C84-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#more-essays">More essays</a></nav>
+  <div class="eyebrow">Essay · 21 Dec 2026</div>
+  <h1>An AI Wrote a Neural Network by Hand. 25 Numbers. 10 Million Games. Zero Crashes.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="C84-1-cover-poster.jpg" alt="Cover: An AI Wrote a Neural Network by Hand. 25 Numbers. 10 Million Games. Zero Crashes." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>Somewhere in a warehouse in Rotterdam there's a rule that decides which parcels get pushed off a conveyor. Somebody wrote it years ago. It says roughly: if the parcel is heavier than this and the belt is faster than that, divert it.</p>
+<p>Nobody on today's shift knows why the second number is 0.42. Everyone is scared to touch it.</p>
+<p><em>(The warehouse and the 0.42 are illustrative.)</em></p>
+<p>I kept thinking about that rule after reading a small experiment last week. It made me see the rule differently.</p>
+<p><strong>What actually happened</strong></p>
+<p>Aryman Deshwal asked Claude Opus 5.5 to build a neural network by hand for a Flappy Bird clone. Not train it. Write it. The model chose the neurons, the connections and every weight itself.</p>
+<p>The finished network has 8 neurons and 25 numbers. That's all of it. You could write it on an index card.</p>
+<p>It didn't get there in one go. The first version, a single neuron, passed 356 of 1,000 games. The model tested it, looked at where it failed, edited, and tested again. By the fifth version it passed all 1,000. Then Deshwal ran it on 10 million new games, and it didn't crash once.</p>
+<p>For comparison, a one-line rule found by a search script passed about a third of games.</p>
+<p>He's careful about what this proves, and I want to be too. It's a small game that the model already knows well. It isn't a factory, a bank or a hospital. But the shape of it has stayed with me.</p>
+<figure><img src="C84-4-in-article-write-prove-ship.gif" alt="Write, prove, ship: the agent drafts the network, the tests climb from 356 to 1,000 of 1,000, 10 million runs end with 0 failures, and the finished network runs on its own." width="1000" height="625" loading="lazy" decoding="async"><figcaption>Write, prove, ship: the agent drafts the network, the tests climb from 356 to 1,000 of 1,000, 10 million runs end with 0 failures, and the finished network runs on its own.</figcaption></figure>
+
+<p><strong>Don't put the agent in the loop. Put what it wrote in the loop.</strong></p>
+<p>Here's my claim, and I expect some of you to argue with it.</p>
+<p>Most AI-agent designs I review put a large model in the runtime loop. Every decision becomes a model call. That's slower, it costs money on every call, and you don't always get quite the same answer twice. For a chat, that's fine. For a conveyor diverter, a building's cooling setpoints or a fraud threshold, it's the wrong shape.</p>
+<p>The experiment hints at another shape. The agent does its thinking at the desk, not on the line. It writes something tiny that you can read. You prove it in a test world millions of times. Then you ship it, and no AI model runs at decision time at all.</p>
+<p>I call it write, prove, ship:</p>
+<p>→ <strong>Write.</strong> An agent drafts a small model or rule set: a few dozen numbers, not billions. Every part has a job you can name.</p>
+<p>→ <strong>Prove.</strong> A test world runs it millions of times, including the nasty cases. What counts as a pass is written down before the agent starts, not after.</p>
+<p>→ <strong>Ship.</strong> A named person signs, and the small model runs on its own, on the device or beside the old rule engine. When a decision looks wrong, you can trace it to the part that made it.</p>
+<figure><img src="C84-2-in-article-write-prove-ship.jpg" alt="Two shapes: an AI model called on every decision, or an agent that writes a small model, proves it in a test world, and leaves." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Two shapes: an AI model called on every decision, or an agent that writes a small model, proves it in a test world, and leaves.</figcaption></figure>
+
+<p>The idea has a name in research circles. In a post on 2 November, four MIT CSAIL researchers (Rikiya Takehi, Jayden Teoh, Alex Zhang and Omar Khattab) called it weight-space programming: treating a network's weights like source code that a language model can read and write. Deshwal's article points to it, and it's worth your time.</p>
+<p><strong>Where this fits, and where it doesn't</strong></p>
+<p>The legacy system here is the old if-then rule engine. It's been running for years. It's readable, and it's brittle. The upgrade I'm describing isn't a black box. It's a slightly smarter rule, written by an agent, that a person can still read.</p>
+<p>Where I'd look first:</p>
+<p>→ A warehouse conveyor or sorter, where each decision depends on a handful of signals.</p>
+<p>→ A building's heating and cooling, where a simulator usually exists already.</p>
+<p>→ Fraud and credit rules, where every decision has to be explained to someone.</p>
+<p>→ Edge devices with no reliable cloud: a pump in a field in Kenya, a meter in a basement in Toronto.</p>
+<p>Where I wouldn't: anything where "pass" can't be stated in one line, or where you can't build a test world. Customer emails. Contract review. Anything open-ended.</p>
+<figure><img src="C84-3-in-article-fit-test.jpg" alt="Five questions before you ask an agent to write a small model. The first two aren&#x27;t optional." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Five questions before you ask an agent to write a small model. The first two aren&#x27;t optional.</figcaption></figure>
+
+<p><strong>The person who builds the test world</strong></p>
+<p>The hard work moves. Writing the 25 numbers was the agent's job. Building the world that tries to break them is a person's job.</p>
+<p>Some companies would call that person a forward deployed engineer: an engineer who works inside the customer's operation and builds on their real systems. Others would say simulation engineer. The titles are still settling. The skill isn't. It's knowing the plant, the edge cases and the failure that cost money last winter, and putting all of it into the test world.</p>
+<p><strong>The hard parts</strong></p>
+<p>→ Simulators lie. Ten million passes prove the agent beat your simulator. They don't prove it beats the real belt, the real weather or the real fraudster.</p>
+<p>→ Real data drifts. A rule that's right this year may be wrong after a new product line, a new building wing or a new scam. Someone has to rerun the proof on a schedule.</p>
+<p>→ Somebody has to sign. An agent wrote it and a simulator passed it. A named person still has to put their name on shipping it, and that's not a formality.</p>
+<p>→ A game isn't a factory. A small game has simple physics, and the model had probably seen games like it before. Real plants have sensors that lie and parts that wear.</p>
+<p>→ Small has limits. A few dozen numbers can't hold everything. Some problems really do need a bigger model, and pretending otherwise is how a good idea gets a bad name.</p>
+<p>I've written up an architecture version of this on my Architecture Atlas: Written Models: write, prove, ship. The link is in the first comment.</p>
+<p><strong>What I'd try this quarter</strong></p>
+<p>Pick one rule that everyone is scared to touch. Write down what "pass" means. Build a replay of last year's real data as the test world. Then let an agent propose a small, readable replacement, with whichever model you like: Claude, GPT, Gemini or an open model. Ship nothing until it beats the old rule in the replay and a person signs.</p>
+<p>The 0.42 might survive. At least you'll know why.</p>
+<p>Tag the engineer on your team who still knows why the threshold is what it is.</p>
+<p>For the oldest rule engine you run: would you rather have an agent in the loop on every decision, or a small model it wrote that you can test 10 million times? Loop or model?</p>
+</div>
+<div class="tags"><span>#AgenticAI</span><span>#AIEngineering</span><span>#NeuralNetworks</span><span>#Simulation</span><span>#RulesEngine</span><span>#AIArchitecture</span><span>#ForwardDeployedEngineer</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../model-program-or-search/"><span>&#8592; Previous</span>Model, Program or Search? A 30-Second Test Before Every AI Call.</a><a class="next" href="../you-are-the-product/"><span>Next &#8594;</span>You Are the Product. In the AI Era, the Product Changes.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>

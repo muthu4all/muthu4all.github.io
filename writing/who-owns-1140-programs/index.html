@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who Owns 1,140 Programs Nobody Typed?</title>
+<meta name="description" content="Thursday afternoon, a glass meeting room in Frankfurt. The external auditor has been polite all day. Then she turns her laptop around. On the screen is the insurer&#x27;s internal catalog of small…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/who-owns-1140-programs/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Who Owns 1,140 Programs Nobody Typed?">
+<meta property="og:description" content="Thursday afternoon, a glass meeting room in Frankfurt. The external auditor has been polite all day. Then she turns her laptop around. On the screen is the insurer&#x27;s internal catalog of small…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/who-owns-1140-programs/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/who-owns-1140-programs/C46-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#the-compile-once-enterprise">The Compile-Once Enterprise</a></nav>
+  <div class="eyebrow">Essay · 22 Dec 2026</div>
+  <h1>Who Owns 1,140 Programs Nobody Typed?</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="C46-1-cover-poster.jpg" alt="Cover: Who Owns 1,140 Programs Nobody Typed?" width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>Thursday afternoon, a glass meeting room in Frankfurt. The external auditor has been polite all day. Then she turns her laptop around.</p>
+<p>On the screen is the insurer's internal catalog of small programs. 1,140 of them. She scrolls without looking, stops, and taps one.</p>
+<p>"Subrogation recovery flag, version 2.3. Three questions. Who owns it? Show me its tests. And what changed last, and who approved it?"</p>
+<p>The head of claims IT answers the first one in ten seconds: a name, a team, a backup. The tests take another minute. 47 cases, all green, run before every release. The last change was a regeneration on Monday, after the claims data contract moved to a new version. The owner approved it, and the old version is still there for rollback.</p>
+<p>She nods, and taps another one at random.</p>
+<p>The owner of that one left the company in June.</p>
+<p>Nobody in the room says anything for a while.</p>
+<p><em>(The insurer, the people and the numbers are illustrative. The question is the one every auditor will ask.)</em></p>
+<p><strong>Where this series has been</strong></p>
+<p>This is part 7 of 7 in the Compile-Once series, an idea I've been working on for how a company should use AI.</p>
+<p>The short version: the LLM builds, code runs. Company data sits in bounded Data Spheres, reached only through contracts. A model works in one place, the Forge, where it turns a plain-words request into a small program with tests, and a named person approves it. Those programs, Capsules, run as ordinary code with zero model calls at run time. They're shared in an internal Capsule Exchange and combined into Constellations for bigger jobs.</p>
+<p>AI agents do a lot of the building. They draft the code, draft the tests, and regenerate programs when a rule changes. Run time is plain software.</p>
+<p>All week I've argued that this is cheaper, faster and more predictable than calling a model for every routine question. Today is the bill for that promise. Because if it works, you end up with a thousand programs that no human typed.</p>
+<p><strong>Authorship is gone. Ownership isn't optional.</strong></p>
+<p>For fifty years, ownership in software came almost for free. Whoever wrote the code owned it. You could look at the history of a file and find a person.</p>
+<p>The Forge breaks that link. The author of capsule 847 is a model, working from a request someone typed on a Tuesday. The model won't be at the audit. It won't be paged at 2 AM. It can't be asked why.</p>
+<p>So ownership has to be assigned on purpose. Here's my claim, and I'll stand behind it:</p>
+<p>Code nobody typed still needs somebody's name on it. And a capsule without an owner should be switched off, however useful it looks.</p>
+<p>That second sentence makes people uncomfortable. It should. It means a perfectly working program gets retired because a person left. I think that's the right trade. A working program that nobody can explain is a liability waiting for a bad day.</p>
+<p><strong>What "owned" actually means</strong></p>
+<p>"Owner" can't be a team name, and it can't be "IT". Every capsule already ships with a manifest. Here's what I'd want on the card the auditor sees.</p>
+<figure><img src="C46-2-in-article-ownership-card.jpg" alt="Caption: One capsule&#x27;s ownership card, filled in. Amber marks what the Forge produced; gray marks what already existed. If any line is blank, the capsule doesn&#x27;t run. (Names and numbers are illustrative.)" width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: One capsule&#x27;s ownership card, filled in. Amber marks what the Forge produced; gray marks what already existed. If any line is blank, the capsule doesn&#x27;t run. (Names and numbers are illustrative.)</figcaption></figure>
+
+<ol>
+<li>An owner. One named person who can say what the program is for and who answers when it's wrong.</li>
+<li>A backup. People go on vacation, change jobs and leave.</li>
+<li>Tests. Golden cases, edge cases and permission cases, run before every release. The owner should be able to read them in ten minutes.</li>
+<li>A version. Every change is a new version, never an edit in place.</li>
+<li>The contract it reads. Which sphere, which contract version.</li>
+<li>Last regenerated. When, why, and who approved it.</li>
+<li>Rollback. The previous version kept ready, and the switch tested, not assumed.</li>
+</ol>
+<p>None of this is new. Banks have kept inventories of their models, with owners and validation dates, under US supervisors' model risk guidance since 2011 (SR 11-7, replaced this April by SR 26-2). In the EU, DORA has applied to financial firms since 17 January 2025, and it asks them to identify, classify and document their ICT-supported business functions and the assets behind them.</p>
+<p>A Capsule Exchange done properly is that inventory, kept up to date by the system itself. It doesn't make you compliant on its own. It makes the evidence a lot easier to find.</p>
+<p><strong>The day a contract changes</strong></p>
+<p>Ownership sounds like paperwork until the data moves under you.</p>
+<p>Say the claims system gets an upgrade, and one field splits in two: the loss date becomes a loss date plus a time zone. The Claims sphere's contract moves from v9 to v10. Every capsule bound to it has to be regenerated and retested before v10 goes live.</p>
+<figure><img src="C46-4-in-article-contract-change.gif" alt="Caption: A contract change, start to finish. Three capsules depend on it. The Forge regenerates all three; two pass, one fails and is held, its owner is paged, and the old version keeps serving. Illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)" width="1000" height="633" loading="lazy" decoding="async"><figcaption>Caption: A contract change, start to finish. Three capsules depend on it. The Forge regenerates all three; two pass, one fails and is held, its owner is paged, and the old version keeps serving. Illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)</figcaption></figure>
+
+<p>This is the moment the whole design either earns trust or loses it. Three things have to be true:</p>
+<p>→ The old tests still run against the new version, plus new ones for the change.<br>
+→ A failure holds that one capsule, not the whole release.<br>
+→ A person, by name, gets the page, and knows what they're looking at.</p>
+<p>If the owner of the failing capsule left in June, the page goes nowhere. That's the Frankfurt story again, at 2 AM instead of in a meeting room.</p>
+<p><strong>Sprawl is the next problem</strong></p>
+<p>1,140 sounds like a success metric. It's also a warning.</p>
+<p>Once installing is easier than asking, near-duplicates multiply. I'd bet that inside a year, a big insurer has four capsules that each find "open claims over $50,000", each slightly different, each with its own owner (illustrative). Someone has to notice, merge them using usage data, and retire the ones nobody calls.</p>
+<p>That's not a one-off clean-up. It's a job.</p>
+<p><strong>The team changes shape, and that's the part nobody likes to say out loud</strong></p>
+<p>If a model drafts the code, what does the software team do all day?</p>
+<p>Honest answer: less typing, more owning.</p>
+<figure><img src="C46-3-in-article-team-before-after.jpg" alt="Caption: The same team, before and after. The work moves from writing functions to writing contracts, specs and tests, reviewing what the Forge produced, and curating the Exchange. Head counts are illustrative." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Caption: The same team, before and after. The work moves from writing functions to writing contracts, specs and tests, reviewing what the Forge produced, and curating the Exchange. Head counts are illustrative.</figcaption></figure>
+
+<p>→ Developers who wrote reports by hand become reviewers and Forge engineers. They write the specs and the test cases, and they read what comes back with a skeptical eye.<br>
+→ Business analysts become contract owners. They decide what "customer" means in each sphere, with the business at the table.<br>
+→ Testers become test designers. Golden cases and edge cases are now the real source of truth.<br>
+→ Release managers become the people who run the catalog in production.</p>
+<p>I've been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I've watched teams change shape before. It never goes the way the slide says. Some people love the new work. Some people grieve the old work, and they're not wrong to.</p>
+<p>If a company adopts something like this and doesn't fund the reskilling, it loses the very people who know where the old systems hide their surprises. Those are the people who should be writing the contracts.</p>
+<p><strong>The person who runs the catalog</strong></p>
+<p>A new kind of role is forming around this. Some companies call it an AgentOps Engineer: the person who runs AI agents, and what they build, in production, the way a site reliability team runs services. The titles are still settling.</p>
+<p>In a Compile-Once shop, their Monday starts with four questions:<br>
+→ Which capsules lost their owner last week?<br>
+→ Which regenerations failed, and who's on them?<br>
+→ Which contracts are about to change?<br>
+→ Which capsules haven't been called in 90 days?</p>
+<p>If nobody asks them, the 1,140 slowly turns into the mess we built this to escape.</p>
+<p><strong>The hard parts</strong></p>
+<p>Owners become rubber stamps. If someone owns 40 capsules and the Forge sends them approvals every day, they'll stop reading. Keep each review small and specific: here's what changed, here are the three tests that matter.</p>
+<p>The same model writes the code and the tests. If both come from one model, they can share one blind spot. Some tests have to come from people, from the old system's real history, or from a different model.</p>
+<p>People leave. Ownership has to be handed over as a task with a deadline, not inherited by whoever's left in the team chat.</p>
+<p>"The owner" isn't "the person to blame". If every failure lands on one name, nobody will volunteer. The owner answers for the capsule; the company answers for the system.</p>
+<p>And the arithmetic. 1,140 capsules and a team of 60 is 19 each (illustrative). Is that sane? I don't know yet. I suspect the real answer is fewer, better capsules, which is why retiring them matters as much as building them.</p>
+<p><strong>Tools that help today</strong></p>
+<p>Ownership tooling already exists. GitHub's CODEOWNERS file asks the named owners to review any change to their files. Backstage, the open-source developer portal that started at Spotify, keeps a software catalog where every entry has an owner. Pact runs contract tests between the consumer and the provider of data, which is close to what a sphere contract needs.</p>
+<p>On the Forge side, the coding agents are getting good: Claude Code, OpenAI Codex, the GitHub Copilot coding agent, Gemini Code Assist, and AWS Kiro, which starts from a written spec. LangGraph can orchestrate the build steps and pause for an owner's approval.</p>
+<p>None of them decides who owns what. People still have to make that call.</p>
+<p><strong>The opportunity</strong></p>
+<p>Every company that lets AI agents write code is building an ownership problem, whether it uses this architecture or not. Insurers and banks will feel it first, because their auditors ask first.</p>
+<p>Who pays, and for what:<br>
+→ Capsule registries with owners, tests and rollback built in, not bolted on<br>
+→ Contract drift monitoring that knows which programs a schema change will break before it ships<br>
+→ Exchange curation as a service: merging duplicates, retiring orphans, reporting to risk teams<br>
+→ Reskilling programs that turn hand-coders into reviewers, contract owners and AgentOps Engineers</p>
+<p>The money in AI-written code won't be in the writing. It'll be in the owning.</p>
+<p>This was part 7 of 7. Tomorrow, 23 Dec, one last piece wraps up the series: where Compile-Once fits across industries, and where it honestly doesn't.</p>
+<hr>
+<p><strong>Your turn</strong><br>
+<strong>When an AI-written program fails, should the person who approved it be accountable? Yes or no?</strong></p>
+<p>Tag the person in your team who still knows who owns every report. They're about to become very important.</p>
+</div>
+<div class="tags"><span>#AgenticAI</span><span>#AIAgents</span><span>#AgentOps</span><span>#AIGovernance</span><span>#SoftwareEngineering</span><span>#CompileOnce</span><span>#FutureOfWork</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../you-are-the-product/"><span>&#8592; Previous</span>You Are the Product. In the AI Era, the Product Changes.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>

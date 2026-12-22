@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Six Small Programs. Five Data Sources. 3.8 Seconds. Zero Model Calls.</title>
+<meta name="description" content="11:40 PM, a wet Tuesday in Toronto. A woman is stopped at a red light on her way home from a late shift when a pickup slides into the back of her car. Nobody&#x27;s hurt. The bumper&#x27;s crushed, the…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/constellations-3-8-seconds/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Six Small Programs. Five Data Sources. 3.8 Seconds. Zero Model Calls.">
+<meta property="og:description" content="11:40 PM, a wet Tuesday in Toronto. A woman is stopped at a red light on her way home from a late shift when a pickup slides into the back of her car. Nobody&#x27;s hurt. The bumper&#x27;s crushed, the…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/constellations-3-8-seconds/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/constellations-3-8-seconds/C44-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#the-compile-once-enterprise">The Compile-Once Enterprise</a></nav>
+  <div class="eyebrow">Essay · 20 Dec 2026</div>
+  <h1>Six Small Programs. Five Data Sources. 3.8 Seconds. Zero Model Calls.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="C44-1-cover-poster.jpg" alt="Cover: Six Small Programs. Five Data Sources. 3.8 Seconds. Zero Model Calls." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>11:40 PM, a wet Tuesday in Toronto. A woman is stopped at a red light on her way home from a late shift when a pickup slides into the back of her car.</p>
+<p>Nobody's hurt. The bumper's crushed, the taillight's hanging by a wire, and the other driver keeps saying sorry. She's shaking. She opens her insurer's app with cold fingers, takes six photos, types the other driver's plate and presses "Report claim".</p>
+<p>Before she's put the phone down, it answers.</p>
+<p>"Policy found. You're covered for collision. Your deductible is $500. A repair shop near you can take the car Thursday at 9 AM. A tow is on the way. Your claim number is CL-88214."</p>
+<p>It took 3.8 seconds.</p>
+<p>Here's the part I want you to notice: nobody read her claim in those 3.8 seconds. No person. And no large language model either.</p>
+<p><em>(The driver, the claim and every number here are illustrative. The pattern is the point.)</em></p>
+<p><strong>Six programs, one relay</strong></p>
+<p>This is part 5 of 7 in the Compile-Once series, an idea I've been working on. The rule is short: the LLM builds, code runs.</p>
+<p>A quick recap if you're new. The company's data sits in bounded Data Spheres, each reached through a contract. The Forge is the only place a model runs: it writes small, tested programs called Capsules, and a named owner approves each one. Capsules are shared through the Capsule Exchange, an internal app store. All of that runs as plain code.</p>
+<p>Today is the last of the five parts: Constellations.</p>
+<p>A Constellation is several Capsules, across several spheres, composed into a bigger job. The Forge writes the composition and its tests once. After that, every run is plain code that calls the Capsules in order, records every step, and hands anything that needs judgment to a person.</p>
+<p>That night in Toronto, the job was first notice of loss, FNOL in insurance shorthand: the moment a customer reports that something's gone wrong. Six Capsules ran it, like a relay, each one passing the baton to the next.</p>
+<ol>
+<li>Policy Lookup reads the Policy sphere and finds her policy. 0.04 seconds.</li>
+<li>Coverage Check, also on the Policy sphere, confirms collision cover and the $500 deductible. 0.06 seconds.</li>
+<li>Form Extractor reads the Documents sphere: the claim form and the six photos. 2.90 seconds.</li>
+<li>Duplicate Claim Finder checks the Risk signals sphere for the same car, plate or photos in another claim. 0.48 seconds.</li>
+<li>Reserve Estimator, on the Claims sphere, sets a first reserve of $4,200. 0.12 seconds.</li>
+<li>Repairer Match, on the Partners sphere, books a shop with capacity on Thursday. 0.20 seconds.</li>
+</ol>
+<p>Total: 3.8 seconds. Model calls: zero.</p>
+<figure><img src="C44-2-in-article-fnol-relay.jpg" alt="Caption: The FNOL Constellation as a relay. Six Capsules across five Data Spheres, one baton. The amber track is the composition the Forge wrote and tested once; the gray systems underneath stay where they are. Split times are illustrative." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: The FNOL Constellation as a relay. Six Capsules across five Data Spheres, one baton. The amber track is the composition the Forge wrote and tested once; the gray systems underneath stay where they are. Split times are illustrative.</figcaption></figure>
+
+<p>Look at leg 3. It's the slowest by far, and it's the only one with a model in it: a small, local, versioned model that reads text off a form and a photo. It isn't a chatbot. It's declared in the Capsule's manifest and tested like everything else. I'd rather say that plainly than pretend "zero model calls" means "zero models". It means zero calls to a large language model at run time.</p>
+<p><strong>Where are the AI agents, then?</strong></p>
+<p>Fair question, from someone who writes about agentic AI every day.</p>
+<p>They're at build time. When the claims team asked for a faster FNOL, an agent in the Forge read the five sphere contracts, wrote the composition, wrote the tests (a golden path, a dozen edge cases, every permission case) and ran them in a sandbox. A claims owner read the results and signed. That took an afternoon, not a quarter.</p>
+<p>Then the agent stepped back. It doesn't sit in the path of every claim, improvising.</p>
+<p>Here's my slightly unpopular claim: <strong>most "agentic FNOL" demos I've seen call a large model at every step. That's six chances to give a different answer on the worst night of someone's year.</strong></p>
+<p>An agent that reasons is brilliant when the question is open. A claim that matches a policy, a rule and a repair network isn't an open question. It's a relay. You want the same runners, the same order and the same time, every night.</p>
+<p>So, pick a side. For routine claims at midnight: <strong>an AI agent that reasons through it, or six programs that can't improvise?</strong></p>
+<p><strong>When the relay should stop and call a person</strong></p>
+<p>Speed is the easy part. The design work is knowing when a Constellation should stop running and hand the claim to a human, with everything it has found so far attached.</p>
+<figure><img src="C44-3-in-article-call-a-human-grid.jpg" alt="Caption: When a Constellation should call a human. Two questions: how sure is it, and how much is at stake? Three of the four boxes still involve a person somewhere. Screenshot it before you build your first one." width="1600" height="980" loading="lazy" decoding="async"><figcaption>Caption: When a Constellation should call a human. Two questions: how sure is it, and how much is at stake? Three of the four boxes still involve a person somewhere. Screenshot it before you build your first one.</figcaption></figure>
+
+<p>I think about it as a grid with two questions.</p>
+<ol>
+<li>Is it clear and small? Policy found, cover confirmed, photos read cleanly, a reserve well inside the limit. Let it run.</li>
+<li>Is it clear but big? A reserve over the adjuster's authority limit, say $25,000 (illustrative), or a likely total loss. Let it run, then a person signs before money moves.</li>
+<li>Is it unclear but small? A blurry photo on a $900 claim. Ask the customer for one more photo, and sample these every week.</li>
+<li>Is it unclear and big? A possible duplicate claim, a coverage rule that comes back "unclear", photos that don't match the story. Stop. A person decides now.</li>
+</ol>
+<p>And three tripwires that override the grid every time: someone's injured, the customer seems vulnerable, or the customer simply asks for a person.</p>
+<p>The same night, a second claim came in from Nairobi: a minibus clipped a car at a roundabout, and the driver ticked "someone is injured" in the app. The relay found the policy and confirmed cover in a tenth of a second, then hit the injury tripwire and stopped. A human adjuster on call got the claim with the policy, the cover decision and the photos already attached. She called the customer within four minutes (illustrative).</p>
+<p>That's the version of fast I care about. Not "the machine decided everything". The machine did the paperwork in seconds, so the person could spend her minutes on the person.</p>
+<figure><img src="C44-4-in-article-relay-clock.gif" alt="Caption: Claim one runs all six legs and the clock stops at 3.8 seconds with zero model calls. Claim two trips the injury rule at leg 2 and goes straight to a human adjuster, with the evidence attached. All figures are illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)" width="1000" height="667" loading="lazy" decoding="async"><figcaption>Caption: Claim one runs all six legs and the clock stops at 3.8 seconds with zero model calls. Claim two trips the injury rule at leg 2 and goes straight to a human adjuster, with the evidence attached. All figures are illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)</figcaption></figure>
+
+<p><strong>Who watches the relay</strong></p>
+<p>Someone has to own a Constellation once it's live. Not the Capsules one by one (each has its own owner) but the whole relay.</p>
+<p>The role forming around this is often called an AgentOps Engineer: the person who runs AI-built and AI-driven systems in production the way an SRE runs services. Titles are still settling. Some insurers will put it in claims operations, some in IT.</p>
+<p>The work is concrete. Watch the split times. Watch how often each tripwire fires. Notice when the hand-off rate to humans creeps from 8% to 19% (illustrative) because a sphere's data changed. Ask the Forge to regenerate, check the tests pass, and get the owner's signature again.</p>
+<p><strong>What could go wrong</strong></p>
+<ol>
+<li>
+<p><strong>A relay breaks at the handoff.</strong> If the Partners sphere changes its contract, leg 6 can fail on every claim at once. Every contract change has to trigger a rebuild and a full retest of each Constellation that touches it, and the old version keeps running until the new one passes.</p>
+</li>
+<li>
+<p><strong>Legs fail halfway.</strong> The shop network times out at 11:41 PM. What then? A Constellation needs a plan for each leg that fails: retry, skip and flag, or hand over. That's ordinary workflow engineering, and it's often the part nobody writes.</p>
+</li>
+<li>
+<p><strong>The model leg is the weak leg.</strong> The local reader in leg 3 is the one most likely to be wrong, on a dark, wet photo at midnight. Its confidence has to drive the grid, not just the log.</p>
+</li>
+<li>
+<p><strong>Deterministic means consistently wrong if the rule is wrong.</strong> A bad coverage rule gives the same bad answer to every customer. The upside is that it's findable, fixable and testable. The downside is that it's wrong at scale until someone notices.</p>
+</li>
+<li>
+<p><strong>Open questions still need a model.</strong> "Tell us what happened" in her own words is free text. Summarizing it for the adjuster is genuine model work. Route it to a model on purpose, and keep it out of the relay's decisions.</p>
+</li>
+<li>
+<p><strong>Constellations sprawl like everything else.</strong> One FNOL relay is easy to love. Eighty of them, half overlapping, is a new kind of mess. They need owners, usage data and retirement, just like Capsules.</p>
+</li>
+</ol>
+<p>I don't know yet what the right number of legs is before a relay gets too brittle. Six feels fine. Twenty probably doesn't. I'd like to hear from anyone who's run long compositions in production.</p>
+<p><strong>Tools to try</strong></p>
+<p>For the Forge side, where agents write and test the composition: Claude Code, OpenAI Codex, GitHub Copilot or Gemini Code Assist, working against your sphere contracts and your test suite.</p>
+<p>For the run side, where it has to be boring and reliable: durable workflow engines like Temporal, AWS Step Functions, Azure Durable Functions or Google Cloud Workflows. LangGraph if parts of your flow really are agents, with plain-code nodes for the deterministic legs.</p>
+<p>For the small local reader in leg 3: open OCR toolkits such as PaddleOCR or Tesseract, versioned and tested like any other dependency.</p>
+<p><strong>The opportunity</strong></p>
+<p>Every insurer, MGA and third-party claims administrator has an FNOL process with hours or days in it. Fleet operators, rental companies and car-sharing firms have the same problem with their own vehicles. Somebody will pay to make the routine claims take seconds and the hard ones reach a person faster.</p>
+<p>What that creates:<br>
+→ FNOL Constellation templates: the six legs, their tests and their tripwires, adapted to one carrier's rules<br>
+→ Contract engineering for the Partners sphere, so repair networks, tow firms and rental desks can plug in cleanly<br>
+→ Tripwire design as a service: the grid, the limits and the hand-off rules, written with claims leaders, not by a vendor<br>
+→ AgentOps for Constellations, for carriers too small to hire their own AgentOps Engineer</p>
+<p>The model will keep getting better. The customer at a red light at 11:40 PM won't care. She'll care that the answer came fast, was right, and was the same answer her neighbor would have got.</p>
+<hr>
+<p><strong>Your turn</strong><br>
+<strong>At 11:40 PM on your worst night: six programs in 3.8 seconds, or a person in the morning? Which would you pick?</strong></p>
+<p>Tag the claims leader who still measures first notice of loss in hours.</p>
+<p>This is part 5 of 7 in the Compile-Once series. Tomorrow: Model, Program or Search? A 30-Second Test Before Every AI Call.</p>
+</div>
+<div class="tags"><span>#AgenticAI</span><span>#Insurance</span><span>#ClaimsManagement</span><span>#AIArchitecture</span><span>#InsurTech</span><span>#AgentOps</span><span>#CompileOnce</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../everyone-publishing-nobody-reading/"><span>&#8592; Previous</span>Everyone Is Publishing. Nobody Is Reading. AI Just Made It Worse.</a><a class="next" href="../model-program-or-search/"><span>Next &#8594;</span>Model, Program or Search? A 30-Second Test Before Every AI Call.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>
