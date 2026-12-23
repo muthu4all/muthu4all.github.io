@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Second AI Never Saw the Code. It Passed Anyway. Why That Should Worry You a Little.</title>
+<meta name="description" content="A team in Toronto runs a pricing engine they bought from a vendor years ago. The vendor was acquired and then shut down. The code is a sealed library nobody can open. What the team does have is a…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/never-saw-the-code/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="The Second AI Never Saw the Code. It Passed Anyway. Why That Should Worry You a Little.">
+<meta property="og:description" content="A team in Toronto runs a pricing engine they bought from a vendor years ago. The vendor was acquired and then shut down. The code is a sealed library nobody can open. What the team does have is a…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/never-saw-the-code/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/never-saw-the-code/C85-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#more-essays">More essays</a></nav>
+  <div class="eyebrow">Essay · 23 Dec 2026</div>
+  <h1>The Second AI Never Saw the Code. It Passed Anyway. Why That Should Worry You a Little.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="C85-1-cover-poster.jpg" alt="Cover: The Second AI Never Saw the Code. It Passed Anyway. Why That Should Worry You a Little." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>A team in Toronto runs a pricing engine they bought from a vendor years ago. The vendor was acquired and then shut down. The code is a sealed library nobody can open. What the team does have is a decade of logs: what went in, what price came out, which deals closed.</p>
+<p>Last month someone in their planning meeting said the sentence I'm hearing more and more: "Just give the agent the logs. Let it tune."</p>
+<p><em>(The Toronto team is illustrative.)</em></p>
+<p>I used to think the risky part was the agent failing. After reading one small experiment, I think the risky part might be the agent succeeding.</p>
+<p><strong>The blind run</strong></p>
+<p>Aryman Deshwal ran an experiment with Claude Opus 5.5 and a Flappy Bird clone. One copy of the model could read the game's code, and it wrote a small neural network by hand. I wrote about that copy earlier this week.</p>
+<p>The second copy never saw the code. It got a description of the game and nothing else: no sizes, no speeds, no files, no internet. On every run, a test tool played 100,000 games and told it two things: how many games passed, and where the crashes happened.</p>
+<p>That's it. Outcomes only.</p>
+<p>Progress was slow. Ten runs in, it was passing 6% of games. By run 50 it had reached 51%. Then it did something I wish more teams would do: it threw its whole design away and started again. The new design passed 52% on its first try, and one more edit got all 100,000 games through. On 10 million new games, it didn't crash once. The final network: 8 neurons, 23 numbers.</p>
+<p>Impressive. Now for the line that matters.</p>
+<figure><img src="C85-4-in-article-blind-tuning.gif" alt="The blind run: the agent tunes a sealed box from scores alone, from 6% to 100,000 of 100,000. The question it leaves: found it, or remembered it?" width="1000" height="625" loading="lazy" decoding="async"><figcaption>The blind run: the agent tunes a sealed box from scores alone, from 6% to 100,000 of 100,000. The question it leaves: found it, or remembered it?</figcaption></figure>
+
+<p><strong>It recognized the game. It didn't only learn it.</strong></p>
+<p>From the crash data, the blind copy worked out roughly how the bird moves. Then it noticed that its numbers "closely matched the usual Flappy Bird clone physics" it already knew, and it planned with those.</p>
+<p>Deshwal is honest about this. He says he wouldn't stretch the result to a game the model has never heard of, and that a fairer test would use physics nobody has seen.</p>
+<p>To me, that's the most important caveat in the piece. It's the one I'd hand to every team about to point an agent at a black box.</p>
+<p><strong>Here's my claim</strong></p>
+<p>A passing score from a blind agent tells you it found settings that work. It doesn't tell you whether it understood your system or remembered somebody else's.</p>
+<p>When your system looks like a thousand public ones, memory is a gift. It's probably why the blind copy got there at all. When your system is quietly different, the same memory pulls the agent toward what's usual, not what's yours. And the scores look the same in both cases, right up until the day they don't.</p>
+<figure><img src="C85-2-in-article-two-sources.jpg" alt="A blind tuner has two sources: the outcomes you give it and the systems it remembers. The score doesn&#x27;t tell you which one did the work." width="1600" height="960" loading="lazy" decoding="async"><figcaption>A blind tuner has two sources: the outcomes you give it and the systems it remembers. The score doesn&#x27;t tell you which one did the work.</figcaption></figure>
+
+<p><strong>Where this shows up at work</strong></p>
+<p>Plenty of systems are black boxes to the people who run them:</p>
+<p>→ A vendor's scoring engine you license but can't read.</p>
+<p>→ A 30-year-old mainframe batch job whose author retired long ago.</p>
+<p>→ A pricing or routing engine whose logs outlived its documentation.</p>
+<p>→ A machine controller with sealed firmware, on a factory floor in Stuttgart or Monterrey.</p>
+<p>Agents are getting good at tuning systems like these from outcome logs alone. Some of that will be real progress. Some of it will be an agent confidently applying the usual answer to an unusual system.</p>
+<p><strong>Three questions before an agent tunes a black box</strong></p>
+<ol>
+<li>
+<p>Is it like anything public? If yes, expect the agent's memory to help, and check whether it's leaning on it. If no, expect slow progress and distrust early wins.</p>
+</li>
+<li>
+<p>Can you replay it in a test world? If not, the agent doesn't tune it. Full stop.</p>
+</li>
+<li>
+<p>What's the worst result one bad setting can cause? Cap it before you start: limits it can't cross, a rollback you've tested, and a named person who signs for anything above the line.</p>
+</li>
+</ol>
+<figure><img src="C85-3-in-article-three-questions.jpg" alt="Three questions before you let an agent tune a system it can&#x27;t see. Save it for the next time someone says &quot;just give it the logs.&quot;" width="1600" height="960" loading="lazy" decoding="async"><figcaption>Three questions before you let an agent tune a system it can&#x27;t see. Save it for the next time someone says &quot;just give it the logs.&quot;</figcaption></figure>
+
+<p><strong>One test I'd add: change the physics</strong></p>
+<p>Deshwal's "fairer test" works in business too. Before you trust a blind agent, change one thing in your test world that no public system has: an odd discount cap, a delay only your warehouse has, a rule your regulator added last year. Then watch whether the agent notices, or keeps applying the usual answer.</p>
+<p>And ask it to write down its assumptions. The blind run is useful precisely because the model said where its numbers came from. An agent that tells you "I'm assuming this works like the common setup" has just handed you the exact thing to test.</p>
+<p><strong>Who watches for this</strong></p>
+<p>This is AgentOps work: running and watching agents once they're doing real jobs. An AgentOps engineer (the title is still settling) owns the replay world, the assumption log and the off switch. They're the person who asks "found it, or remembered it?" before anything ships.</p>
+<p><strong>The hard parts</strong></p>
+<p>→ Many black boxes can't be replayed. The license forbids it, or the system depends on live data you can't copy.</p>
+<p>→ Outcome logs only show what happened. They don't show what you never tried, so the agent learns your history, blind spots included.</p>
+<p>→ Memory isn't the enemy. Senior engineers do the same thing: "this looks like the usual setup." The difference is that good ones say so out loud. Make the agent say so too.</p>
+<p>→ This was a small, well-known game at 100,000 games a run, cheap to replay. Your pricing engine isn't that, and I'm not claiming it is.</p>
+<p>→ "Worry a little" is the right dose. Not panic, not a ban. A habit of checking.</p>
+<p>Tag the person on your team who owns the black box nobody can open.</p>
+<p>Would you trust a fix from an agent that never saw the code? Yes or no?</p>
+</div>
+<div class="tags"><span>#AgenticAI</span><span>#AgentOps</span><span>#AIGovernance</span><span>#LegacySystems</span><span>#AIEngineering</span><span>#AIRisk</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../compile-once-ten-industries/"><span>&#8592; Previous</span>Same Architecture, Ten Industries. Where Compile-Once Fits and Where It Doesn&#x27;t.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>

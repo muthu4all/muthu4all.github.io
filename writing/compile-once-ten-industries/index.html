@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Same Architecture, Ten Industries. Where Compile-Once Fits and Where It Doesn&#x27;t.</title>
+<meta name="description" content="It&#x27;s 11 in the morning at a hospital in Melbourne, and the bed coordinator has six screens open. She&#x27;s looking for one list: patients who are medically fit to go home and still waiting for something.…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/compile-once-ten-industries/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Same Architecture, Ten Industries. Where Compile-Once Fits and Where It Doesn&#x27;t.">
+<meta property="og:description" content="It&#x27;s 11 in the morning at a hospital in Melbourne, and the bed coordinator has six screens open. She&#x27;s looking for one list: patients who are medically fit to go home and still waiting for something.…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/compile-once-ten-industries/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/compile-once-ten-industries/C47-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#the-compile-once-enterprise">The Compile-Once Enterprise</a></nav>
+  <div class="eyebrow">Essay · 23 Dec 2026</div>
+  <h1>Same Architecture, Ten Industries. Where Compile-Once Fits and Where It Doesn&#x27;t.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="C47-1-cover-poster.jpg" alt="Cover: Same Architecture, Ten Industries. Where Compile-Once Fits and Where It Doesn&#x27;t." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>It's 11 in the morning at a hospital in Melbourne, and the bed coordinator has six screens open. She's looking for one list: patients who are medically fit to go home and still waiting for something. A pharmacy order. A ride. A form.</p>
+<p>Building that list is a rule. Every hospital in the group asks for it, every day, from the same records. It should be a small, tested program that runs in under a second.</p>
+<p>Deciding that someone is actually fit to go home is not a rule. That's a doctor.</p>
+<p>That desk is the whole series in miniature. <em>(The hospital and the coordinator are illustrative.)</em></p>
+<p><strong>Where we've been</strong></p>
+<p>This is the wrap-up of the Compile-Once series. Seven parts, one idea: the LLM builds, code runs.</p>
+<p>Company data sits in bounded Data Spheres, reached only through contracts. A model works in one place, the Forge, where AI agents turn a request in plain words into a small program with tests, and a named person approves it. Those programs, Capsules, run as ordinary code with zero model calls at run time. They're shared in an internal Capsule Exchange and combined into Constellations for bigger jobs.</p>
+<p>All week, the examples came from one insurer. So does this only work for insurance? I took the same architecture through twenty industries, as open walkthroughs with fictional companies built from real problems. Here are ten, each with where it fits and where it honestly doesn't.</p>
+<figure><img src="C47-2-in-article-ten-lines.jpg" alt="Ten industries, one architecture. The left column is what becomes a tested program. The right column is where a model or a person stays, on purpose. Amber marks AI at work." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Ten industries, one architecture. The left column is what becomes a tested program. The right column is where a model or a person stays, on purpose. Amber marks AI at work.</figcaption></figure>
+
+<p><strong>The tour</strong></p>
+<ol>
+<li>
+<p><strong>Insurance →</strong> Fits: one storm, counted once across motor, home and commercial, and the same duplicate-invoice check on every claim. Keep the model: catastrophe and pricing models stay with actuaries, and a bodily-injury claim is decided by a person.</p>
+</li>
+<li>
+<p><strong>Banking →</strong> Fits: the payee name check before money moves. Euro-area banks have had to offer Verification of Payee since 9 October 2025, and it's the same check for retail, business and corporate customers. Keep the person: filing a suspicious activity report, approving credit.</p>
+</li>
+<li>
+<p><strong>Hospitals →</strong> Fits: the discharge list, and a claim pre-check before anything goes to a payer. Keep the person: clinical judgment, always. Reading messy notes and scans needs a model.</p>
+</li>
+<li>
+<p><strong>Pharma →</strong> Fits: one plant deviation traced to every batch, market and filing in minutes. Keep the person: in the EU, a Qualified Person certifies each batch before release. A capsule can assemble the evidence in seconds. It can't sign.</p>
+</li>
+<li>
+<p><strong>Logistics →</strong> Fits: duty rules for low-value parcels, one capsule with a parameter file per market. When the US suspended duty-free treatment for them from 29 August 2025, a month after the order was signed, a parameter file could keep up. A backlog couldn't. Keep the model: is a "part" on a commercial invoice a spare gear or a gift? A model can suggest a tariff heading. A licensed broker decides.</p>
+</li>
+<li>
+<p><strong>Automotive →</strong> Fits: a faulty supplier lot traced to every vehicle it went into, with evidence per vehicle. Keep the person: whether that's a safety recall, and how wide it goes, is a committee's call with a named signature.</p>
+</li>
+<li>
+<p><strong>Retail →</strong> Fits: the EU rule that a "sale" price must be compared with the lowest price of at least the previous 30 days. One capsule, installed in every country and channel. Keep the model: forecasting a heatwave week.</p>
+</li>
+<li>
+<p><strong>Telecom →</strong> Fits: a SIM-swap check before a mobile-money payout. Keep the model: fraud fights back. Spotting a new pattern in call records needs a model, and a new kind of outage goes to engineers.</p>
+</li>
+<li>
+<p><strong>Energy →</strong> Fits: a back-billing guard per country, and storm compensation worked out from the outage record. Keep the people: capsules never operate a breaker, and forecasts stay models.</p>
+</li>
+<li>
+<p><strong>Public services →</strong> Fits: "tell us once" when you move house. Keep the person: wherever the law leaves room for discretion, a named officer decides. The EU AI Act treats AI that decides eligibility for public benefits as high-risk. I'll come back to that one tonight.</p>
+</li>
+</ol>
+<p><strong>The pattern: it was never about industry</strong></p>
+<p>Here's the claim I'll stand behind after twenty walkthroughs: industry is the wrong unit for an AI strategy. The unit is the question.</p>
+<p>Every "fits" in that list has the same shape. The question comes back thousands of times. The rule is written down somewhere: a law, a policy, a contract. And a wrong answer can be caught by a test before it ships.</p>
+<p>Every "keep the model" has one of four shapes:</p>
+<ol>
+<li><strong>Judgment →</strong> fit to go home, fair outcome, recall or not.</li>
+<li><strong>Perception →</strong> a handwritten form, a scanned certificate, a free-text note.</li>
+<li><strong>Novelty →</strong> a fraud pattern nobody has seen, an outage nobody has seen.</li>
+<li><strong>Signature →</strong> someone has to put their name on it, by law or by duty of care.</li>
+</ol>
+<figure><img src="C47-3-in-article-four-shapes.jpg" alt="Every &quot;fits&quot; in the tour has one shape. Every &quot;keep the model&quot; has one of four. The examples come from the ten industries." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Every &quot;fits&quot; in the tour has one shape. Every &quot;keep the model&quot; has one of four. The examples come from the ten industries.</figcaption></figure>
+
+<p>A bank and a hospital look nothing alike. Their work splits along the same line.</p>
+<figure><img src="C47-4-in-article-sorting.gif" alt="Twelve real-world questions drop through the four checks. Most become capsules; the rest go to a model on purpose or to a named person. Illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)" width="1000" height="640" loading="lazy" decoding="async"><figcaption>Twelve real-world questions drop through the four checks. Most become capsules; the rest go to a model on purpose or to a named person. Illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)</figcaption></figure>
+
+<p><strong>The hard parts</strong></p>
+<p>The split isn't fixed. A rule that's clean today can turn into judgment tomorrow, when a tribunal reads the law differently or a regulator issues new guidance. Every capsule needs an owner who notices.</p>
+<p>Parameters have limits. When a country's rule is a different process, not a different number, it needs its own capsule. Forcing it into a parameter file hides a real legal difference.</p>
+<p>Data doesn't travel. The Exchange can share code and tests across borders. It must never move patient or customer records.</p>
+<p>Volume cuts both ways. A wrong rule in a capsule repeats a million times in an hour.</p>
+<p>And I'm not sure where the line will sit in five years. Small local models keep getting better at reading messy documents. Some of today's "perception" stations may move left.</p>
+<p><strong>Who does this work</strong></p>
+<p>In every walkthrough, one role kept appearing: the forward deployed engineer, who sits inside a business team, say trade operations in Singapore or claims in Toronto, and turns its backlog into Forge requests. Next to them, AgentOps engineers keep the agents, and what they build, healthy in production. The titles are still settling.</p>
+<p><strong>The opportunity</strong></p>
+<p>Consultancies sell a playbook per sector. The bigger opportunity is underneath: sorting any company's work into "compile it", "search it", "model it" and "a person decides" in a month.</p>
+<p>Who pays, and for what:<br>
+→ Question audits: a map of the 200 questions a company asks most, and which column each belongs in (illustrative number)<br>
+→ Sector capsule packs: tested starter capsules for rules every company in a sector shares<br>
+→ Parameter-file services for laws that change by country and by month<br>
+→ FDE teams that run the first 90 days inside one business line</p>
+<p><strong>Thanks for reading the series</strong></p>
+<p>Eight posts, one idea: let AI agents build, let code run, and let people decide. All twenty walkthroughs are open (link in the first comment). If your industry isn't on the map, tell me which to draw next.</p>
+<p>Tag the person in your company who can name the ten questions your teams answer most.</p>
+<p><strong>Which industry will compile the most of its daily work first: banking, retail or public services?</strong></p>
+</div>
+<div class="tags"><span>#AgenticAI</span><span>#AIArchitecture</span><span>#CompileOnce</span><span>#EnterpriseAI</span><span>#AIStrategy</span><span>#ForwardDeployedEngineer</span><span>#FutureOfWork</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../pension-form-appeal/"><span>&#8592; Previous</span>A Government AI Agent Rejected Your Pension Form. Who Do You Appeal To?</a><a class="next" href="../never-saw-the-code/"><span>Next &#8594;</span>The Second AI Never Saw the Code. It Passed Anyway. Why That Should Worry You a Little.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>
