@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tenant Wall · The Legend · Architecture Atlas</title>
-<meta name="description" content="Each tenant gets its own index, memory, cache and keys, so a cross-tenant read is impossible, not just forbidden.">
+<meta name="description" content="Each tenant gets its own index, memory, cache and keys, so a lookup that forgets the customer has nothing to open.">
 <meta name="author" content="Muthukumar Subramanian">
 <link rel="canonical" href="https://muthu4all.github.io/legend/tenant-wall/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
 <meta property="og:title" content="Tenant Wall · The Legend · Architecture Atlas">
-<meta property="og:description" content="Each tenant gets its own index, memory, cache and keys, so a cross-tenant read is impossible, not just forbidden.">
+<meta property="og:description" content="Each tenant gets its own index, memory, cache and keys, so a lookup that forgets the customer has nothing to open.">
 <meta property="og:url" content="https://muthu4all.github.io/legend/tenant-wall/">
 <meta property="og:image" content="https://muthu4all.github.io/assets/og/atlas.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
@@ -40,9 +40,9 @@
 <article class="lg-concept">
   <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#keep-it-contained">Keep it contained</a></div>
   <h1>Tenant Wall</h1>
-  <p class="lg-tags"><span class="lg-badge lg-worse">Worse with agents</span><span class="lg-depth" title="One line and where to read more.">Pointer</span></p>
-  <p class="lede">Each tenant gets its own index, memory, cache and keys, so a cross-tenant read is impossible, not just forbidden.</p>
-  <section class="lg-part"><h2>In the Atlas</h2><p><span class="lg-none">Not in the Atlas yet.</span></p></section><section class="lg-part"><h2>Learn more</h2><p><a href="https://docs.aws.amazon.com/whitepapers/latest/saas-architecture-fundamentals/tenant-isolation.html" rel="noopener">docs.aws.amazon.com</a></p></section>
+  <p class="lg-tags"><span class="lg-badge lg-worse">Worse with agents</span><span class="lg-depth" title="A deep page elsewhere in the Atlas, often with a simulation.">Motif</span></p>
+  <p class="lede">Each tenant gets its own index, memory, cache and keys, so a lookup that forgets the customer has nothing to open.</p>
+  <section class="lg-part"><h2>In the Atlas</h2><p><a href="https://muthu4all.github.io/agent-motifs/tenant-wall/">Tenant Wall · Agent Motif M25</a></p></section><section class="lg-part"><h2>Also called</h2><p>customer isolation; one store per customer</p></section><section class="lg-part"><h2>Symptoms</h2><ul><li>saw another customer&#x27;s data</li><li>answer mentions a different client</li><li>saved answer came from another company</li></ul></section>
   <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Keep it contained</h2><ul><li><a href="../multi-tenant-saas/">Multi-tenant SaaS</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../agent-authentication/">API security and identity</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../taint-drop/">Taint Drop</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../egress-allowlist/">Egress allowlist and data-loss prevention</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../ssrf/">Request forgery through fetch tools</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../confused-deputy/">Confused deputy and on-behalf-of authority</a><span class="lg-badge lg-worse">Worse with agents</span></li></ul></nav>
   <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
 </article>

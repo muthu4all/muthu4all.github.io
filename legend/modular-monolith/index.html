@@ -40,9 +40,85 @@
 <article class="lg-concept">
   <div class="crumbs"><a href="../">The Legend</a><span>/</span><a href="../#is-the-old-system-ready">Is the old system ready?</a></div>
   <h1>Modular monolith and when to extract</h1>
-  <p class="lg-tags"><span class="lg-badge lg-different">Different with agents</span><span class="lg-depth" title="One line and where to read more.">Pointer</span></p>
+  <p class="lg-tags"><span class="lg-badge lg-different">Different with agents</span><span class="lg-depth" title="A full explainer with a diagram, hard parts, tools and sources.">Page</span></p>
   <p class="lede">One deployable with strong internal boundaries; split out a service or agent only at a real trust, data, ownership or failure boundary.</p>
-  <section class="lg-part"><h2>In the Atlas</h2><p><span class="lg-pending">Designed for Agents · D28 · posts 20 Jan</span></p></section>
+  <section class="card-section"><h2>Classic</h2><p>A modular monolith is one program, released as one piece, whose parts may talk to each other only through agreed doors. You get the clear boundaries people want from microservices without putting a network between them.</p></section><section class="card-section"><h2>Agent</h2><p>The same choice comes back twice. First with agents themselves: one agent with several tools, or several agents passing work along. Then with the code, because a coding agent will reach straight into another module's tables if that makes the test pass. In both cases, draw the lines first and split only where one of them is a real boundary.</p></section><section class="card-section"><h2>Failure moment</h2><p>11 services, looked after by four people. A museum group in Gothenburg had rebuilt its ticket system that way, visitor assistant included, because the old one was a tangle. In May it added a free ticket for anyone who comes along to help a disabled visitor. In the old system that was one line. Now it touched six services, which had to go out in order: gate scanners, prices, memberships, tickets, the assistant's tools, the assistant. On Thursday the tickets release, fourth in line, failed and was put off until Monday. The scripts for the last two ran anyway. All weekend the assistant offered a ticket the website couldn't issue. Companions queued at the desk to have one written by hand, and the line reached the tram stop. One man took his mother home after 40 minutes in the rain. <em>Illustrative.</em></p></section><section class="card-section"><h2>Owner</h2><p>One architect, or the most senior engineer in a small team, keeps the map of modules and says yes or no to a split. The one asking has to name the boundary. "It would be cleaner" isn't one.</p></section><section class="card-section"><h2>Symptoms</h2><ul>
+<li>One feature needs several services released together, in order.</li>
+<li>There are more services than engineers.</li>
+<li>Two services read the same table.</li>
+<li>A team splits an agent because its prompt got long, not because the parts need different rights.</li>
+</ul></section><section class="card-section"><h2>Often confused with</h2><ul>
+<li><a href="../microservices-tradeoff/">Microservices as a trade-off</a>: what you gain and pay once the network is in between. This page is about whether to go there, and when.</li>
+<li><a href="../workflow-vs-agent/">Workflow or agent</a>: who decides the next step. That's a separate question from how many programs you run.</li>
+<li><a href="../temporal-coupling/">The distributed monolith</a>: services that can only move together, which is what Gothenburg had built.</li>
+</ul></section><section class="card-section"><h2>Review question</h2><p>For each service or agent you run apart, which boundary does it stand on: trust, data, ownership or failure? What would break if you folded it back in?</p></section><section class="card-section"><h2>In the Atlas</h2><ul>
+<li><a href="https://muthu4all.github.io/writing/a-day04-microservices/">Architecture of the Day, Day 4: one agent per domain</a>: the case for splitting, once the domains are real.</li>
+<li>Designed for Agents · D28 · posts 20 Jan</li>
+</ul></section><section class="card-section"><h2>Diagram</h2><figure class="lg-diagram"><svg viewBox="0 0 520 602" role="img" aria-labelledby="dmm-t"><title id="dmm-t">Eleven services redrawn. Nine become modules inside one program that is released as one piece: prices, tickets, members, events, tours, reports, mail, the assistant and the assistant's tools, with walls between them that the build checks. Two stay separate: card payments, because card numbers and refunds must stay away from everything else, which is a trust boundary; and the gate scanners, because they must open when the network is down, which is a failure boundary.</title><defs><marker id="dmm-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ink"/></marker><marker id="dmm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-ai"/></marker><marker id="dmm-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-g"/></marker><marker id="dmm-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="f-bad"/></marker></defs><text x="260" y="32" text-anchor="middle" class="t" font-size="26" font-weight="700">One program, one release</text><rect x="8" y="48" width="504" height="346" rx="18" class="n-src" style="stroke-width:3"/><rect x="27.0" y="66" width="146" height="84" rx="10" class="n-sys"/><text x="100.0" y="116.0" text-anchor="middle" class="t" font-size="23" font-weight="650">Prices</text><rect x="187.0" y="66" width="146" height="84" rx="10" class="n-sys"/><text x="260.0" y="116.0" text-anchor="middle" class="t" font-size="23" font-weight="650">Tickets</text><rect x="347.0" y="66" width="146" height="84" rx="10" class="n-sys"/><text x="420.0" y="116.0" text-anchor="middle" class="t" font-size="23" font-weight="650">Members</text><rect x="27.0" y="164" width="146" height="84" rx="10" class="n-sys"/><text x="100.0" y="214.0" text-anchor="middle" class="t" font-size="23" font-weight="650">Events</text><rect x="187.0" y="164" width="146" height="84" rx="10" class="n-sys"/><text x="260.0" y="214.0" text-anchor="middle" class="t" font-size="23" font-weight="650">Tours</text><rect x="347.0" y="164" width="146" height="84" rx="10" class="n-sys"/><text x="420.0" y="214.0" text-anchor="middle" class="t" font-size="23" font-weight="650">Reports</text><rect x="27.0" y="262" width="146" height="84" rx="10" class="n-sys"/><text x="100.0" y="312.0" text-anchor="middle" class="t" font-size="23" font-weight="650">Mail</text><rect x="187.0" y="262" width="146" height="84" rx="10" class="n-ai"/><text x="260.0" y="312.0" text-anchor="middle" class="ta" font-size="23" font-weight="650">Assistant</text><rect x="347.0" y="262" width="146" height="84" rx="10" class="n-ai"/><text x="420.0" y="312.0" text-anchor="middle" class="ta" font-size="23" font-weight="650">Its tools</text><path d="M180.0,63 v33.0 m0,24 v33.0" class="e-g" style="stroke-width:5;fill:none"/><path d="M24.0,157.0 h64.0 m24,0 h64.0" class="e-g" style="stroke-width:5;fill:none"/><path d="M180.0,161 v33.0 m0,24 v33.0" class="e-g" style="stroke-width:5;fill:none"/><path d="M184.0,157.0 h64.0 m24,0 h64.0" class="e-g" style="stroke-width:5;fill:none"/><path d="M180.0,259 v33.0 m0,24 v33.0" class="e-g" style="stroke-width:5;fill:none"/><path d="M344.0,157.0 h64.0 m24,0 h64.0" class="e-g" style="stroke-width:5;fill:none"/><path d="M340.0,63 v33.0 m0,24 v33.0" class="e-g" style="stroke-width:5;fill:none"/><path d="M24.0,255.0 h64.0 m24,0 h64.0" class="e-g" style="stroke-width:5;fill:none"/><path d="M340.0,161 v33.0 m0,24 v33.0" class="e-g" style="stroke-width:5;fill:none"/><path d="M184.0,255.0 h64.0 m24,0 h64.0" class="e-g" style="stroke-width:5;fill:none"/><path d="M340.0,259 v33.0 m0,24 v33.0" class="e-g" style="stroke-width:5;fill:none"/><path d="M344.0,255.0 h64.0 m24,0 h64.0" class="e-g" style="stroke-width:5;fill:none"/><text x="260" y="382" text-anchor="middle" class="tt" font-size="21" font-weight="700">the build checks the walls</text><line x1="130" y1="396" x2="130" y2="426" class="e" marker-end="url(#dmm-i)"/><rect x="8" y="432" width="244" height="64" rx="12" class="n-sys" style="stroke-width:3"/><text x="130" y="472" text-anchor="middle" class="t" font-size="24" font-weight="700">Card payments</text><text x="130" y="532" text-anchor="middle" class="tt" font-size="25" font-weight="700">Trust</text><text x="130" y="561" text-anchor="middle" class="t2" font-size="21" font-weight="550">card numbers stay</text><text x="130" y="587" text-anchor="middle" class="t2" font-size="21" font-weight="550">out of the rest</text><line x1="390" y1="396" x2="390" y2="426" class="e" marker-end="url(#dmm-i)"/><rect x="268" y="432" width="244" height="64" rx="12" class="n-sys" style="stroke-width:3"/><text x="390" y="472" text-anchor="middle" class="t" font-size="24" font-weight="700">Gate scanners</text><text x="390" y="532" text-anchor="middle" class="tt" font-size="25" font-weight="700">Failure</text><text x="390" y="561" text-anchor="middle" class="t2" font-size="21" font-weight="550">must open when</text><text x="390" y="587" text-anchor="middle" class="t2" font-size="21" font-weight="550">the network is down</text></svg></figure>
+
+<p><em>The same 11 parts, drawn again by asking what each one's boundary is. Nine have none, so they become modules of one program, with walls the build enforces (teal). Two stay apart, each for a reason you can say in a few words. Amber marks the parts AI added. Illustrative.</em></p>
+<p>Four reasons justify a split. Everything else can wait.</p>
+<div class="scroll-x"><table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Ask</th>
+<th>An agent example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Trust</strong></td>
+<td>Must this part never hold what that part holds?</td>
+<td>The agent that reads strangers' emails can't also hold the right to pay</td>
+</tr>
+<tr>
+<td><strong>Data</strong></td>
+<td>Must this data live somewhere else, or under other rules?</td>
+<td>Health records stay in one country, so the agent that reads them runs there</td>
+</tr>
+<tr>
+<td><strong>Ownership</strong></td>
+<td>Does another team decide when it changes?</td>
+<td>The finance team runs its own agent and releases it on its own calendar</td>
+</tr>
+<tr>
+<td><strong>Failure</strong></td>
+<td>Must this keep working when that is down?</td>
+<td>Gates open and trains brake while the assistant is out</td>
+</tr>
+</tbody>
+</table></div>
+<p>Scale is the reason people give most often, and usually the weakest. Run more copies of the whole program first. Split for scale when one part needs different machines, such as a model on GPUs.</p>
+<p>In Gothenburg only two parts passed. Card payments, refunds included, keep card numbers and the right to pay away from everything else: trust. The gates must open even when the network is down: failure. The assistant talks to strangers, so it can look things up and issue tickets, but it has no door to refunds. Staff make those, in the payments service.</p>
+<p>Had the other nine been one program, the free ticket would have meant two releases: the scanners, then everything else together. If the second had failed, last week's version would have kept running, and nobody would have been offered a ticket that didn't exist.</p>
+<p>How to run one well:</p>
+<ol>
+<li><strong>Give each module a front door.</strong> A short list of functions others may call. Everything else is private.</li>
+<li><strong>Give each module its own tables.</strong> Another module asks; it doesn't look.</li>
+<li><strong>Let the build refuse shortcuts.</strong> A rule nobody checks is a polite request. The coding agent won't remember it, and neither will you on a Friday.</li>
+<li><strong>Do the same inside one agent.</strong> Clear tools, grouped by module, one conversation, one record of what happened. Give it only the tools a task needs.</li>
+<li><strong>Split early for trust and data, late for the rest.</strong> Those two you separate before anything goes wrong. For the others, wait until one boundary has hurt you more than once, then move that module out behind the door it already has.</li>
+<li><strong>Allow the way back.</strong> If a service always changes along with its neighbor, fold it in again.</li>
+</ol>
+<p>For agents, the bill for splitting is easy to see. Anthropic reported in 2025 that its multi-agent research system used about 15 times the tokens of a chat, against about 4 times for a single agent. It did better on broad research, where parts can run side by side. It said most coding work was a poor fit at the time, because less of it can run side by side.</p></section><section class="card-section"><h2>Hard parts</h2><ul>
+<li><strong>Walls inside one program are soft.</strong> Shopify built a tool, Packwerk, to enforce them in its large Ruby application. In 2024 its authors looked back and warned that people had grouped code by what it was called, not by how it ran, and that a clean report didn't mean a module could stand alone.</li>
+<li><strong>One bad module can take down the rest.</strong> They share memory and a release. Keep anything that can run away, such as long model calls, on its own limits.</li>
+<li><strong>You release at the pace of the slowest check.</strong> If tests take two hours, everyone waits. Test only the modules a change can reach.</li>
+<li><strong>The real boundary may arrive later.</strong> A new law or a new team can turn a module into a service overnight. Good doors make that a project, not a rewrite, but don't expect it to be quick: Shopify's team needed many months to isolate one package.</li>
+<li><strong>Going back looks like failure.</strong> It's usually the cheapest improvement on offer.</li>
+</ul></section><section class="card-section"><h2>Tools</h2><ul>
+<li>Boundary checks: Spring Modulith or ArchUnit (Java), Packwerk (Ruby), Import Linter (Python), Nx or dependency-cruiser (JavaScript and TypeScript).</li>
+<li>One database with a schema per module, and separate logins, so the wall holds in the data too.</li>
+<li>LangGraph, the OpenAI Agents SDK, the Claude Agent SDK or Google's Agent Development Kit: all let you start with one agent and add a second later.</li>
+<li>A decision record of half a page for each split: which boundary, what it costs, when you'll check again.</li>
+</ul></section><section class="card-section"><h2>Sources</h2><ul>
+<li>Martin Fowler, <a href="https://martinfowler.com/bliki/MonolithFirst.html">Monolith First</a> and <a href="https://martinfowler.com/bliki/MicroservicePremium.html">Microservice Premium</a>, 2015.</li>
+<li>Shopify, <a href="https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity">Deconstructing the Monolith</a>, 2019, and <a href="https://railsatscale.com/2024-01-26-a-packwerk-retrospective/">A Packwerk Retrospective</a>, January 2024.</li>
+<li>Anthropic, <a href="https://www.anthropic.com/engineering/multi-agent-research-system">How we built our multi-agent research system</a>, June 2025.</li>
+<li>Cognition, <a href="https://cognition.com/blog/dont-build-multi-agents">Don't Build Multi-Agents</a>, June 2025: the other side of the argument.</li>
+<li>Spring, <a href="https://docs.spring.io/spring-modulith/reference/verification.html">Spring Modulith: verifying module structure</a>.</li>
+</ul></section><p class="lg-checked">Checked on 2026-12-23</p>
   <nav class="lg-near" aria-label="Same shelf"><h2>Same shelf: Is the old system ready?</h2><ul><li><a href="../mcp/">MCP for tools and data</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../api-gateway/">API gateway (and gateway vs mesh)</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../microservices-tradeoff/">Microservices as a trade-off</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../api-for-agent-callers/">API design process</a><span class="lg-badge lg-worse">Worse with agents</span></li><li><a href="../mcp-vs-rest-grpc/">Protocol choice (GraphQL, gRPC, now MCP)</a><span class="lg-badge lg-different">Different with agents</span></li><li><a href="../content-based-router-llm/">A model as content-based router</a><span class="lg-badge lg-different">Different with agents</span></li></ul></nav>
   <nav class="lg-ways" aria-label="Other ways in"><a class="btn" href="../a-z/">A–Z</a><a class="btn" href="../positions/">Positions</a><a class="btn" href="../glossary/">Glossary</a><a class="btn" href="../crosswalk/">Cross-walk</a><a class="btn" href="../follow-one-task/">Follow one task</a></nav>
 </article>
