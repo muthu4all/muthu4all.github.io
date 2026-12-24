@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Don&#x27;t Send Me a Proposal. Send Me a Preview That Runs.</title>
+<meta name="description" content="It&#x27;s a Tuesday evening in Rotterdam, and the head of procurement at a mid-size freight forwarder has three proposals open on her desk. The job is simple to describe. Her company wants an AI agent…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/preview-bidding/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Don&#x27;t Send Me a Proposal. Send Me a Preview That Runs.">
+<meta property="og:description" content="It&#x27;s a Tuesday evening in Rotterdam, and the head of procurement at a mid-size freight forwarder has three proposals open on her desk. The job is simple to describe. Her company wants an AI agent…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/preview-bidding/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/preview-bidding/C55-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#proof-before-price">Proof Before Price</a></nav>
+  <div class="eyebrow">Essay · 24 Dec 2026</div>
+  <h1>Don&#x27;t Send Me a Proposal. Send Me a Preview That Runs.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="C55-1-cover-poster.jpg" alt="Cover: Don&#x27;t Send Me a Proposal. Send Me a Preview That Runs." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>It's a Tuesday evening in Rotterdam, and the head of procurement at a mid-size freight forwarder has three proposals open on her desk.</p>
+<p>The job is simple to describe. Her company wants an AI agent that checks customs paperwork before a container leaves the port: does the commercial invoice match the packing list, does the HS code match the goods, is anything missing that will get the shipment held. A held container costs money every day it sits there. A wrong declaration costs more than money. It costs the company its name with the customs authority.</p>
+<p>The three proposals run to 84, 91 and 77 pages.</p>
+<p>All three promise "99%+ accuracy." All three are "enterprise-grade" and "integrate seamlessly." All three have the same architecture diagram with slightly different colors. One of them mentions a feature her company doesn't even have.</p>
+<p>She has a sinking feeling that at least one was written by an AI agent overnight. Maybe all three were.</p>
+<p>Then she does what buyers have always done. She opens the price page.</p>
+<p><em>(The company, the job and every number in this piece are illustrative. The 80-page proposal isn't. Most buyers have three of them open right now.)</em></p>
+<p><strong>The cheapest thing in the room to fake</strong></p>
+<p>Here's my uncomfortable claim.</p>
+<p>When an agent can write 80 polished pages in an hour, a proposal tells you how good a vendor's writing agent is. Not much else.</p>
+<p>And when an agent team can build a working proof of concept in a day or two, there's no reason to accept a PDF anymore.</p>
+<p>A proposal is now the cheapest thing to fake. A running preview is the hardest.</p>
+<p>Back in October I wrote about models bidding for tasks: post the problem with tests, let models compete, pay for the one that passes. This is the next step, and it's bigger. It isn't models bidding. It's solution builders bidding, with working proof.</p>
+<p>The way I see it, when a problem is posted, solution providers won't send a team of engineers to spend three weeks on a bid. They'll point their agents at it. So the buyer should stop asking for a document and start asking for a demo of the real thing, built on the buyer's own question.</p>
+<p><strong>How preview bidding works</strong></p>
+<ol>
+<li>
+<p>The buyer posts the problem, plus a preview question. Not "describe your approach." Something like: "Here are 50 sample shipment files with names and values masked. Check them and flag every mismatch." Alongside it, the buyer keeps a hidden test set that no bidder sees, and writes the acceptance criteria before anyone bids: what counts as a pass, the accuracy gate, the maximum run cost.</p>
+</li>
+<li>
+<p>Bidders' agent teams build previews in a sandbox. Each bidder gets the same isolated environment, the same synthetic or masked data, and the same deadline, say 24 to 72 hours. Their agents write the code, wire up the models, test, and fix. Their people steer.</p>
+</li>
+<li>
+<p>Every preview is scored live. The buyer's harness runs each one against the hidden tests and measures accuracy, scores quality against a rubric, meters the actual run cost in tokens and compute, and records how long it took. The bidder's price sits next to those numbers, not above them.</p>
+</li>
+<li>
+<p>The buyer shortlists, checks references and pays the winner. The award still goes through the normal contract, purchase order and vendor onboarding. Those systems don't change. What changes is the evidence that arrives before them.</p>
+</li>
+<li>
+<p>One more thing I'd add: a small paid preview fee for shortlisted bidders, so nobody is building for free and good teams don't sit it out.</p>
+</li>
+</ol>
+<figure><img src="C55-2-in-article-preview-bidding-flow.jpg" alt="Caption: Preview bidding in four steps. The new AI parts are in amber: the agent teams, the sandbox and the live scoring. Your existing procurement systems are in gray, and they stay exactly where they are." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: Preview bidding in four steps. The new AI parts are in amber: the agent teams, the sandbox and the live scoring. Your existing procurement systems are in gray, and they stay exactly where they are.</figcaption></figure>
+
+<p><strong>What the Rotterdam buyer would have seen</strong></p>
+<p>Run her job this way and the picture changes. Three bidders, same 48 hours, same hidden test set of 200 shipment files:</p>
+<p>→ Bidder A quoted $38k. Its preview got 71% of the hidden tests right.<br>
+→ Bidder B quoted $52k. 94% accuracy, 9.1 out of 10 on the quality rubric, the clearest explanations of every flag.<br>
+→ Bidder C quoted $29k. Its preview fell over on scanned bills of lading and finished at 58%, well below the 70% minimum the buyer set to stay in the running.</p>
+<p>On price alone, C wins. On proof, C comes third.</p>
+<figure><img src="C55-3-in-article-weighted-scorecard.jpg" alt="Caption: A weighted scorecard, not a price list. Accuracy, quality, run cost, time, price and risk each carry a weight agreed before anyone bids. In this illustrative example, the cheapest bid ranks third. Screenshot it for your next RFP." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Caption: A weighted scorecard, not a price list. Accuracy, quality, run cost, time, price and risk each carry a weight agreed before anyone bids. In this illustrative example, the cheapest bid ranks third. Screenshot it for your next RFP.</figcaption></figure>
+
+<figure><img src="C55-4-in-article-live-preview-run.gif" alt="Caption: Three previews run on the same 200 hidden tests. Accuracy and run cost tick up live, one preview fails on scanned documents, and the scoreboard reorders from cheapest-first to proof-first. Illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)" width="1000" height="667" loading="lazy" decoding="async"><figcaption>Caption: Three previews run on the same 200 hidden tests. Accuracy and run cost tick up live, one preview fails on scanned documents, and the scoreboard reorders from cheapest-first to proof-first. Illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)</figcaption></figure>
+
+<p><strong>What changes when proof comes before price</strong></p>
+<p>Procurement goes from cost-first to proof-first. Price still matters. It just stops being the first and only number anyone reads.</p>
+<p>Last month I wrote "The Cheapest Quote Won. Nobody Read Page 14." With a preview, there is no page 14. There's a test that either passed or didn't, and everyone can see it.</p>
+<p>The buyer's reputation is protected too, and people underrate this. When a system fails in production, nobody asks what the proposal said. They ask who picked it and why. "It was the lowest bid" is a weak answer in that meeting. "It beat two others on 200 hidden tests, and here's the scorecard" is a strong one.</p>
+<p>Small teams get a real shot. A four-person shop in Nairobi or Austin with excellent agents can out-preview a 4,000-person vendor whose bid team is mostly writers. Big vendors aren't finished. They'll just have to win on the run, not on the binder.</p>
+<p>And the bid itself changes shape. Today it's a sales lead, a solution architect, three engineers, a designer and a proposal writer, for three weeks. Tomorrow it may be one very good engineer directing a team of agents for two days.</p>
+<p>I've been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I've written my share of those proposals. Most of the effort went into the document, not into proving the thing would work.</p>
+<p><strong>The person who turns a problem into a preview</strong></p>
+<p>There's a role that fits this world very well: the forward deployed engineer, or FDE. It's an engineer who works inside the customer's problem, close to their data and people, and ships working software there rather than slides. Palantir made the role famous, and in 2025 AI companies such as OpenAI, Anthropic and Cohere started hiring FDEs fast. The titles are still settling. Some firms say FDE, some say solutions engineer, some say AI deployment engineer.</p>
+<p>In preview bidding, I see an FDE on both sides of the table.</p>
+<p>On the buyer's side, someone has to turn "we need AI for customs paperwork" into a preview question, a hidden test set and an acceptance gate. That's an FDE's skill, and most procurement teams don't have it yet.</p>
+<p>On the bidder's side, the FDE is the bid team. One person who understands the problem, directs the agents, reads the results and decides what to fix before the deadline.</p>
+<p><strong>The hard parts</strong></p>
+<p>I'll be honest. This doesn't fix procurement by itself, and here's what could go wrong.</p>
+<p>→ Demo-ware. A preview built only to pass 200 tests can fall over at 200,000 a day. Ask how it scales, and run a second, larger test before you sign.</p>
+<p>→ Data privacy. Real customs files, patient records or bank statements can't go to ten bidders. The preview has to run on synthetic or masked data in a sandbox the buyer controls, and that data has to be good enough to mean something.</p>
+<p>→ The losing bidders' IP. If three teams build working previews and only one is paid, who owns the other two? The rules have to say, before the bidding starts, that the buyer doesn't keep what it didn't buy.</p>
+<p>→ The cost of running previews. Every preview burns compute, for the bidders and for the buyer's scoring. Shortlist first. Don't invite twenty vendors to build twenty previews.</p>
+<p>→ What 48 hours can't show. Integration with a 20-year-old ERP, change management, training, support at 3 AM. A preview proves the core. It doesn't prove the rollout.</p>
+<p>→ Evaluator bias. Whoever writes the rubric shapes the winner. Weights have to be agreed before the bids arrive, and quality should be scored blind where possible.</p>
+<p>→ Collusion and leaks. If the hidden tests leak, or two bidders share answers, the scorecard means nothing. Rotate the tests, log access, and keep a few test cases nobody sees until the end.</p>
+<p>I don't think any of these kills the idea. But the second bullet alone will decide which industries move first, and I suspect it won't be healthcare.</p>
+<p><strong>The opportunity</strong></p>
+<p>Who pays for this shift? Enterprises buying AI systems they can't afford to get wrong. Government procurement offices, which already run formal evaluations and are under pressure to show value. And the platforms that host it all.</p>
+<p>What gets built:<br>
+→ Preview-procurement platforms: post the problem, issue the sandbox, run the hidden tests, publish the scorecard, handle the preview fee<br>
+→ Evaluations as a service: independent teams that write the test set and acceptance gate for a buyer, so the buyer isn't grading homework it doesn't understand<br>
+→ Sandbox and synthetic-data providers: realistic, masked data for customs, claims, invoices or patient intake, ready for a preview in a day<br>
+→ FDE-led bid studios: small teams that do nothing but win previews, with one forward deployed engineer and a bench of agents<br>
+→ Buyer-side FDEs: a new seat in procurement, the person who writes the exam</p>
+<p><strong>Tools to build and score previews today</strong></p>
+<p>For building the preview, agent teams can use LangGraph, the OpenAI Agents SDK, the Claude Agent SDK, or Google's Agent Development Kit with Gemini. For isolated runs, Amazon Bedrock AgentCore's Code Interpreter executes agent-written code in a sandbox.</p>
+<p>For scoring, look at promptfoo (open source), Braintrust, and LangSmith, which lets you compare experiments side by side on the same dataset. Google's ADK has a built-in <code>adk eval</code> command, and Microsoft Foundry has agent evaluators such as task adherence. For the run-cost meter, most of these trace token usage per run, and the OpenAI Agents SDK reports it on every run result.</p>
+<p>None of them gives you preview bidding out of the box. They give you the parts. The hidden tests, the weights and the fairness rules are still your design.</p>
+<hr>
+<p><strong>Your turn</strong><br>
+<strong>Lowest price or best preview: which would you defend to your CFO?</strong></p>
+<p>Tag the person in your company who still scores vendors by the thickness of the proposal.</p>
+<p><em>Proof Before Price · part 1 of 5. Next in the series: The Hardest Part of Buying AI Is Writing the Exam.</em></p>
+</div>
+<div class="tags"><span>#AgenticAI</span><span>#AIAgents</span><span>#Procurement</span><span>#AIEvaluation</span><span>#ForwardDeployedEngineer</span><span>#FutureOfWork</span><span>#RFP</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../never-saw-the-code/"><span>&#8592; Previous</span>The Second AI Never Saw the Code. It Passed Anyway. Why That Should Worry You a Little.</a><a class="next" href="../d01-request-journey/"><span>Next &#8594;</span>One Question. 37 Hidden Requests. Follow the AI Agent.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>

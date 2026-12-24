@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Question. 37 Hidden Requests. Follow the AI Agent.</title>
+<meta name="description" content="Day 1/50 · Designed for Agents A customer in Toronto types one line into an airline&#x27;s support chat: &quot;Can I move my flight to Friday and keep my window seat?&quot; Eleven seconds later, the answer appears.…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/d01-request-journey/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="One Question. 37 Hidden Requests. Follow the AI Agent.">
+<meta property="og:description" content="Day 1/50 · Designed for Agents A customer in Toronto types one line into an airline&#x27;s support chat: &quot;Can I move my flight to Friday and keep my window seat?&quot; Eleven seconds later, the answer appears.…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/d01-request-journey/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/d01-request-journey/D01-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#more-essays">More essays</a></nav>
+  <div class="eyebrow">Essay · 24 Dec 2026</div>
+  <h1>One Question. 37 Hidden Requests. Follow the AI Agent.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="D01-1-cover-poster.jpg" alt="Cover: One Question. 37 Hidden Requests. Follow the AI Agent." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>Day 1/50 · Designed for Agents</p>
+<p>A customer in Toronto types one line into an airline's support chat: "Can I move my flight to Friday and keep my window seat?"</p>
+<p>Eleven seconds later, the answer appears. Yes, for a fare difference of $42, and here's the seat.</p>
+<p>From the outside, that was one question and one answer. On the inside, it was 37 requests. Six calls to a language model. Eleven calls to booking, fare, seat-map and loyalty systems. Four searches through policy documents. Three safety checks. Two retries after a timeout. And the ordinary traffic of the chat page itself.</p>
+<p>Nobody on the team could show me all 37 in one place.</p>
+<p><em>(The airline, the customer and every number here are illustrative. The shape is what I see in real agent systems.)</em></p>
+<p><strong>Welcome to Designed for Agents</strong></p>
+<p>This is Day 1 of a new 50-day series. Every morning until 11 February, I'll take one classic building block of system design, the kind every engineer learns, and show what happens when the caller, the user or the worker is an AI agent. Then I'll redesign it.</p>
+<p>Caches, queues, retries, databases, logins: each one breaks a little differently when an agent shows up.</p>
+<p>We start where every system design course starts: how a request travels.</p>
+<p><strong>The classic journey</strong></p>
+<p>You press Enter on a web page. Here's what happens, in the simple version every course teaches:</p>
+<ol>
+<li><strong>DNS →</strong> the browser asks for the server's address. The answer is cached, so repeat visits skip this.</li>
+<li><strong>Connect →</strong> a TCP handshake and a TLS handshake. Each costs a round trip.</li>
+<li><strong>Request →</strong> the browser sends one request. The server runs its code.</li>
+<li><strong>Database →</strong> the server asks for the rows it needs.</li>
+<li><strong>Response →</strong> HTML comes back, and the browser fetches about thirty more files: styles, scripts, fonts, images.</li>
+</ol>
+<p>In the AlgoVerse lesson I use for this, the page is ready in about 165 milliseconds, and only 20 of those are the server and database actually working. The rest is messages crossing the network. <em>(The lesson's numbers are illustrative too.)</em></p>
+<p>The lesson that matters: time goes to hops and round trips, not just to code. And the classic request is a line. You can draw it left to right.</p>
+<figure><img src="D01-2-in-article-line-to-tree.jpg" alt="The classic request is a line: browser, DNS, server, database, back. An agent&#x27;s request is a tree: a model plans, calls tools, reads documents, checks itself and calls the model again. Amber marks the new AI parts; gray marks the systems you already run. Illustrative." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>The classic request is a line: browser, DNS, server, database, back. An agent&#x27;s request is a tree: a model plans, calls tools, reads documents, checks itself and calls the model again. Amber marks the new AI parts; gray marks the systems you already run. Illustrative.</figcaption></figure>
+
+<p><strong>The moment an agent breaks it</strong></p>
+<p>Put an agent behind that chat box, and the request stops being a line.</p>
+<p>The first model call plans the work. The plan fans out to tools, often the same booking and loyalty APIs your website already calls. The results go back to the model, which searches the policy documents, calls the model again, runs a safety check, and only then replies.</p>
+<p>Three things change at once.</p>
+<ol>
+<li><strong>The count →</strong> one question becomes dozens of requests, and the number changes every time. Ask the same question twice and you get a different tree.</li>
+<li><strong>The clock →</strong> each model call takes seconds, not milliseconds. Sequential steps add up fast. Eleven seconds is a long time to stare at a typing indicator.</li>
+<li><strong>The owners →</strong> the requests cross your systems, a model provider and maybe two partners. Each team sees its own slice. Nobody sees the tree.</li>
+</ol>
+<p>Here's my claim, and I'll stand behind it: if you can't draw one agent answer as a tree, with a time and a cost on every branch, you can't run that agent in production. You're just hoping.</p>
+<p><strong>The redesign: what every agent request should carry</strong></p>
+<p>The fix isn't exotic. It's the classic request, with a few things it now has to carry on every hop.</p>
+<figure><img src="D01-3-in-article-request-envelope.jpg" alt="What travels with every hop of an agent request: one trace ID, a deadline, a step budget, a spend budget, who it&#x27;s acting for, and a key that makes a repeat safe. Values are illustrative." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>What travels with every hop of an agent request: one trace ID, a deadline, a step budget, a spend budget, who it&#x27;s acting for, and a key that makes a repeat safe. Values are illustrative.</figcaption></figure>
+
+<ol>
+<li><strong>One trace ID, end to end →</strong> W3C Trace Context defines a standard <code>traceparent</code> header for this. Pass it into every tool call and every model call. OpenTelemetry is also drafting conventions for generative AI and agent spans, so a model call and a tool call can show up in the same trace.</li>
+<li><strong>A deadline that travels →</strong> if the customer will wait eight seconds, every hop should know how much is left. A tool with 200 ms remaining shouldn't start a 3-second job.</li>
+<li><strong>A step budget and a spend budget →</strong> maximum model calls, maximum tool calls, maximum cost. When the budget runs out, the agent stops and says so, instead of looping.</li>
+<li><strong>Who it's acting for →</strong> the customer's identity and permissions go with the request, not the agent's own super-user key. (We'll spend two whole days on this later.)</li>
+<li><strong>A repeat-safe key →</strong> the two retries in our story must not change the booking twice.</li>
+<li><strong>Fan out, then stream →</strong> independent lookups run in parallel, and the customer sees progress early: "Checking seats on Friday's flights…"</li>
+</ol>
+<figure><img src="D01-4-in-article-waterfall.gif" alt="The same answer, before and after. Sequential calls take 11.4 seconds. With parallel lookups, a cached fare rule and two fewer model calls: 33 requests, 4.9 seconds. The tree barely changes; the critical path does. Illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)" width="1000" height="640" loading="lazy" decoding="async"><figcaption>The same answer, before and after. Sequential calls take 11.4 seconds. With parallel lookups, a cached fare rule and two fewer model calls: 33 requests, 4.9 seconds. The tree barely changes; the critical path does. Illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)</figcaption></figure>
+
+<p>Notice what didn't change. DNS, handshakes, round trips and the database are all still there, inside the tree, 37 times over. Agents don't replace the classic journey. They multiply it.</p>
+<p><strong>The hard parts</strong></p>
+<p>Traces stop at other people's borders. A model provider or a partner API may not pass your trace ID back or show you its internal steps. You'll often see a gap labeled "external, 2.3 seconds" and have to live with it.</p>
+<p>Logging the tree means logging prompts, and prompts hold personal data. Decide what gets recorded, masked and deleted before you switch it on.</p>
+<p>Averages lie. Because every run takes a different path, "average answer time" hides the run that took 40 seconds. Track the slowest 5% for each kind of question.</p>
+<p>Budgets cut work off halfway. If the agent stops at step 9 of 12, the system has to be safe in that half-finished state. That's a design job, not a setting.</p>
+<p>And I'm honestly not sure yet where "trace everything" should give way to "trace a sample" for agents. Full traces are priceless when something breaks, and expensive the rest of the time.</p>
+<p><strong>Who looks after the tree</strong></p>
+<p>A role is forming around exactly this: the AgentOps engineer, who runs agents in production the way site reliability engineers run services. Traces, budgets, the slowest 5%, the bill. The title is still settling; the need isn't.</p>
+<p><strong>Try it hands-on</strong></p>
+<p>AlgoVerse, my free, open learning app (also built by prompting an AI agent), has the classic version of today's lesson: follow one page load hop by hop, then break it with a slow query and a learner on another continent.</p>
+<p>https://smacacademy.github.io/cl_dsa/systems/request-journey</p>
+<p>Do the classic lesson first. Then picture every hop multiplied by 37.</p>
+<p>Tag the engineer on your team who'd want to see one agent answer drawn as a tree.</p>
+<p><strong>Can your team trace one AI agent answer end to end today, every hop, with time and cost? Yes or no?</strong></p>
+<p>Day 1 of 50 · follow along. Tomorrow: The Agent Is Smart. It's Also Slow. Customers Only Notice One of Those.</p>
+</div>
+<div class="tags"><span>#DesignedForAgents</span><span>#SystemDesign</span><span>#AgenticAI</span><span>#AgentOps</span><span>#Observability</span><span>#SoftwareArchitecture</span><span>#AIEngineering</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../preview-bidding/"><span>&#8592; Previous</span>Don&#x27;t Send Me a Proposal. Send Me a Preview That Runs.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>
