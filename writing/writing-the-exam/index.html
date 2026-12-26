@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Hardest Part of Buying AI Is Writing the Exam.</title>
+<meta name="description" content="Last time, a head of procurement in Rotterdam stopped reading three 80-page proposals and asked for working previews instead. That was the easy decision. It took about a minute. The hard part came…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/writing-the-exam/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="The Hardest Part of Buying AI Is Writing the Exam.">
+<meta property="og:description" content="Last time, a head of procurement in Rotterdam stopped reading three 80-page proposals and asked for working previews instead. That was the easy decision. It took about a minute. The hard part came…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/writing-the-exam/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/writing-the-exam/C56-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#proof-before-price">Proof Before Price</a></nav>
+  <div class="eyebrow">Essay · 26 Dec 2026</div>
+  <h1>The Hardest Part of Buying AI Is Writing the Exam.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="C56-1-cover-poster.jpg" alt="Cover: The Hardest Part of Buying AI Is Writing the Exam." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>Last time, a head of procurement in Rotterdam stopped reading three 80-page proposals and asked for working previews instead.</p>
+<p>That was the easy decision. It took about a minute.</p>
+<p>The hard part came the next morning, with a blank page. If bidders were going to build previews, somebody had to mark them. What counts as right? Which mistakes matter? Which files, and who makes sure nobody sees them in advance?</p>
+<p>She had to write the exam.</p>
+<p><em>(She works for Kestova Group, the fictional logistics group on my Proof Before Price site. Kestova, the bidders and every number in this piece are illustrative.)</em></p>
+<p><strong>Most AI buying failures are exam failures</strong></p>
+<p>Here's my claim.</p>
+<p>When an AI system disappoints after the contract is signed, we usually blame the vendor. Often the real failure happened earlier. The buyer never wrote down what "right" means, so every vendor graded its own homework, and every proposal guessed in its own favor.</p>
+<p>Only the buyer knows which mistakes hurt. The exam is the one part of a tender a vendor's writing agent can't improve.</p>
+<p><strong>The exam, in four documents</strong></p>
+<p>Kestova's job was an AI agent that checks customs paperwork before a container is declared: does the invoice match the packing list, does the HS code fit the goods, is anything missing. Here's what she wrote, in order.</p>
+<ol>
+<li>
+<p><strong>The problem card.</strong> One page, in a customs broker's words, with no mention of models or vendors. The line that did the most work was the cost of each kind of mistake: a missed problem costs about $250 (a held container, rework, a query from customs); a false flag costs about $15 of a broker's time. So one miss is worth about 17 false flags. That single ratio tells every bidder what to optimize for before they write a line of code.</p>
+</li>
+<li>
+<p><strong>The public preview question.</strong> Fifty masked shipment files that every bidder gets. "Check each one. Flag every mismatch, doubtful HS code and missing document, with a reason." Bidders need something real to build against.</p>
+</li>
+<li>
+<p><strong>The hidden test set.</strong> Two hundred more files that no bidder sees, ever. Two senior brokers labeled each file separately; where they disagreed, the head of trade compliance decided and wrote the decision down. Only a fingerprint of the set, a SHA-256 hash, was published, so nobody can quietly swap a file later.</p>
+</li>
+<li>
+<p><strong>Gates and weights, frozen before bids.</strong> At least 70% right on the hidden set. Run cost at most $250 per 1,000 files, measured in the sandbox, not quoted. Inside 48 hours. Weights published ten days before bids opened: accuracy 30, cost of wrong answers 25, price 20, quality 15, run cost 10.</p>
+</li>
+</ol>
+<figure><img src="C56-2-in-article-exam-in-four-documents.jpg" alt="The exam in four documents, all frozen before a single bid arrives. The bidders&#x27; agent-built previews (amber) only ever see the public sample. Your procurement systems (gray) don&#x27;t change." width="1600" height="960" loading="lazy" decoding="async"><figcaption>The exam in four documents, all frozen before a single bid arrives. The bidders&#x27; agent-built previews (amber) only ever see the public sample. Your procurement systems (gray) don&#x27;t change.</figcaption></figure>
+
+<p><strong>Why the hidden set looks nothing like a normal week</strong></p>
+<p>In a normal week at the port, 76% of files are clean digital ones. Scanned or photographed bills of lading are 16%. Wrong HS codes 4%, missing documents 3%, files built to mislead about 1%.</p>
+<p>If the exam copied that mix, a preview that only handled clean files would score well and fail in month two. So Kestova's hidden set is deliberately hard: 80 clean files, 50 scans, 30 HS-code checks, 25 missing documents, 15 adversarial ones. A quarter of the exam is scans, because that's where clean demos break.</p>
+<p>And then the result that justifies the whole effort. One bidder, Glossmere Labs, tuned its preview hard on the 50 public files. It scored 50 out of 50. On the hidden set it scored 65%, below the gate. Out.</p>
+<p>Turn the hidden set off and score only on the public sample, and Glossmere wins. Its forecast first-year cost looks like about $47k. Measured on the hidden set, that year would really cost about $284k once wrong answers are counted.</p>
+<p>That gap is demo-ware with a price tag on it.</p>
+<p>Economists call this Goodhart's law: once a number becomes the target, it stops measuring what you wanted. The hidden set is how a buyer keeps the number honest.</p>
+<figure><img src="C56-3-in-article-real-week-vs-exam.jpg" alt="A real week at the port versus the hidden exam. The exam over-weights the cases where previews break. Glossmere&#x27;s 100% on the public sample became 65% on files it had never seen. Illustrative." width="1600" height="960" loading="lazy" decoding="async"><figcaption>A real week at the port versus the hidden exam. The exam over-weights the cases where previews break. Glossmere&#x27;s 100% on the public sample became 65% on files it had never seen. Illustrative.</figcaption></figure>
+
+<figure><img src="C56-4-in-article-hidden-set-opens.gif" alt="Scored on the public sample, the polished demo wins. Open the sealed set and the scoreboard reorders. Illustrative." width="1000" height="625" loading="lazy" decoding="async"><figcaption>Scored on the public sample, the polished demo wins. Open the sealed set and the scoreboard reorders. Illustrative.</figcaption></figure>
+
+<p><strong>This isn't only my opinion</strong></p>
+<p>US federal buyers are already being told to work this way. The Office of Management and Budget's memo M-25-22 (April 2025) says agencies must, where practicable, test proposed AI solutions when evaluating proposals. It also says the data used for independent evaluation "should not be accessible to the vendor."</p>
+<p>That's a hidden test set in all but name. What the memo doesn't give you is the how, and most procurement teams don't have that skill yet.</p>
+<p><strong>Who writes the exam</strong></p>
+<p>Not procurement alone, and not the vendor.</p>
+<p>It takes the people who do the job (the brokers), the person who owns the risk (the head of trade compliance), and someone who can turn their instincts into a test set, gates and a scoring script.</p>
+<p>That last person is what some firms now call a buyer-side forward deployed engineer: an engineer who works inside the customer's problem rather than beside it. Others call the role an AI evaluation engineer. The titles are still settling. The job isn't.</p>
+<p><strong>The hard parts</strong></p>
+<p>Here's where exams go wrong.</p>
+<p>→ <strong>Labels cost expert time.</strong> Two senior brokers labeling 250 files is days of work. Budget for it.</p>
+<p>→ <strong>Experts disagree.</strong> Two good brokers can classify the same goods differently. Write the decision down, and give credit to a preview that says "send this one to a specialist" on a genuinely ambiguous file.</p>
+<p>→ <strong>Masking can break the exam.</strong> If an invoice said 1,200 cartons and the packing list said 1,120, the masked pair must still disagree by 80. Masking that quietly fixes the mismatch throws the test away. And a clean PDF of a scan isn't a scan.</p>
+<p>→ <strong>Exams go stale.</strong> The World Customs Organization's HS 2028 edition enters into force on 1 January 2028, with 299 sets of amendments. HS-code questions written today expire that day. Refresh the hidden set on the business's calendar, not only the tender's.</p>
+<p>→ <strong>Leaks end everything.</strong> If the hidden set leaves the building, the scoreboard means nothing. Keep it inside your own environment, log who touches it, and replace part of it every round.</p>
+<p>→ <strong>You can write the wrong exam.</strong> An exam built only from last year's failures can miss next year's. That's why the exam keeps running after the award, as the acceptance test and then the regression suite.</p>
+<p><strong>The opportunity</strong></p>
+<p>Writing the exam is the hardest part, so it's where the value is.</p>
+<p>→ Exam writing as a service: independent teams that build the problem card, hidden set and gates for a buyer<br>
+→ Masked and synthetic data that keeps the sums and the mismatches intact<br>
+→ Scoring harnesses buyers own, built on open tools such as promptfoo or the UK AI Security Institute's Inspect, or hosted ones such as LangSmith and Braintrust<br>
+→ Buyer-side FDEs and AI evaluation engineers, a new seat next to procurement</p>
+<p>Tag the person in your company who would have to write the exam if you bought AI this way.</p>
+<p><strong>Would you publish your exam's weights before the bids open: yes or no?</strong></p>
+<p><em>Proof Before Price · part 2 of 5. Next: The Cheapest Bid Came Third. Here's the Scorecard That Beat It.</em></p>
+</div>
+<div class="tags"><span>#AgenticAI</span><span>#Procurement</span><span>#AIEvaluation</span><span>#ForwardDeployedEngineer</span><span>#AIAgents</span><span>#RFP</span><span>#ProofBeforePrice</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../d02-latency-throughput/"><span>&#8592; Previous</span>The Agent Is Smart. It&#x27;s Also Slow. Customers Only Notice One of Those.</a><a class="next" href="../d03-napkin-math/"><span>Next &#8594;</span>10,000 Users × 12 Agent Steps × 4 Seconds. Do the Sum Before the Launch.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>
