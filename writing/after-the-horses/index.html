@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>In 1915 America Had 21 Million Farm Horses. Nobody Planned for the Tractor.</title>
+<meta name="description" content="It&#x27;s a Friday afternoon in Berlin, and a team lead is watching a pull request she didn&#x27;t expect. An AI agent has moved a settings page from one front-end framework to another. Forms, validation,…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/after-the-horses/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="In 1915 America Had 21 Million Farm Horses. Nobody Planned for the Tractor.">
+<meta property="og:description" content="It&#x27;s a Friday afternoon in Berlin, and a team lead is watching a pull request she didn&#x27;t expect. An AI agent has moved a settings page from one front-end framework to another. Forms, validation,…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/after-the-horses/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/after-the-horses/C60-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#after-the-horses">After the Horses</a></nav>
+  <div class="eyebrow">Essay · 27 Dec 2026</div>
+  <h1>In 1915 America Had 21 Million Farm Horses. Nobody Planned for the Tractor.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="C60-1-cover-poster.jpg" alt="Cover: In 1915 America Had 21 Million Farm Horses. Nobody Planned for the Tractor." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>It's a Friday afternoon in Berlin, and a team lead is watching a pull request she didn't expect. An AI agent has moved a settings page from one front-end framework to another. Forms, validation, tests. It took twenty minutes. Her team had set aside two weeks.</p>
+<p>She's pleased for about a minute. Then a different thought arrives: if this is twenty minutes now, what exactly have we been paying people for?</p>
+<p><em>(The team lead is illustrative. The feeling isn't. I hear some version of it every week.)</em></p>
+<p>I want to answer that question with a story from a century ago, because I think it's the most useful analogy we have for what's happening to software right now. And because it's usually told wrong.</p>
+<p><strong>The year the horses peaked</strong></p>
+<p>In 1915, American farms had about 21.4 million horses and about 5 million mules. They plowed, hauled, threshed and carried. Around 93 million acres of cropland grew nothing but their feed. Whole towns ran on them: harness makers, blacksmiths, feed merchants, breeders, stable hands.</p>
+<p>On 8 October 1917, the first Fordson tractor rolled off Henry Ford's line. It sold for $750, and within a few years the price was cut to $395. In 1920 there were about 246,000 tractors on American farms. By 1954 there were about 4.7 million.</p>
+<p>By 1960 the farm horse count was down to about 3.1 million. Some became racehorses, show horses, pets. The work horse, the plow team, the cart: essentially finished.</p>
+<figure><img src="C60-2-in-article-horses-roads-riders.jpg" alt="Every part of today&#x27;s software stack is a horse, a road or a rider. Horses fade, roads stay, riders grow." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Every part of today&#x27;s software stack is a horse, a road or a rider. Horses fade, roads stay, riders grow.</figcaption></figure>
+
+<p><strong>The analogy everyone gets half right</strong></p>
+<p>In 1983 the economist Wassily Leontief used this exact story as a warning. He argued that people's role in production could shrink the way the horse's role in farming was "first diminished and then eliminated by the introduction of tractors."</p>
+<p>It's a powerful image. I think it points at the wrong thing.</p>
+<p>Here's my claim: in the AI shift, the horses aren't the people. <strong>The horses are the tools.</strong></p>
+<p>The frameworks, the boilerplate, the glue scripts, the hand-coded screens, the click-through test scripts. Things whose main job was to carry human typing from an idea to a running system. That's the work the tractor is taking over.</p>
+<p>And the riders, the people who decided where the cart was going and why, are still needed. Their job changes. It doesn't vanish.</p>
+<p>The difference is the one fact the horse analogy forgets: <strong>a horse couldn't learn to drive the tractor. A person can.</strong></p>
+<p><strong>Horses, roads and riders</strong></p>
+<p>When I look at a software stack now, I sort every part into one of three piles.</p>
+<ol>
+<li>
+<p><strong>Horses →</strong> things that exist mainly to carry human effort. Boilerplate frameworks, hand-written CRUD screens, one-off glue scripts, SDK wrappers typed by hand, manual regression scripts. Agents already do much of this, and they'll do more.</p>
+</li>
+<li>
+<p><strong>Roads →</strong> the things everything else runs on. Protocols, data models, API contracts, security standards, the 30-year-old system that still runs payroll. Tractors needed roads too. These last much longer than anyone expects.</p>
+</li>
+<li>
+<p><strong>Riders →</strong> the people who choose the destination and answer for the trip. Domain knowledge, product judgment, deciding what "correct" means, checking the agent's work, owning the outcome when it goes wrong.</p>
+</li>
+</ol>
+<p>The roads were the part most people missed in 1917. The horses left. The roads, the fuel depots and the maps grew.</p>
+<p><strong>A five-question test for any part of your stack</strong></p>
+<ol>
+<li>Does it exist mainly to carry human typing? → Probably a horse.</li>
+<li>If the result arrived without it, would anyone miss it? → If not, a horse.</li>
+<li>Do other systems rely on it as a contract or a standard? → A road. Protect it.</li>
+<li>Does it hold judgment, accountability or a relationship? → A rider.</li>
+<li>Could you write a test that fully defines "done"? → Then an agent can probably do it, and you should own the test.</li>
+</ol>
+<figure><img src="C60-3-in-article-horse-or-rider-test.jpg" alt="Five questions to sort any tool, task or skill: horse, road or rider." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Five questions to sort any tool, task or skill: horse, road or rider.</figcaption></figure>
+
+<p>Some riders already have new job titles. Forward deployed engineers sit with customers and make agents work in their real systems. AgentOps engineers keep agents running, measured and in budget. AI evaluation engineers write the tests that decide whether an agent's work is good enough. The titles are still settling. The work behind them is already here.</p>
+<figure><img src="C60-4-in-article-stack-sorting.gif" alt="A software stack sorted in motion: the horse layers hand over to agents, the roads stay put, and the rider layer grows." width="1000" height="625" loading="lazy" decoding="async"><figcaption>A software stack sorted in motion: the horse layers hand over to agents, the roads stay put, and the rider layer grows.</figcaption></figure>
+
+<p><strong>The hard parts</strong></p>
+<p>I don't want to make this sound tidy. It wasn't in 1920 and it won't be now.</p>
+<p>→ <strong>"People can retrain" is true, not easy.</strong> It costs time, money and confidence. A 50-year-old with a mortgage doesn't retrain the way a 25-year-old does. Saying "just learn the new thing" is cheap.</p>
+<p>→ <strong>The towns around the horse got hurt.</strong> Harness makers and feed merchants weren't horses either, and many still lost their trade. Whole businesses exist today to sell, teach and support the horse layer of software. They're exposed.</p>
+<p>→ <strong>Nobody knows the speed.</strong> The farm horse took about 45 years to fade, from 1915 to 1960. Software moves faster, but regulated and legacy systems move slowly. I'd be suspicious of anyone who gives you a date.</p>
+<p>→ <strong>Some horses become racehorses.</strong> A few hand-built things will turn into premium craft. Which ones is a real question, and this series will come back to it.</p>
+<p>→ <strong>I could be wrong about the line.</strong> Today's rider work, like judgment and checking, may partly shift to machines too. The honest answer is to keep moving up, not to find one safe spot.</p>
+<p>I've been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I've watched a few horses leave already. Every time, the people who did well were the ones who stopped defending the horse and learned to ride the new thing early.</p>
+<p>This is part 1 of 8 in a series I'm calling After the Horses. Next: the settings page nobody will hand-code in 2029.</p>
+<p>Tag someone who has already retrained once and came out ahead.</p>
+<p>Look at what you did last week at work. Was it mostly horse work or mostly rider work?</p>
+</div>
+<div class="tags"><span>#AfterTheHorses</span><span>#AgenticAI</span><span>#FutureOfWork</span><span>#SoftwareEngineering</span><span>#Reskilling</span><span>#TechHistory</span><span>#AI</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../d03-napkin-math/"><span>&#8592; Previous</span>10,000 Users × 12 Agent Steps × 4 Seconds. Do the Sum Before the Launch.</a><a class="next" href="../d04-scale-up-out/"><span>Next &#8594;</span>A Bigger GPU or More of Them? We Asked This About Servers in 2005.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>
