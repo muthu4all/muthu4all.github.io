@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The AI Agent Aced the Demo. Then 15 Forged Passports Walked Straight Through.</title>
+<meta name="description" content="It&#x27;s a Wednesday in Amsterdam, and the best demo anyone has seen all month is on the big screen. Corvalle Bank wants an AI agent that reads identity documents while a new customer signs up. Five…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/demo-built-for-the-demo/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="The AI Agent Aced the Demo. Then 15 Forged Passports Walked Straight Through.">
+<meta property="og:description" content="It&#x27;s a Wednesday in Amsterdam, and the best demo anyone has seen all month is on the big screen. Corvalle Bank wants an AI agent that reads identity documents while a new customer signs up. Five…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/demo-built-for-the-demo/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/demo-built-for-the-demo/C58-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#proof-before-price">Proof Before Price</a></nav>
+  <div class="eyebrow">Essay · 30 Dec 2026</div>
+  <h1>The AI Agent Aced the Demo. Then 15 Forged Passports Walked Straight Through.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="C58-1-cover-poster.jpg" alt="Cover: The AI Agent Aced the Demo. Then 15 Forged Passports Walked Straight Through." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>It's a Wednesday in Amsterdam, and the best demo anyone has seen all month is on the big screen.</p>
+<p>Corvalle Bank wants an AI agent that reads identity documents while a new customer signs up. Five bidders have built working previews. The fourth, Kelbrook Studio, runs through all 50 sample applications without a single mistake. Passports, utility bills, company papers. It even catches both sample forgeries, the photocopies with a new photo stuck on.</p>
+<p>Someone at the back of the room says, "Well, that's settled."</p>
+<p>Then the bank runs the exam nobody had seen: 220 more applications, including 30 forgeries made by its own fraud team. Kelbrook scores 72%. The gate was 75%. And 15 of the 30 forged passports go straight through.</p>
+<p>On the sample, Kelbrook's projected first year cost $55k. Measured on the hidden set, it's about $850k.</p>
+<p><em>(Corvalle Bank and Kelbrook Studio are fictional, from the Corvalle walkthrough on my Proof Before Price site. Every number is illustrative. The demo that wins the room and fails the job isn't fictional at all.)</em></p>
+<p><strong>A demo you can see is a demo someone can tune</strong></p>
+<p>This is part 4 of Proof Before Price. In part 1, I argued that buyers should stop asking for proposals and ask for a running preview instead. Part 2 was about writing the exam. Part 3 was the scorecard.</p>
+<p>This one is about the people who try to beat both.</p>
+<p>Here's my uncomfortable claim: the moment a preview decides who wins, someone will build a preview that's only good at previews. Often without meaning to. Give an agent team 50 public cases and 72 hours, and the agents will polish those 50 cases until they shine. That's what optimizing does.</p>
+<p>There's an old name for this. Economists call it Goodhart's law, best known in the anthropologist Marilyn Strathern's phrasing: "When a measure becomes a target, it ceases to be a good measure."</p>
+<p>And there's an old warning. In September 2015, the US EPA said certain Volkswagen diesel cars carried software that detected when the car was undergoing official emissions testing and turned full emissions controls on only during the test. In normal driving, the EPA said, they emitted nitrogen oxides at up to 40 times the standard. Built for the test, not for the road.</p>
+<p>Most demo-ware isn't fraud. It's overfitting. But the buyer pays the same bill either way.</p>
+<p><strong>Six ways a preview gets gamed, and the counter for each</strong></p>
+<ol>
+<li><strong>Tuned to the sample</strong> → keep a hidden set that looks nothing like the sample, and hold some cases back until the final run.</li>
+<li><strong>Too-clean test data</strong> → masked files lose the mess that makes the job hard. Ask people who handle thousands of real files a week to check the synthetic ones for realism.</li>
+<li><strong>Leaked tests</strong> → no data leaves the sandbox, access is logged, the hidden set carries a fingerprint, and the cases change every round.</li>
+<li><strong>Bidders comparing notes</strong> → check every submission for copied work before anything is scored.</li>
+<li><strong>Demo-ware</strong> → hard-coded answers, a person quietly fixing things behind the curtain, a pipeline that copes with 50 cases and not 50,000. Inspect the code, meter every run, and test again at volume before you sign.</li>
+<li><strong>The buyer keeps the ideas</strong> → gaming runs both ways. If losing bidders suspect you'll reuse their work, the good ones won't bid. Pay a preview fee, delete the losing previews, keep nothing you didn't buy.</li>
+</ol>
+<figure><img src="C58-2-in-article-six-ways-gamed.jpg" alt="Six ways a preview gets gamed, and the counter for each. Write them into the exam before anyone bids. Screenshot it for your next tender." width="1600" height="1000" loading="lazy" decoding="async"><figcaption>Six ways a preview gets gamed, and the counter for each. Write them into the exam before anyone bids. Screenshot it for your next tender.</figcaption></figure>
+
+<p>The US government already leans this way. OMB memo M-25-22, from April 2025, tells agencies to test proposed AI solutions where practicable, and says the data used for independent evaluations "should not be accessible to the vendor" and should be as close as possible to the data the system will meet in real use. That's the hidden set, in policy language.</p>
+<figure><img src="C58-3-in-article-scored-three-ways.jpg" alt="One preview, scored three ways: perfect on the sample, under the gate on the hidden set, and 15 of 30 forgeries waved through. Turn the hidden tests off and it wins the tender. Fictional bidder, illustrative numbers." width="1600" height="960" loading="lazy" decoding="async"><figcaption>One preview, scored three ways: perfect on the sample, under the gate on the hidden set, and 15 of 30 forgeries waved through. Turn the hidden tests off and it wins the tender. Fictional bidder, illustrative numbers.</figcaption></figure>
+
+<p><strong>The reference check that can't be faked</strong></p>
+<p>Old-style reference checks mean calling three happy customers the vendor picked for you. I'd keep that, and add one that runs on your own traffic.</p>
+<p>The winner doesn't go live on day one. For 30 days it runs in a shadow run: it reads every real application beside the analysts and the outgoing vendor, and nothing it says is acted on. The bank compares its flags with what the analysts decided, case type by case type, country by country.</p>
+<p>Then payment follows the same evidence. A price per correctly read application, with a holdback that only pays out when the live numbers match the exam. And every quarter, the fraud team makes a fresh batch of forgeries, because forgers learn too.</p>
+<p>A preview tuned for the demo can survive a demo. It can't survive 30 days of real Wednesday afternoons.</p>
+<figure><img src="C58-4-in-article-demo-day-exam-day.gif" alt="Demo day, then exam day. The preview counts to 50 of 50 on the sample, then the hidden set pulls it under the 75% gate while forged passports slip through. Illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)" width="1000" height="625" loading="lazy" decoding="async"><figcaption>Demo day, then exam day. The preview counts to 50 of 50 on the sample, then the hidden set pulls it under the 75% gate while forged passports slip through. Illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)</figcaption></figure>
+
+<p><strong>Who writes the traps</strong></p>
+<p>Somebody has to design those 30 forgeries, decide which cases stay unseen and read the shadow-run results without wanting a particular winner. Some teams call that person an AI evaluation engineer. Others put a buyer-side forward deployed engineer on it, someone who works inside the bank's problem rather than the vendor's. The titles are still settling. The skill is part tester, part fraud investigator, part referee.</p>
+<p><strong>The hard parts</strong></p>
+<p>→ Hidden tests feel like a trap to honest bidders. Publish what you can: how many cases, what mix, the gate, and a fingerprint of the set, so they know the exam is fair even if they can't see it.</p>
+<p>→ A hidden set is a forger's training kit. A file of the bank's own forgeries, with notes on which ones fooled which model, is valuable to exactly the wrong people. Treat it like any other security asset.</p>
+<p>→ Thirty forgeries is a small sample. Catching 28 and catching 25 may not be a real difference. Rerun the top two on fresh cases before you sign on a narrow margin.</p>
+<p>→ You can over-correct. An exam so adversarial it no longer looks like the real job picks the wrong winner too. Match the real mix of cases first, then add the hard ones on purpose.</p>
+<p>→ Shadow runs cost time. Thirty days with the old vendor still in place is real money. It's cheaper than a year at $850k.</p>
+<p>→ Public buyers have rules. A paid preview stage has to fit the procedures they're allowed to use. Their lawyers decide that, not me.</p>
+<p><strong>Your turn</strong></p>
+<p>Tag the person in your company who signs right after a great demo.</p>
+<p>After the award, should the winning bidder get to see the hidden test set: yes or no?</p>
+<p><em>Proof Before Price · part 4 of 5. Next: No Proposal. Three AI Agents. 48 Hours. A Four-Person Studio Beat Two Giants.</em></p>
+</div>
+<div class="tags"><span>#AgenticAI</span><span>#AIEvaluation</span><span>#Procurement</span><span>#AIAgents</span><span>#KYC</span><span>#Overfitting</span><span>#ForwardDeployedEngineer</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../d06-stateless/"><span>&#8592; Previous</span>The Server Restarted. The AI Agent Forgot Who You Were.</a><a class="next" href="../every-bar-counted/"><span>Next &#8594;</span>333 Cubic Meters of Concrete. 37 Metric Tons of Steel. Every Bar Counted From One 3D Model.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>

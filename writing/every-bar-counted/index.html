@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>333 Cubic Meters of Concrete. 37 Metric Tons of Steel. Every Bar Counted From One 3D Model.</title>
+<meta name="description" content="From Floor Plans to a Building · Part 2 of 3 Every building site has a whiteboard. Somewhere on it, in marker, there&#x27;s a number someone will order a truck against. &quot;How much concrete for Saturday?&quot;…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/every-bar-counted/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="333 Cubic Meters of Concrete. 37 Metric Tons of Steel. Every Bar Counted From One 3D Model.">
+<meta property="og:description" content="From Floor Plans to a Building · Part 2 of 3 Every building site has a whiteboard. Somewhere on it, in marker, there&#x27;s a number someone will order a truck against. &quot;How much concrete for Saturday?&quot;…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/every-bar-counted/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/every-bar-counted/C92-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#more-essays">More essays</a></nav>
+  <div class="eyebrow">Essay · 30 Dec 2026</div>
+  <h1>333 Cubic Meters of Concrete. 37 Metric Tons of Steel. Every Bar Counted From One 3D Model.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="C92-1-cover-poster.jpg" alt="Cover: 333 Cubic Meters of Concrete. 37 Metric Tons of Steel. Every Bar Counted From One 3D Model." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>From Floor Plans to a Building · Part 2 of 3</p>
+<p>Every building site has a whiteboard. Somewhere on it, in marker, there's a number someone will order a truck against.</p>
+<p>"How much concrete for Saturday?" On most small sites, in Austin or Nairobi or Manila, the answer comes from a spreadsheet someone built from the drawings a few weeks ago. Maybe it's right. Nobody's quite sure until the last truck turns up and it's either half empty or one short.</p>
+<p>On my friend's four-story house, the number on that whiteboard came from somewhere else. It came from the same 3D model I wrote about last time, the one an AI agent built from the floor plans over 59 versions.</p>
+<p>Today's numbers: 333.2 cubic meters of concrete and 37.03 metric tons of steel. Every bar in that steel figure is drawn, named and counted.</p>
+<p><strong>The old way isn't stupid. It's just split up.</strong></p>
+<p>A good estimator, or a quantity surveyor in the countries that have them, is worth every cent. In the UK they measure to written rules (RICS's NRM 2). Elsewhere it's often one experienced person and a spreadsheet.</p>
+<p>The trouble isn't the people. It's that the drawings are separate. The beam drawing and the pillar drawing each get measured on their own. Where a beam meets a pillar, that block of concrete gets counted twice, or guessed. Steel gets a thumb rule: so many kilograms per cubic meter of beam or slab. It's close enough for a budget. It's not close enough for cutting bars.</p>
+<figure><img src="C92-2-in-article-two-ways-to-count.jpg" alt="Same drawings, same house. Left: the common shortcuts. Right: what changes when every number comes from one model (amber = what the agent built)." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Same drawings, same house. Left: the common shortcuts. Right: what changes when every number comes from one model (amber = what the agent built).</figcaption></figure>
+
+<p><strong>What "counted from one model" actually means</strong></p>
+<p>Because the agent had already drawn every beam, pillar and slab, counting became a question of asking the model, not re-reading paper.</p>
+<ol>
+<li><strong>Concrete is counted once.</strong> In version 48 the agent changed the model so beam pieces stop at the pillar faces, and in version 47 it started drawing the blocks where two beams cross. There are 105 of those blocks: 2.2 cubic meters that a quick count would either miss or count twice.</li>
+<li><strong>Steel is counted bar by bar.</strong> The bar bending schedule (the list every site uses to cut and bend steel) comes straight out of the bar model: about 2,400 bar marks, each with its shape and length. Its latest run says 37,022 kg; the model says 37.03 t. They agree to within about 10 kg because they're the same bars.</li>
+<li><strong>Cutting is planned.</strong> For the foundation alone, the cutting guide turns 788 stock bars into 3,167 pieces, phase by phase, with bending cards.</li>
+<li><strong>Orders follow the stages.</strong> The model knows 53 build steps, from setting out to the parapets, and what each one adds. So material ordering goes stage by stage instead of floor by floor.</li>
+<li><strong>The budget follows the model.</strong> It's on version 12. I'm not sharing figures (that's my friend's money), but every version has a change log, cell by cell.</li>
+</ol>
+<figure><img src="C92-3-in-article-running-tally.jpg" alt="The model&#x27;s running tally over its 53 steps. The line only ever goes up; every step adds its own concrete and steel." width="1600" height="960" loading="lazy" decoding="async"><figcaption>The model&#x27;s running tally over its 53 steps. The line only ever goes up; every step adds its own concrete and steel.</figcaption></figure>
+
+<p><strong>The number moved. That's the good news.</strong></p>
+<p>Here's the concrete total across versions: 329.6 at version 48, when it was first counted once. 330.0 at version 49, after the model's own mistake was fixed (57 beam tips drawn 9 inches short; that's part 3). 331.5 at version 50, when we raised the plinth by a foot. 333.2 today, at version 59.</p>
+<p>A number that never moves is a number nobody's checking.</p>
+<p>On a whiteboard, you'd strike out the old figure and write the new one. That's exactly what happened, except the strike-through had a reason attached every time.</p>
+<figure><img src="C92-4-in-article-every-bar-counted.gif" alt="Twelve real construction stages from the model, bars on, with the concrete and steel totals counting up as each stage goes in." width="920" height="575" loading="lazy" decoding="async"><figcaption>Twelve real construction stages from the model, bars on, with the concrete and steel totals counting up as each stage goes in.</figcaption></figure>
+
+<p><strong>Hard parts (please read these before you try it)</strong></p>
+<ol>
+<li><strong>The model is only as right as the drawings and the assumptions.</strong> Ours carries a register: 59 assumptions, 22 clarifications, 7 items still open. If an assumption is wrong, the count is precisely wrong.</li>
+<li><strong>Scale errors hide in plain sight.</strong> The agent found the model was 0.27% long east-west and 0.58% long north-south against the written grid dimensions. Tiny, until you cut a 39 ft bar: up to about 2.7 inches too long. It's on the open list to correct in the bar model before those bars are cut. Until then, the written dimension wins. Always.</li>
+<li><strong>Not everything is modeled.</strong> Where bars aren't drawn, the model falls back to a thumb rule and says so on screen. You have to know which number is which.</li>
+<li><strong>Sites waste.</strong> Laps, offcuts, spillage, a pump line. Our foundation order adds a 3% allowance on concrete. The model counts the building; you still order for the site.</li>
+<li><strong>It doesn't replace the estimator or the engineer.</strong> It gives them a count they can check, instead of one they have to rebuild.</li>
+</ol>
+<p><strong>Who does this for a small builder?</strong></p>
+<p>Big contractors have BIM teams. The small builder doing three houses a year in Toronto or Lagos doesn't. This is where I think a forward deployed engineer fits: someone who sits with a builder for two weeks, turns their drawings into a counted model with an agent, sets up the stage-by-stage orders, and hands it over. Some people are starting to call the ongoing role a "digital site engineer". The titles are still settling.</p>
+<p>The opportunity is plain: 3D-from-plans plus quantities, by stage, as a service for small builders anywhere. They pay per project, and the first truck that isn't half empty pays for a lot of it.</p>
+<p>I used Claude as the agent. The approach doesn't depend on one vendor; any capable agent that can write and run code could do the counting. What matters is that the counting lives in one model.</p>
+<p>So, pick a side: would you trust a count from a model over a count from a spreadsheet? Yes or no.</p>
+<p>Tag the site engineer who still counts bars on a calculator.</p>
+<p>Would you order the concrete for your own house from a number an AI agent counted, if every bar behind it was on screen for your engineer to check?</p>
+<p>Next Monday, part 3: the model's own mistakes, the 57 beams it drew 9 inches short, and why the engineer still signs.</p>
+</div>
+<div class="tags"><span>#AgenticAI</span><span>#Construction</span><span>#QuantitySurveying</span><span>#BIM</span><span>#AIinConstruction</span><span>#SmallBusiness</span><span>#HomeBuilding</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../demo-built-for-the-demo/"><span>&#8592; Previous</span>The AI Agent Aced the Demo. Then 15 Forged Passports Walked Straight Through.</a><a class="next" href="../d07-caching/"><span>Next &#8594;</span>10,000 Customers Asked the Same Question. You Paid the Model 10,000 Times.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>

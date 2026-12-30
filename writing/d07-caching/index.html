@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10,000 Customers Asked the Same Question. You Paid the Model 10,000 Times.</title>
+<meta name="description" content="Day 7/50 · Designed for Agents It&#x27;s the first Monday after the holidays, and an online store&#x27;s AI support agent is having its busiest morning of the year. The question keeps coming. &quot;Can I still…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/d07-caching/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="10,000 Customers Asked the Same Question. You Paid the Model 10,000 Times.">
+<meta property="og:description" content="Day 7/50 · Designed for Agents It&#x27;s the first Monday after the holidays, and an online store&#x27;s AI support agent is having its busiest morning of the year. The question keeps coming. &quot;Can I still…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/d07-caching/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/d07-caching/D07-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#more-essays">More essays</a></nav>
+  <div class="eyebrow">Essay · 30 Dec 2026</div>
+  <h1>10,000 Customers Asked the Same Question. You Paid the Model 10,000 Times.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="D07-1-cover-poster.jpg" alt="Cover: 10,000 Customers Asked the Same Question. You Paid the Model 10,000 Times." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>Day 7/50 · Designed for Agents</p>
+<p>It's the first Monday after the holidays, and an online store's AI support agent is having its busiest morning of the year.</p>
+<p>The question keeps coming. "Can I still return this?" "Is the return window longer after Christmas?" "Gift return, no receipt, possible?" Customers in Toronto, Manchester, Sydney and Cape Town, in their own words, asking the same thing.</p>
+<p>Each one starts a full agent run. Read the 40-page returns policy. Check today's date against the holiday extension. Write a friendly answer. Six model calls, give or take.</p>
+<p>By lunch the agent has answered the same question 10,000 times. The model has been paid to rediscover the same paragraph 10,000 times.</p>
+<p><em>(The store and every number in this piece are illustrative. The bill shape isn't.)</em></p>
+<p>Here's my claim: the most expensive call in your system is the one whose answer you already had.</p>
+<p><strong>The classic design: keep the popular answers close</strong></p>
+<p>Caching is one of the oldest tricks in system design, because real traffic is lopsided. A few items get most of the reads. On a learning site, the 50 most popular lessons might get 80% of all traffic.</p>
+<p>So you put a fast in-memory cache such as Redis or Memcached in front of the database. The server checks the cache first. A hit comes back in about a millisecond. On a miss, it reads the database and stores the answer for next time. That pattern is called cache-aside.</p>
+<p>Three rules come with it:<br>
+1. <strong>Hit rate is everything.</strong> Going from 90% to 99% hits cuts database reads tenfold.<br>
+2. <strong>Every cache needs a freshness rule.</strong> Delete the cached copy when the source changes, and give every entry a time to live (TTL) as a safety net.<br>
+3. <strong>Watch the stampede.</strong> When a hot entry expires, thousands of requests can miss at the same moment. Let the first one refresh it and the rest wait a few milliseconds.</p>
+<p><strong>The moment an agent breaks it</strong></p>
+<p>Agents make caching more valuable and harder at the same time.</p>
+<p>More valuable, because the thing behind the cache is no longer a database answering in milliseconds. It's a model that takes seconds and is billed by the token, and an agent calls it several times per question.</p>
+<p>Harder, for three reasons:<br>
+1. <strong>Nobody asks the same question twice in the same words.</strong> A classic cache matches exact keys. "Can I return this?" and "Is the return window longer after Christmas?" share a meaning, not a string, so an exact-match cache barely hits.<br>
+2. <strong>Some answers belong to one person.</strong> "Where's my refund?" has a different right answer for every customer. Serve one person's answer to another and you've built a data leak.<br>
+3. <strong>The same long prompt goes out on every step.</strong> The system prompt, the tool definitions and the returns policy ride along with each of the six calls, for every customer.</p>
+<p><strong>The redesign: four caches, four keys</strong></p>
+<ol>
+<li>
+<p><strong>A prompt cache at the model provider, keyed on the exact prefix.</strong> Put everything stable first (instructions, tool definitions, the policy) and the customer's question last. OpenAI caches automatically and discounts reused prefix tokens by up to 95%, depending on the model. On most Claude models a cache hit costs a tenth of the normal input price. Gemini 2.5 and newer cache implicitly by default, with no guaranteed savings. AWS says Bedrock's prompt caching can cut cost by up to 90% and latency by up to 85% on supported models. This one pays off even when every question is different.</p>
+</li>
+<li>
+<p><strong>A semantic answer cache, keyed on meaning plus scope.</strong> Match the question to a close enough earlier one and reuse its answer. Redis LangCache, Amazon ElastiCache for Valkey with vector search, and Azure API Management's semantic caching policies all do this. The scope matters as much as the meaning: policy version, country, language.</p>
+</li>
+<li>
+<p><strong>A tool-result cache, keyed on the call.</strong> The agent fetches the same policy and the same holiday dates all morning. Cache those lookups with a TTL. Even MCP, the protocol many agents use to call tools, now asks servers to list their tools in a fixed order to improve prompt cache hit rates.</p>
+</li>
+<li>
+<p><strong>No shared cache for anything personal or with side effects.</strong> Refund status, order changes, anything that moves money. Azure's guidance, for one, says to partition cached entries by user or group.</p>
+</li>
+</ol>
+<figure><img src="D07-2-in-article-four-caches.jpg" alt="Four caches for an agent, each keyed on something different. The new parts for agents are in amber, the existing systems in gray. Personal answers and actions never come from a shared cache." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Four caches for an agent, each keyed on something different. The new parts for agents are in amber, the existing systems in gray. Personal answers and actions never come from a shared cache.</figcaption></figure>
+
+<p>Back to the illustrative Monday. If 80% of those 10,000 questions are served from the answer cache, the agent runs 2,000 times instead of 10,000. And each of those 2,000 runs pays the reduced rate for its long, repeated prefix.</p>
+<figure><img src="D07-3-in-article-same-words-different-answer.jpg" alt="Hit rate decides the bill: at an illustrative 80% hit rate, 10,000 questions need 2,000 agent runs. But a semantic cache can also hit when it shouldn&#x27;t. Questions that sound alike can need different answers." width="1600" height="960" loading="lazy" decoding="async"><figcaption>Hit rate decides the bill: at an illustrative 80% hit rate, 10,000 questions need 2,000 agent runs. But a semantic cache can also hit when it shouldn&#x27;t. Questions that sound alike can need different answers.</figcaption></figure>
+
+<p>Someone has to own the cache key, the threshold and the "never cache" list. In some teams that's a context engineer, the person who decides what goes into a model's prompt and in what order. In others it's an AgentOps engineer watching the hit rate next to the bill. The titles are still settling.</p>
+<figure><img src="D07-4-in-article-ticket-rail.gif" alt="The first question goes to the model. The next identical ones come from the cache. A personal question goes straight to the agent. When the policy changes, the old answers are cleared. Illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)" width="1000" height="625" loading="lazy" decoding="async"><figcaption>The first question goes to the model. The next identical ones come from the cache. A personal question goes straight to the agent. When the policy changes, the old answers are cleared. Illustrative. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)</figcaption></figure>
+
+<p><strong>The hard parts</strong></p>
+<p>→ A wrong hit is a wrong answer, delivered fast and confidently. Microsoft's own docs warn that because semantic caching matches on similarity rather than exact text, it can surface responses that are incorrect, outdated or unsafe. Start strict and loosen slowly.</p>
+<p>→ "Similar" isn't "same." "Can I return this?" and "Can I return this opened laptop?" are a few words apart and may have different answers. Test your threshold on real pairs of questions, not on a hunch.</p>
+<p>→ Freshness hurts more than before. When the returns policy changes on January 15, every cached answer about it is now wrong. Put the policy version in the cache key so a new version simply misses.</p>
+<p>→ Prompt caches are fussy. A timestamp or a customer's name near the top of the prompt quietly breaks every hit. Check the cached-token count the provider reports.</p>
+<p>→ Caches go cold at the worst moment. Right after a deploy or a policy change, thousands of the same question arrive at once. Coalesce them: one model call, everyone else waits for that answer.</p>
+<p><strong>Try it hands-on</strong></p>
+<p>AlgoVerse's caching lesson lets you play with the classic version: watch the database go from 90% busy to calm as the hit rate climbs, see a stale lesson survive a fix, and step through a cache stampede and its cure.</p>
+<p>https://smacacademy.github.io/cl_dsa/systems/caching</p>
+<p>AlgoVerse is my free, open learning app, and I built it by prompting an AI agent too.</p>
+<p>Tag the person who opens the model bill every month.</p>
+<p>Would you let an AI agent answer customers from a semantic cache today: yes or no?</p>
+<p>Day 7 of 50 · follow along. Tomorrow: Why Should a Question From Sydney Fly to Virginia for Its Answer?</p>
+</div>
+<div class="tags"><span>#DesignedForAgents</span><span>#SystemDesign</span><span>#AgenticAI</span><span>#AIAgents</span><span>#PromptCaching</span><span>#SemanticCache</span><span>#LLMOps</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../every-bar-counted/"><span>&#8592; Previous</span>333 Cubic Meters of Concrete. 37 Metric Tons of Steel. Every Bar Counted From One 3D Model.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>
