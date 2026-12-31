@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Favorite Framework Was Built for Humans to Type. Agents Don&#x27;t Type.</title>
+<meta name="description" content="In 2005, a developer named David Heinemeier Hansson recorded a screencast that went around the world: a working blog, built in 15 minutes with a new framework called Ruby on Rails. People watched it…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/agents-dont-type/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Your Favorite Framework Was Built for Humans to Type. Agents Don&#x27;t Type.">
+<meta property="og:description" content="In 2005, a developer named David Heinemeier Hansson recorded a screencast that went around the world: a working blog, built in 15 minutes with a new framework called Ruby on Rails. People watched it…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/agents-dont-type/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/agents-dont-type/C62-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#after-the-horses">After the Horses</a></nav>
+  <div class="eyebrow">Essay · 31 Dec 2026</div>
+  <h1>Your Favorite Framework Was Built for Humans to Type. Agents Don&#x27;t Type.</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="C62-1-cover-poster.jpg" alt="Cover: Your Favorite Framework Was Built for Humans to Type. Agents Don&#x27;t Type." width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>In 2005, a developer named David Heinemeier Hansson recorded a screencast that went around the world: a working blog, built in 15 minutes with a new framework called Ruby on Rails. People watched it and switched stacks the same week. The magic wasn't the blog. It was how little you had to type.</p>
+<p>Now picture an engineer in Berlin this month, asking an AI agent for the same kind of app. The agent didn't run a generator. It didn't add the helper library everyone adds. It just wrote the code, plain and a bit long, with tests, and moved on.</p>
+<p>Nobody in the room is impressed by the speed anymore. What matters is what the agent didn't reach for.</p>
+<p><em>(The Berlin scene is illustrative. The 15-minute blog is real.)</em></p>
+<p><strong>The shortcut was the product</strong></p>
+<p>Here's my claim for part 3 of this series.</p>
+<p>A lot of what we call frameworks, and most of the small libraries around them, exist for one reason: humans get tired of typing the same thing. Agents don't get tired, and they don't type.</p>
+<p>Look at what we celebrated:<br>
+→ Scaffolding generators, so you didn't write the same create, read, update and delete screens by hand.<br>
+→ Annotation libraries like Lombok for Java, where one line such as <code>@Data</code> generates the getters, setters, equals and toString you'd otherwise write for every class.<br>
+→ Object-relational mappers. Hibernate's own site says early adoption came from developers looking for a way out of handwritten object/relational mapping code.<br>
+→ Tiny utility packages. In 2016 an 11-line package called left-pad was pulled from npm and builds broke around the world, because so many projects depended on it through other packages.</p>
+<p>Every one of these was a smart answer to the same problem: typing is slow, boring and error-prone. That problem is shrinking fast.</p>
+<p><strong>What the tractor didn't need</strong></p>
+<p>This series started with the horses. In 1917, Ford started mass-producing the Fordson tractor. Think about everything people had perfected for the horse: the harness, the collar, the feed schedule, the stable. The tractor didn't need a better harness. It needed fuel, roads and someone who knew the field.</p>
+<p>Frameworks built to save keystrokes are the harness. They were a brilliant fit for the animal doing the pulling. The animal changed.</p>
+<p>But not everything in your stack is harness. Some of it is the road.</p>
+<p><strong>The keystroke test</strong></p>
+<p>When I look at a dependency now, I ask three questions.</p>
+<ol>
+<li>Does it exist mainly to save typing? Generators, boilerplate annotations, thin wrappers, 11-line helpers. → These fade. An agent can write and own that code.</li>
+<li>Does it exist so two parties can agree? HTTP, SQL, OpenAPI, OAuth, and now agent protocols like the Model Context Protocol, which Anthropic gave to the Linux Foundation's new Agentic AI Foundation in December 2025. → These stay, and they get more important, because agents need shared rules even more than people do.</li>
+<li>Does it carry hard-won correctness you can't cheaply regenerate? Cryptography, time zones, database engines, browser engines, language runtimes. → These stay too. Nobody should let an agent write its own encryption on a Tuesday.</li>
+</ol>
+<p>Shortcuts fade. Agreements stay. Hard-won correctness stays.</p>
+<figure><img src="C62-2-in-article-what-melts-what-stays.jpg" alt="A typical stack, built for human typists, next to the same stack written by agents. The layers that existed to save typing melt away. Standards, protocols and runtimes stay. The new parts, in amber, are the agent&#x27;s context and its tests." width="1600" height="960" loading="lazy" decoding="async"><figcaption>A typical stack, built for human typists, next to the same stack written by agents. The layers that existed to save typing melt away. Standards, protocols and runtimes stay. The new parts, in amber, are the agent&#x27;s context and its tests.</figcaption></figure>
+
+<p><strong>The frameworks that survive will change job</strong></p>
+<p>Here's the twist I didn't expect. Agents are often best at the popular frameworks, because they've seen so much code written in them. So the big ones won't vanish next year.</p>
+<p>But their job changes. A framework stops being a typing aid and becomes a shared convention: something a human reviewer can read quickly, and something an agent can follow without guessing. The winners will favor explicit code over hidden magic, clear types, fast tests and documentation written for machines as well as people.</p>
+<p>That also creates work. Someone has to decide which libraries an agent may use, write the house rules it follows, and keep that context current. Some teams call that person a context engineer. Others give it to a forward deployed engineer (FDE), an engineer who works inside the customer's problem and ships there. The titles are still settling. The work is real.</p>
+<figure><img src="C62-3-in-article-keystroke-test.jpg" alt="The keystroke test: three questions for every dependency. Save it and run it on your own package file this week." width="1600" height="960" loading="lazy" decoding="async"><figcaption>The keystroke test: three questions for every dependency. Save it and run it on your own package file this week.</figcaption></figure>
+
+<figure><img src="C62-4-in-article-keystroke-test.gif" alt="The keystroke test, run down a typical stack: the layers built to save typing melt, the agreements and runtimes stay. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)" width="1000" height="625" loading="lazy" decoding="async"><figcaption>The keystroke test, run down a typical stack: the layers built to save typing melt, the agreements and runtimes stay. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)</figcaption></figure>
+
+<p><strong>People aren't the horses</strong></p>
+<p>I want to be careful here, because this is the honest core of the whole series.</p>
+<p>The framework is the horse. The person who learned it isn't.</p>
+<p>If you spent ten years on an ORM, you didn't just learn its annotations. You learned transactions, joins, locking and why the database fell over at month-end. That knowledge transfers straight to reviewing what an agent writes, and that's where it's needed most. The person who knows why the shortcut existed is exactly the person who spots when the agent got the long way wrong.</p>
+<p>I've been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I've seen several "framework everyone must learn" waves come and go. The people who did well were never the ones who knew the most shortcuts. They knew what sat underneath.</p>
+<p><strong>The hard parts</strong></p>
+<p>I could be wrong about the speed of this, and some of it cuts the other way.</p>
+<p>→ Frameworks hide safety. ORMs and web frameworks quietly handle things like parameterized queries and cross-site request forgery protection. Drop the framework carelessly and the old bugs come back, now written at agent speed.<br>
+→ More code to review. Fewer dependencies means more lines you own. An agent can write 2,000 lines of plain code in minutes; a person still has to trust them. <em>(Illustrative number.)</em><br>
+→ Training-data gravity. Agents lean toward what they've seen most. New standards may spread slower than they deserve, and old frameworks may live longer than they deserve.<br>
+→ Hand-rolled isn't free. Eleven lines of left-pad, fine. Eleven thousand lines of homemade authentication, not fine.<br>
+→ Ecosystems are sticky. Hiring, training courses, plugins and habits keep big frameworks alive long after the original reason fades. Part 7 of this series is about exactly that.</p>
+<p><strong>What I'd do this quarter</strong></p>
+<p>→ Run the keystroke test on your top 30 dependencies. Mark each one: shortcut, agreement or correctness.<br>
+→ For the shortcuts, stop adding new ones. Let the agent write and test that code, and keep it in your repo where you can read it.<br>
+→ For the agreements, invest. Learn the standard underneath the framework: the SQL, the HTTP, the protocol.<br>
+→ Write your house rules down where an agent can read them.</p>
+<p>Tag the developer on your team who knows exactly why every library in your package file is there.</p>
+<p><strong>In five years, will your team's favorite framework still be in your build file: yes or no?</strong></p>
+<p><em>After the Horses · part 3 of 8. Next: Every Car Needed a Mechanic. Every AI Agent Needs an Operator.</em></p>
+</div>
+<div class="tags"><span>#AgenticAI</span><span>#AfterTheHorses</span><span>#SoftwareEngineering</span><span>#AIAgents</span><span>#DeveloperTools</span><span>#ContextEngineering</span><span>#FutureOfWork</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../d07-caching/"><span>&#8592; Previous</span>10,000 Customers Asked the Same Question. You Paid the Model 10,000 Times.</a><a class="next" href="../d08-cdn-edge/"><span>Next &#8594;</span>Why Should a Question From Sydney Fly to Virginia for Its Answer?</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>

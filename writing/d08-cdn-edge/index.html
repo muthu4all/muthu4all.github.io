@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why Should a Question From Sydney Fly to Virginia for Its Answer?</title>
+<meta name="description" content="Day 8/50 · Designed for Agents It&#x27;s 9:40 on a Monday morning in Sydney. A small-business owner opens her insurer&#x27;s app and asks the assistant a simple thing: &quot;Is the water damage from last week…">
+<meta name="author" content="Muthukumar Subramanian">
+<link rel="canonical" href="https://muthu4all.github.io/writing/d08-cdn-edge/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Architecture Atlas · Muthukumar Subramanian">
+<meta property="og:title" content="Why Should a Question From Sydney Fly to Virginia for Its Answer?">
+<meta property="og:description" content="Day 8/50 · Designed for Agents It&#x27;s 9:40 on a Monday morning in Sydney. A small-business owner opens her insurer&#x27;s app and asks the assistant a simple thing: &quot;Is the water damage from last week…">
+<meta property="og:url" content="https://muthu4all.github.io/writing/d08-cdn-edge/">
+<meta property="og:image" content="https://muthu4all.github.io/writing/d08-cdn-edge/D08-1-cover-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/writing.css">
+</head>
+<body>
+<div class="wrap">
+<header class="nav">
+  <a class="brand" href="../../">Architecture <span>Atlas</span></a>
+  <nav aria-label="Site"><ul>
+    <li><a class="link" href="../../#architectures">Architectures</a></li>
+    <li><a class="link" href="../../agent-motifs/">Motifs</a></li>
+    <li><a class="link" href="../../industries/">Industries</a></li>
+    <li><a class="link" href="../../writing/" aria-current="page">Writing</a></li>
+    <li><a class="link" href="../../#about">About</a></li>
+    <li><a class="link" href="../../#work-with-me">Work with me</a></li>
+    <li><a class="link" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">LinkedIn &#8599;</a></li>
+  </ul></nav>
+</header>
+<main class="article">
+<header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Writing</a><span>/</span><a href="../essays/">Essays</a><span>/</span><a href="../essays/#more-essays">More essays</a></nav>
+  <div class="eyebrow">Essay · 31 Dec 2026</div>
+  <h1>Why Should a Question From Sydney Fly to Virginia for Its Answer?</h1>
+  <p class="credit">By <b>Muthukumar Subramanian</b> · Agentic AI Architect</p>
+  <div class="cover"><img src="D08-1-cover-poster.jpg" alt="Cover: Why Should a Question From Sydney Fly to Virginia for Its Answer?" width="1600" height="900"></div>
+</header>
+<div class="body">
+<p>Day 8/50 · Designed for Agents</p>
+<p>It's 9:40 on a Monday morning in Sydney. A small-business owner opens her insurer's app and asks the assistant a simple thing: "Is the water damage from last week covered, and what do I do next?"</p>
+<p>The answer takes nine seconds.</p>
+<p>The model isn't slow. The answer is good. But the assistant's agent loop runs in a data center in northern Virginia, and every step of its thinking crossed the Pacific and came back. Twelve steps, twelve round trips. Her question, with her policy number in it, made the journey every time.</p>
+<p><em>(The insurer, the nine seconds and the twelve steps are illustrative. The distance isn't.)</em></p>
+<p><strong>The classic design: bring the bytes closer</strong></p>
+<p>We solved a version of this problem in the late 1990s. It's called a content delivery network, or CDN.</p>
+<p>You keep the original, the origin, in one place. You put copies on edge servers in hundreds of cities. When someone in Sydney asks for an image, a script or a video, the nearest edge serves it. Only a miss goes back to the origin.</p>
+<p>It works because of one quiet assumption: lots of people want the same bytes. Same logo, same video, same product page. Cache it once near them, serve it a million times.</p>
+<figure><img src="D08-2-in-article-edge-and-region.jpg" alt="The classic CDN in gray: users, edge copies, one origin. The redesign in amber: the agent&#x27;s loop moves into the user&#x27;s region, the edge handles the fast parts, and only redacted heavy reasoning goes far away." width="1600" height="960" loading="lazy" decoding="async"><figcaption>The classic CDN in gray: users, edge copies, one origin. The redesign in amber: the agent&#x27;s loop moves into the user&#x27;s region, the edge handles the fast parts, and only redacted heavy reasoning goes far away.</figcaption></figure>
+
+<p><strong>The moment an agent breaks it</strong></p>
+<p>Now put an AI agent behind the app, and that assumption falls apart three ways.</p>
+<ol>
+<li>The answer isn't the same bytes. "Is my claim covered?" is generated, personal and different every time. There's nothing to copy to the edge.</li>
+<li>The work is chatty. An agent doesn't make one request. It calls the model, then a tool, then the model again, often in sequence. Each step waits for the last.</li>
+<li>The question carries personal data. Her name, her address, her policy. Shipping that to another country isn't only slow. It's a legal question.</li>
+</ol>
+<p>Here's the physics. Sydney to northern Virginia is about 15,700 km in a straight line over the globe. Light in optical fiber travels at roughly two-thirds of its speed in a vacuum, about 200,000 km a second. So even on a perfect, straight cable, a round trip can't take less than about 157 ms. Real networks don't run straight: published measurements between cloud data centers in Sydney and northern Virginia sit at around 200 ms.</p>
+<p>Now multiply. Twelve sequential steps at 200 ms is 2.4 seconds of pure travel before any thinking happens. <em>(Illustrative step count.)</em></p>
+<p>A CDN moves files closer. An agent needs its thinking closer.</p>
+<p><strong>The redesign: move the loop, not just the files</strong></p>
+<ol>
+<li><strong>Edge for the fast, shared parts.</strong> Terminate the connection, check identity, stream the first words back the moment they exist, run light guardrails, and serve the answers that really are the same for everyone, like opening hours or a public policy summary. Yesterday's lesson on caching applies here. Cloudflare, for example, said in 2024 that its Workers AI platform had GPUs in more than 180 cities, so small models can run at the edge too.</li>
+<li><strong>The agent loop in the user's region.</strong> Run the model calls in Australia for Australian users. The big clouds now offer this directly. Amazon Bedrock has geographic cross-Region inference profiles, including an Australia profile meant to keep processing inside Australia when you call it from an Australian region. Azure OpenAI offers Data Zone deployments that keep processing within the US or the EU. Google's Vertex AI documents which models process data within which regions, and warns that its global endpoint gives no such guarantee.</li>
+<li><strong>Put the loop next to whatever it talks to most.</strong> This is the rule people miss. If the claims database lives in Virginia and can't move, running the loop in Sydney just moves the twelve round trips to the other side. Then it's better to run the loop beside the data, and stream only the final answer to Sydney. Latency follows the chattiest link.</li>
+<li><strong>Route by what the data is allowed to do, not just by distance.</strong> Australia's Privacy Act has a principle for exactly this, APP 8, on disclosing personal information overseas. Europe has its own transfer rules. The router has to know where a request is allowed to go before it asks where it's fastest.</li>
+<li><strong>Send only the hard, anonymous part far away.</strong> If one step truly needs a frontier model that only runs in another region, strip the personal details first and send the reasoning task, not the customer.</li>
+</ol>
+<figure><img src="D08-3-in-article-latency-budget.jpg" alt="The same twelve-step agent loop, two placements. Same model, same answer. The only difference is how far each step travels. Illustrative numbers." width="1600" height="960" loading="lazy" decoding="async"><figcaption>The same twelve-step agent loop, two placements. Same model, same answer. The only difference is how far each step travels. Illustrative numbers.</figcaption></figure>
+
+<figure><img src="D08-4-in-article-twelve-round-trips.gif" alt="Twelve agent steps, run in Virginia and then in Sydney. Watch the travel time add up. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)" width="1000" height="625" loading="lazy" decoding="async"><figcaption>Twelve agent steps, run in Virginia and then in Sydney. Watch the travel time add up. (If the GIF doesn&#x27;t play here, I&#x27;ll post it in the comments.)</figcaption></figure>
+
+<p><strong>Who owns this decision</strong></p>
+<p>In most teams, nobody. The model's location gets picked once, by whoever set up the first API key, and never revisited.</p>
+<p>That's becoming a job. Some teams call it an AgentOps engineer: the person who owns where agents run, what each step costs, how long it takes, and what data crosses which border. Titles are still settling. The question at the center is always the same: where should this step run?</p>
+<p><strong>The hard parts</strong></p>
+<p>→ The model you want may not be in your region. Providers list availability and data-processing guarantees model by model and region by region. Check the table before you promise anyone.<br>
+→ Regional capacity can be tighter. Cross-region routing exists partly because one region can run out of capacity. Staying local can mean lower limits or a higher price.<br>
+→ Residency is more than the model call. Logs, traces, evaluation data, the vector store and backups all hold the same personal data. If they're in Virginia, the question still traveled.<br>
+→ Different regions, different answers. If Sydney runs one model version and Frankfurt another, two customers asking the same question can get different answers. Pin versions everywhere.<br>
+→ Edge models are small. They're great at routing, safety checks and short answers. Don't let them make the decision.<br>
+→ Never cache a personal answer at the edge. One mistake there and someone else reads her claim.</p>
+<p><strong>Try it hands-on</strong></p>
+<p>AlgoVerse is my free, open learning app, also built by prompting an AI agent. Its CDN lesson lets you watch requests hit the edge or go back to the origin, and see why location matters: https://smacacademy.github.io/cl_dsa/systems/cdn</p>
+<p>Tag the person on your team who chose the region for your AI models, if anyone remembers who it was.</p>
+<p><strong>Where should your agent's loop run: next to the user or next to the data?</strong></p>
+<p>Day 8 of 50 · follow along. Tomorrow: Postgres or a Vector Store for Your Agent's Memory? Usually Both.</p>
+</div>
+<div class="tags"><span>#DesignedForAgents</span><span>#SystemDesign</span><span>#AgenticAI</span><span>#EdgeComputing</span><span>#DataResidency</span><span>#CDN</span><span>#AIArchitecture</span></div>
+<aside class="author" aria-label="About the author">
+  <div class="eyebrow">About the author</div>
+  <h2>Muthukumar Subramanian</h2>
+  <p>Agentic AI and GenAI architect. I&#x27;ve been in IT for 25 years, at Infosys and then as a consultant and fractional executive, across everything from legacy systems to agentic AI. I write about the architectures AI agents need, and I name and specify new ones on the <a href="../../">Architecture Atlas</a>.</p>
+  <div class="actions" style="margin-top:6px">
+    <a class="btn primary" href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+    <a class="btn" href="https://www.linkedin.com/in/muthu4all/recent-activity/articles/" target="_blank" rel="noopener">Join the discussion on LinkedIn &#8599;</a>
+  </div>
+</aside>
+<p class="wwm-line" style="margin:48px 0 0;padding:20px 24px;border:1px solid var(--line,#e5e7eb);border-radius:12px;font-size:16px;line-height:1.55;">
+  <strong>Want this architecture implemented in your organization?</strong>
+  I help teams take it from spec to production.
+  <a href="https://muthu4all.github.io/#work-with-me" style="color:var(--amber,#b8730a);font-weight:600;">Work with me &#8594;</a>
+</p>
+<nav class="pager" aria-label="More in this series"><a class="prev" href="../agents-dont-type/"><span>&#8592; Previous</span>Your Favorite Framework Was Built for Humans to Type. Agents Don&#x27;t Type.</a></nav>
+</main>
+<footer class="site">
+  <div><b>Architecture Atlas</b> · Muthukumar Subramanian · Agentic AI Architect · <a href="https://www.linkedin.com/in/muthu4all" target="_blank" rel="noopener">linkedin.com/in/muthu4all</a></div>
+  <div>Articles first published on LinkedIn · text <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+</footer>
+</div>
+</body>
+</html>
